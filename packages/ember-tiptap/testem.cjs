@@ -5,6 +5,8 @@ if (typeof module !== 'undefined') {
     test_page: ['tests/index.html?hidepassed', 'tests/android/index.html?hidepassed'],
     cwd: 'dist-tests',
     disable_watching: true,
+    // TAP output for scripts/parity.mjs (which upstream tests ran and passed)
+    report_file: 'test-results/qunit.tap',
     launch_in_ci: ['Chrome'],
     launch_in_dev: ['Chrome'],
     browser_start_timeout: 120,

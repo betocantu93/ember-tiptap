@@ -1,0 +1,656 @@
+{
+  "repo": "ueberdosis/tiptap",
+  "tag": "v3.35.2",
+  "commit": "727aec5e5c9289654a618fc18ca19459a1ac6c24",
+  "tests": [
+    {
+      "upstream": "extension-drag-handle-react/src/DragHandle.registration.test.ts",
+      "module": "drag-handle-react | DragHandle plugin registration stability",
+      "name": "does not re-register the plugin on transactions when onNodeChange is an unstable inline callback",
+      "status": "ported"
+    },
+    {
+      "upstream": "extension-drag-handle-react/src/DragHandle.registration.test.ts",
+      "module": "drag-handle-react | DragHandle plugin registration stability",
+      "name": "invokes the most recent onNodeChange after a re-render",
+      "status": "ported"
+    },
+    {
+      "upstream": "extension-drag-handle-react/src/DragHandle.test.ts",
+      "module": "drag-handle-react | DragHandle",
+      "name": "survives the React 19 strict-mode double mount with a stable portal element",
+      "status": "adapted",
+      "note": "No strict mode in Ember: re-registration (plugin key change) must reuse the element."
+    },
+    {
+      "upstream": "extension-drag-handle-react/src/DragHandle.test.ts",
+      "module": "drag-handle-react | DragHandle",
+      "name": "updates className without re-registering the plugin",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/EditorContent.test.ts",
+      "module": "react | createContentComponent",
+      "name": "batches synchronous renderer change notifications",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/EditorContent.test.ts",
+      "module": "react | EditorContent",
+      "name": "re-resolves the ProseMirror root when remounted into another shadow tree",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactNodeViewRenderer.test.ts",
+      "module": "react | ReactNodeViewRenderer",
+      "name": "returns a valid fallback node view before EditorContent initializes",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactNodeViewRenderer.test.ts",
+      "module": "react | ReactNodeViewRenderer",
+      "name": "renders nested node views and resolves getPos during render",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactNodeViewRenderer.test.ts",
+      "module": "react | ReactNodeViewRenderer",
+      "name": "only selects the node view targeted by ProseMirror",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactNodeViewRenderer.test.ts",
+      "module": "react | ReactNodeViewRenderer",
+      "name": "marks only node views containing the text selection as selectionInside",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactNodeViewRenderer.test.ts",
+      "module": "react | ReactNodeViewRenderer",
+      "name": "keeps selectedOnTextSelection without rerendering an unchanged node view path",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactNodeViewRenderer.test.ts",
+      "module": "react | ReactNodeViewRenderer",
+      "name": "keeps a node selected when its NodeSelection moves to an internal text selection",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactNodeViewRenderer.test.ts",
+      "module": "react | ReactNodeViewRenderer",
+      "name": "deselects a node when its NodeSelection moves to an external text selection",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactNodeViewRenderer.test.ts",
+      "module": "react | ReactNodeViewRenderer",
+      "name": "keeps new React paragraph content connected while its portal is queued",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactNodeViewRenderer.test.ts",
+      "module": "react | ReactNodeViewRenderer",
+      "name": "resolves getPos to undefined while the view desc is detached mid-update",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactNodeViewRenderer.test.ts",
+      "module": "react | ReactNodeViewRenderer",
+      "name": "does not select the node view when the selection covers its former position",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactNodeViewRenderer.test.ts",
+      "module": "react | ReactNodeViewRenderer",
+      "name": "selects the node view when it is selected at its new position",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactNodeViewRenderer.test.ts",
+      "module": "react | ReactNodeViewRenderer",
+      "name": "does not crash when node views are created while React has pending updates",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactNodeViewRenderer.test.ts",
+      "module": "react | ReactNodeViewRenderer",
+      "name": "renders node views without React warnings when setContent runs inside an effect",
+      "status": "adapted",
+      "note": "setContent in a component constructor (during render) must not throw Glimmer backtracking errors."
+    },
+    {
+      "upstream": "react/src/ReactNodeViewRenderer.test.ts",
+      "module": "react | ReactNodeViewRenderer",
+      "name": "keeps the editor intact when a component throws after node views are replaced",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactWidgetRenderer.test.ts",
+      "module": "react | ReactWidgetRenderer",
+      "name": "registers a portal for every widget",
+      "status": "adapted",
+      "note": "Counts live EmberRenderers (renderComponent) instead of portals on a mock content component."
+    },
+    {
+      "upstream": "react/src/ReactWidgetRenderer.test.ts",
+      "module": "react | ReactWidgetRenderer",
+      "name": "passes ProseMirror widget options through",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactWidgetRenderer.test.ts",
+      "module": "react | ReactWidgetRenderer",
+      "name": "does not render a mounted widget again when props are unchanged",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactWidgetRenderer.test.ts",
+      "module": "react | ReactWidgetRenderer",
+      "name": "keeps editor and getPos when mounted widget props change",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactWidgetRenderer.test.ts",
+      "module": "react | ReactWidgetRenderer",
+      "name": "keeps every widget registered when keys are reassigned by a split",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactWidgetRenderer.test.ts",
+      "module": "react | ReactWidgetRenderer",
+      "name": "keeps props from the final state when an appended transaction repairs a copied key",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactWidgetRenderer.test.ts",
+      "module": "react | ReactWidgetRenderer",
+      "name": "tears down the renderer when a widget is genuinely removed",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactWidgetRenderer.test.ts",
+      "module": "react | ReactWidgetRenderer",
+      "name": "tears down stale widgets when setContent replaces the whole document",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactWidgetRenderer.test.ts",
+      "module": "react | ReactWidgetRenderer",
+      "name": "destroys all active widget renderers when the editor is destroyed",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/ReactWidgetRenderer.test.ts",
+      "module": "react | ReactWidgetRenderer",
+      "name": "does not leak renderers after undo of a paragraph split",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/captureDOMSelection.test.ts",
+      "module": "react | captureDOMSelection",
+      "name": "restores a selection that lives inside the element",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/captureDOMSelection.test.ts",
+      "module": "react | captureDOMSelection",
+      "name": "returns null when there is no selection",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/captureDOMSelection.test.ts",
+      "module": "react | captureDOMSelection",
+      "name": "returns null when the selection is outside of the element",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/handleMobileEnter.test.ts",
+      "module": "react | handleMobileEnter",
+      "name": "handles insertParagraph once at the pending DOM caret",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/handleMobileEnter.test.ts",
+      "module": "react | handleMobileEnter",
+      "name": "handles insertLineBreak once at the pending DOM caret",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/handleMobileEnter.test.ts",
+      "module": "react | handleMobileEnter",
+      "name": "calls custom Enter handlers once with the updated selection",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/handleMobileEnter.test.ts",
+      "module": "react | handleMobileEnter",
+      "name": "preserves native Enter detection when no handler accepts it",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/handleMobileEnter.test.ts",
+      "module": "react | handleMobileEnter",
+      "name": "commits pending DOM text and selection before splitting",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/handleMobileEnter.test.ts",
+      "module": "react | handleMobileEnter",
+      "name": "preserves pending composition text when Enter arrives before compositionend",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/handleMobileEnter.test.ts",
+      "module": "react | handleMobileEnter",
+      "name": "uses custom keyboard handlers for insertParagraph",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/handleMobileEnter.test.ts",
+      "module": "react | handleMobileEnter",
+      "name": "uses custom keyboard handlers for insertLineBreak",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/handleMobileEnter.test.ts",
+      "module": "react | handleMobileEnter",
+      "name": "allows native input when no keyboard handler accepts Enter",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/handleMobileEnter.test.ts",
+      "module": "react | handleMobileEnter",
+      "name": "leaves unrelated or noncancelable input alone: {\"cancelable\":false}",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/handleMobileEnter.test.ts",
+      "module": "react | handleMobileEnter",
+      "name": "leaves unrelated or noncancelable input alone: {\"inputType\":\"insertText\"}",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/handleMobileEnter.test.ts",
+      "module": "react | handleMobileEnter",
+      "name": "respects an already handled event",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/handleMobileEnter.test.ts",
+      "module": "react | handleMobileEnter",
+      "name": "leaves desktop input alone",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/handleMobileEnter.test.ts",
+      "module": "react | handleMobileEnter",
+      "name": "leaves ordinary paragraphs alone",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/handleMobileEnter.test.ts",
+      "module": "react | handleMobileEnter",
+      "name": "leaves read-only editors alone",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/menus/BubbleMenu.test.ts",
+      "module": "react | BubbleMenu",
+      "name": "applies html props to the actual menu element",
+      "status": "adapted",
+      "note": "...attributes land on the menu content element inside the plugin element (DESIGN.md 5.8)."
+    },
+    {
+      "upstream": "react/src/menus/BubbleMenu.test.ts",
+      "module": "react | BubbleMenu",
+      "name": "creates unique plugin keys when none are provided",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/menus/FloatingMenu.test.ts",
+      "module": "react | FloatingMenu",
+      "name": "applies html props to the actual menu element",
+      "status": "adapted",
+      "note": "...attributes land on the menu content element inside the plugin element (DESIGN.md 5.8)."
+    },
+    {
+      "upstream": "react/src/menus/FloatingMenu.test.ts",
+      "module": "react | FloatingMenu",
+      "name": "creates unique plugin keys when none are provided",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/useEditorState.test.ts",
+      "module": "react | useEditorState",
+      "name": "re-renders when editor.setEditable() toggles the editable state",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/useEditorState.test.ts",
+      "module": "react | useEditorState",
+      "name": "still re-renders on a normal content-changing transaction (regression)",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/useEditorState.test.ts",
+      "module": "react | useEditorState",
+      "name": "notifies once per document change (transaction + update are deduped)",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/useEditorState.test.ts",
+      "module": "react | useEditorState",
+      "name": "still notifies on selection-only transactions (which emit no update event)",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/src/useEditorState.test.ts",
+      "module": "react | useEditorState",
+      "name": "does not overflow the stack when the selected state holds circular references",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/tests/integration/mobileNodeViewMutations.test.ts",
+      "module": "react | React node view portal mutations after Enter",
+      "name": "ignores portal mounting and contentDOM moves on iOS",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/tests/integration/mobileNodeViewMutations.test.ts",
+      "module": "react | React node view portal mutations after Enter",
+      "name": "ignores portal mounting and contentDOM moves on Android",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/tests/integration/mobileNodeViewMutations.test.ts",
+      "module": "react | React node view portal mutations after Enter",
+      "name": "ignores portal mounting and contentDOM moves on desktop",
+      "status": "ported"
+    },
+    {
+      "upstream": "react/tests/integration/useClientBoundary.test.ts",
+      "module": "react | use client boundary",
+      "name": "src/index.ts starts with the \"use client\" directive",
+      "status": "n/a",
+      "note": "React Server Components directive; Ember has no RSC."
+    },
+    {
+      "upstream": "react/tests/integration/useClientBoundary.test.ts",
+      "module": "react | use client boundary",
+      "name": "src/menus/index.ts starts with the \"use client\" directive",
+      "status": "n/a",
+      "note": "React Server Components directive; Ember has no RSC."
+    },
+    {
+      "upstream": "vue-3/src/Editor.test.ts",
+      "module": "vue-3 | Editor",
+      "name": "updates Vue effects that read the editor state",
+      "status": "adapted",
+      "note": "Ember autotracking (a tracked cache) instead of a Vue effect."
+    },
+    {
+      "upstream": "vue-3/src/EditorContent.test.ts",
+      "module": "vue-3 | EditorContent",
+      "name": "re-resolves the ProseMirror root when remounted into another shadow tree",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueMarkViewRenderer.test.ts",
+      "module": "vue-3 | VueMarkViewRenderer IME composition",
+      "name": "should handle rapid content changes without errors",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueMarkViewRenderer.test.ts",
+      "module": "vue-3 | VueMarkViewRenderer IME composition",
+      "name": "should allow multiple destroy calls without errors",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueMarkViewRenderer.test.ts",
+      "module": "vue-3 | VueMarkViewRenderer IME composition",
+      "name": "should handle content replacement without errors",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueNodeViewRenderer.test.ts",
+      "module": "vue-3 | VueNodeViewRenderer contentDOM",
+      "name": "does not thrash the DOM when <node-view-content> is absent",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueNodeViewRenderer.test.ts",
+      "module": "vue-3 | VueNodeViewRenderer contentDOM",
+      "name": "returns null for leaf nodes",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueNodeViewRenderer.test.ts",
+      "module": "vue-3 | VueNodeViewRenderer contentDOM",
+      "name": "works with <node-view-content> in the component",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueNodeViewRenderer.test.ts",
+      "module": "vue-3 | VueNodeViewRenderer contentDOM",
+      "name": "adopts <node-view-content as=\"tbody\"> as the contentDOM instead of nesting a wrapper div inside it",
+      "status": "adapted",
+      "note": "Async portal rendering can not adopt the element; contentDOMElementTag \"tr\" keeps a valid table body (DESIGN.md 5.5)."
+    },
+    {
+      "upstream": "vue-3/src/VueNodeViewRenderer.test.ts",
+      "module": "vue-3 | VueNodeViewRenderer contentDOM",
+      "name": "does not throw on destroy",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueNodeViewRenderer.test.ts",
+      "module": "vue-3 | VueNodeViewRenderer contentDOM",
+      "name": "ignores contentDOMElementTag when a real <node-view-content> is present",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueNodeViewRenderer.test.ts",
+      "module": "vue-3 | VueNodeViewRenderer contentDOM",
+      "name": "use custom content dom element tag as the fallback when there is no <node-view-content>",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueRenderer.test.ts",
+      "module": "vue-3 | VueRenderer",
+      "name": "should initialize with destroyed flag set to false",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueRenderer.test.ts",
+      "module": "vue-3 | VueRenderer",
+      "name": "should set destroyed flag to true after destroy",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueRenderer.test.ts",
+      "module": "vue-3 | VueRenderer",
+      "name": "should allow multiple destroy calls without errors",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueRenderer.test.ts",
+      "module": "vue-3 | VueRenderer",
+      "name": "should not update props when destroyed",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueRenderer.test.ts",
+      "module": "vue-3 | VueRenderer",
+      "name": "should not render when destroyed",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueRenderer.test.ts",
+      "module": "vue-3 | VueRenderer",
+      "name": "should handle props updates before destroy",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueRenderer.test.ts",
+      "module": "vue-3 | VueRenderer",
+      "name": "should create and render element",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueWidgetRenderer.test.ts",
+      "module": "vue-3 | VueWidgetRenderer",
+      "name": "renders a widget per paragraph",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueWidgetRenderer.test.ts",
+      "module": "vue-3 | VueWidgetRenderer",
+      "name": "passes ProseMirror widget options through",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueWidgetRenderer.test.ts",
+      "module": "vue-3 | VueWidgetRenderer",
+      "name": "does not re-render widgets when props are unchanged on a transaction",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueWidgetRenderer.test.ts",
+      "module": "vue-3 | VueWidgetRenderer",
+      "name": "does not push props while a transaction is being applied",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueWidgetRenderer.test.ts",
+      "module": "vue-3 | VueWidgetRenderer",
+      "name": "never drops editor/getPos from widget props across updates",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueWidgetRenderer.test.ts",
+      "module": "vue-3 | VueWidgetRenderer",
+      "name": "keeps every widget mounted when keys are reassigned by a split",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueWidgetRenderer.test.ts",
+      "module": "vue-3 | VueWidgetRenderer",
+      "name": "removes the widget when a paragraph is removed",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueWidgetRenderer.test.ts",
+      "module": "vue-3 | VueWidgetRenderer",
+      "name": "removes stale widgets when setContent replaces the whole document",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueWidgetRenderer.test.ts",
+      "module": "vue-3 | VueWidgetRenderer",
+      "name": "destroys all active widget components when the editor is destroyed",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueWidgetRenderer.test.ts",
+      "module": "vue-3 | VueWidgetRenderer",
+      "name": "does not leak components after undo of a paragraph split",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueWidgetRenderer.test.ts",
+      "module": "vue-3 | VueWidgetRenderer",
+      "name": "does not leak editor/getPos as DOM attributes without inheritAttrs: false",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/VueWidgetRenderer.test.ts",
+      "module": "vue-3 | VueWidgetRenderer",
+      "name": "keeps the component prop options: defaults and Boolean casting",
+      "status": "n/a",
+      "note": "Vue prop options (defaults, Boolean casting); Glimmer args have no declared props."
+    },
+    {
+      "upstream": "vue-3/src/VueWidgetRenderer.test.ts",
+      "module": "vue-3 | VueWidgetRenderer",
+      "name": "renders a plain functional component",
+      "status": "adapted",
+      "note": "Ember template-only component."
+    },
+    {
+      "upstream": "vue-3/src/VueWidgetRenderer.test.ts",
+      "module": "vue-3 | VueWidgetRenderer",
+      "name": "keeps an array props declaration on a functional component",
+      "status": "n/a",
+      "note": "Vue functional-component props arrays; no Ember equivalent."
+    },
+    {
+      "upstream": "vue-3/src/VueWidgetRenderer.test.ts",
+      "module": "vue-3 | VueWidgetRenderer",
+      "name": "gives the component setup an emit function",
+      "status": "adapted",
+      "note": "Ember components emit through callback args."
+    },
+    {
+      "upstream": "vue-3/src/useEditor.test.ts",
+      "module": "vue-3 | useEditor",
+      "name": "should not replace Vue-owned DOM on unmount",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/src/utils/undeclaredWidgetProps.test.ts",
+      "module": "vue-3 | undeclaredWidgetProps",
+      "name": "declares the context props a component does not declare",
+      "status": "n/a",
+      "note": "Vue props-declaration utility; Glimmer components take any named arg."
+    },
+    {
+      "upstream": "vue-3/src/utils/undeclaredWidgetProps.test.ts",
+      "module": "vue-3 | undeclaredWidgetProps",
+      "name": "skips props the component already declares",
+      "status": "n/a",
+      "note": "Vue props-declaration utility; Glimmer components take any named arg."
+    },
+    {
+      "upstream": "vue-3/src/utils/undeclaredWidgetProps.test.ts",
+      "module": "vue-3 | undeclaredWidgetProps",
+      "name": "declares passed props the component is missing",
+      "status": "n/a",
+      "note": "Vue props-declaration utility; Glimmer components take any named arg."
+    },
+    {
+      "upstream": "vue-3/src/utils/undeclaredWidgetProps.test.ts",
+      "module": "vue-3 | undeclaredWidgetProps",
+      "name": "reads array prop declarations",
+      "status": "n/a",
+      "note": "Vue props-declaration utility; Glimmer components take any named arg."
+    },
+    {
+      "upstream": "vue-3/src/utils/undeclaredWidgetProps.test.ts",
+      "module": "vue-3 | undeclaredWidgetProps",
+      "name": "reads props from extends and mixins",
+      "status": "n/a",
+      "note": "Vue props-declaration utility; Glimmer components take any named arg."
+    },
+    {
+      "upstream": "vue-3/src/utils/undeclaredWidgetProps.test.ts",
+      "module": "vue-3 | undeclaredWidgetProps",
+      "name": "handles a component without props",
+      "status": "n/a",
+      "note": "Vue props-declaration utility; Glimmer components take any named arg."
+    },
+    {
+      "upstream": "vue-3/tests/integration/history.test.ts",
+      "module": "vue-3 | collaboration undo and redo",
+      "name": "preserves undo and redo after plugin registration and removal in core",
+      "status": "ported"
+    },
+    {
+      "upstream": "vue-3/tests/integration/history.test.ts",
+      "module": "vue-3 | collaboration undo and redo",
+      "name": "preserves undo and redo after plugin registration and removal in Vue 3",
+      "status": "ported"
+    }
+  ]
+}
