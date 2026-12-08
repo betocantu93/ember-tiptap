@@ -1,7 +1,6 @@
 import { module, test } from 'qunit';
 import { Editor as CoreEditor } from '@tiptap/core';
 
-
 import type { Editor, EditorStateSnapshot } from '#src/index.ts';
 import { useEditorState } from '#src/index.ts';
 
@@ -14,7 +13,8 @@ module('Integration | types', function () {
     const selector = (ctx: { editor: Editor }) => ctx.editor.isEditable;
     const owner = {};
     const state = useEditorState(owner, { editor: core, selector });
-    const snapshotSelector = (ctx: EditorStateSnapshot<CoreEditor>) => ctx.transactionNumber;
+    const snapshotSelector = (ctx: EditorStateSnapshot<CoreEditor>) =>
+      ctx.transactionNumber;
 
     useEditorState(owner, { editor: asEmber, selector: snapshotSelector });
 

@@ -126,7 +126,6 @@ export class Editor extends CoreEditor {
     this.on('destroy', () => disposed.add(this));
   }
 
-
   override get state(): EditorState {
     entangle(this);
 
