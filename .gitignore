@@ -26,3 +26,4 @@ blob-report/
 # potentially containing secrets
 *.local
 .claude/
+tests/playwright/.cache/

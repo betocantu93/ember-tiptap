@@ -1,0 +1,18 @@
+{
+  "name": "playwright",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Tiptap's demo e2e specs (vendored verbatim, see UPSTREAM.json), run against the Ember demos",
+  "type": "module",
+  "scripts": {
+    "test:ember": "playwright test",
+    "test:ember:chromium": "playwright test --project=chromium",
+    "test:ember:ui": "playwright test --ui"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@tiptap/core": "^3.35.2",
+    "@types/node": "^22.0.0",
+    "typescript": "~6.0.3"
+  }
+}
