@@ -16,3 +16,10 @@ autoInstallPeers: false
 # we want true isolation,
 # if a dependency is not declared, we want an error
 resolvePeersFromWorkspaceRoot: false
+
+# Run the vendored demo specs against the ProseMirror upstream's CI uses (tiptap v3.35.2's lockfile
+# pins prosemirror-view 1.42.6). 1.44 changed click handling (handleClickOn only fires on mouseup
+# when the click could start a drag), which some upstream specs depend on. Workspace-only: apps
+# using the published ember-tiptap get whatever @tiptap/pm resolves.
+overrides:
+  prosemirror-view: 1.42.6

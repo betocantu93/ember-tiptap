@@ -1,0 +1,1495 @@
+{
+  "tag": "v3.35.2",
+  "examples": [
+    {
+      "upstream": "demos/src/Bugs/AndroidBackspace (React)",
+      "page": "",
+      "ember": "app/demos/Bugs/AndroidBackspace",
+      "docs": "[Bugs](/examples/all-bugs)",
+      "spec": true,
+      "specTests": 1,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Commands/Cut (React)",
+      "page": "",
+      "ember": "app/demos/Commands/Cut",
+      "docs": "[Commands](/examples/all-commands)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Commands/InsertContent (React)",
+      "page": "",
+      "ember": "app/demos/Commands/InsertContent",
+      "docs": "[Commands](/examples/all-commands)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Commands/InsertContentApplyingRules (React)",
+      "page": "",
+      "ember": "app/demos/Commands/InsertContentApplyingRules",
+      "docs": "[Commands](/examples/all-commands)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Commands/SetContent (React)",
+      "page": "",
+      "ember": "app/demos/Commands/SetContent",
+      "docs": "[Commands](/examples/all-commands)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Demos/CollaborationSplitPane (React)",
+      "page": "[Collaborative editing](https://tiptap.dev/docs/examples/advanced/collaborative-editing)",
+      "ember": "app/demos/Demos/CollaborationSplitPane",
+      "docs": "[Collaborative editing](/examples/collaborative-editing)",
+      "spec": true,
+      "specTests": 2,
+      "status": "ported",
+      "note": "Tiptap Cloud replaced by two local Y.Docs + Awareness synced in the page."
+    },
+    {
+      "upstream": "demos/src/Demos/SingleRoomCollab (React)",
+      "page": "",
+      "ember": "app/demos/Demos/SingleRoomCollab",
+      "docs": "[Demos](/examples/all-demos)",
+      "spec": true,
+      "specTests": 1,
+      "status": "ported",
+      "note": "Provider replaced by one local Y.Doc + Awareness."
+    },
+    {
+      "upstream": "demos/src/Examples/Accessibility (React)",
+      "page": "",
+      "ember": "app/demos/Examples/Accessibility",
+      "docs": "[Examples](/examples/all-examples)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported",
+      "note": "...attributes land on the menu content element (DESIGN.md 5.8); focus handling adapted."
+    },
+    {
+      "upstream": "demos/src/Examples/AutolinkValidation (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Examples/AutolinkValidation",
+      "docs": "[Examples](/examples/all-examples)",
+      "spec": true,
+      "specTests": 7,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/Book (React, Vue)",
+      "page": "[Long texts](https://tiptap.dev/docs/examples/basics/long-texts)",
+      "ember": "app/demos/Examples/Book",
+      "docs": "[Long texts](/examples/long-texts)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/CSSModules (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Examples/CSSModules",
+      "docs": "[Examples](/examples/all-examples)",
+      "spec": true,
+      "specTests": 1,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/CodeBlockLanguage (React, Vue)",
+      "page": "[Syntax highlighting](https://tiptap.dev/docs/examples/advanced/syntax-highlighting)",
+      "ember": "app/demos/Examples/CodeBlockLanguage",
+      "docs": "[Syntax highlighting](/examples/syntax-highlighting)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/CollaborativeEditing (React, Vue)",
+      "page": "[Collaborative editing](https://tiptap.dev/docs/examples/advanced/collaborative-editing)",
+      "ember": "app/demos/Examples/CollaborativeEditing",
+      "docs": "[Collaborative editing](/examples/collaborative-editing)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported",
+      "note": "Hosted provider replaced by two Y.Docs + Awareness synced in the page; a second editor plays the other visitor."
+    },
+    {
+      "upstream": "demos/src/Examples/Community (React, Vue)",
+      "page": "[Mentions](https://tiptap.dev/docs/examples/advanced/mentions)",
+      "ember": "app/demos/Examples/Community",
+      "docs": "[Mentions](/examples/mentions)",
+      "spec": true,
+      "specTests": 2,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/CrossEditorDrop (React)",
+      "page": "",
+      "ember": "app/demos/Examples/CrossEditorDrop",
+      "docs": "[Examples](/examples/all-examples)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/CustomDocument (React, Vue)",
+      "page": "[Forced content structure](https://tiptap.dev/docs/examples/advanced/forced-content-structure)",
+      "ember": "app/demos/Examples/CustomDocument",
+      "docs": "[Forced content structure](/examples/forced-content-structure)",
+      "spec": true,
+      "specTests": 5,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/CustomParagraph (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Examples/CustomParagraph",
+      "docs": "[Examples](/examples/all-examples)",
+      "spec": true,
+      "specTests": 1,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/DecorationComponents (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Examples/DecorationComponents",
+      "docs": "[Examples](/examples/all-examples)",
+      "spec": true,
+      "specTests": 7,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/Decorations (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Examples/Decorations",
+      "docs": "[Examples](/examples/all-examples)",
+      "spec": true,
+      "specTests": 4,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/Default (React, Svelte, Vue)",
+      "page": "[Default text editor](https://tiptap.dev/docs/examples/basics/default-text-editor)",
+      "ember": "app/demos/Examples/Default",
+      "docs": "[Default text editor](/examples/default-text-editor)",
+      "spec": true,
+      "specTests": 10,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/Drawing (Vue)",
+      "page": "[Drawing](https://tiptap.dev/docs/examples/advanced/drawing)",
+      "ember": "app/demos/Examples/Drawing",
+      "docs": "[Drawing](/examples/drawing)",
+      "spec": true,
+      "specTests": 3,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/EnterShortcuts (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Examples/EnterShortcuts",
+      "docs": "[Examples](/examples/all-examples)",
+      "spec": true,
+      "specTests": 3,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/Formatting (React, Vue)",
+      "page": "[Text formatting](https://tiptap.dev/docs/examples/basics/formatting)",
+      "ember": "app/demos/Examples/Formatting",
+      "docs": "[Text formatting](/examples/formatting)",
+      "spec": true,
+      "specTests": 2,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/Images (React, Vue)",
+      "page": "[Images](https://tiptap.dev/docs/examples/basics/images)",
+      "ember": "app/demos/Examples/Images",
+      "docs": "[Images](/examples/images)",
+      "spec": true,
+      "specTests": 1,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/InteractivityComponent (React, Vue)",
+      "page": "[Interactive node views](https://tiptap.dev/docs/examples/advanced/interactive-react-and-vue-views)",
+      "ember": "app/demos/Examples/InteractivityComponent",
+      "docs": "[Interactive node views](/examples/interactive-node-views)",
+      "spec": true,
+      "specTests": 2,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/InteractivityComponentContent (React, Vue)",
+      "page": "[Interactive node views](https://tiptap.dev/docs/examples/advanced/interactive-react-and-vue-views)",
+      "ember": "app/demos/Examples/InteractivityComponentContent",
+      "docs": "[Interactive node views](/examples/interactive-node-views)",
+      "spec": true,
+      "specTests": 4,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/InteractivityComponentProvideInject (Vue)",
+      "page": "[Interactive node views](https://tiptap.dev/docs/examples/advanced/interactive-react-and-vue-views)",
+      "ember": "app/demos/Examples/InteractivityComponentProvideInject",
+      "docs": "[Interactive node views](/examples/interactive-node-views)",
+      "spec": true,
+      "specTests": 3,
+      "status": "ported",
+      "note": "Vue provide/inject becomes a service read by the node view."
+    },
+    {
+      "upstream": "demos/src/Examples/JSX (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Examples/JSX",
+      "docs": "[Examples](/examples/all-examples)",
+      "spec": true,
+      "specTests": 2,
+      "status": "ported",
+      "note": "Calls Tiptap's JSX runtime (h) directly; the app has no JSX transform."
+    },
+    {
+      "upstream": "demos/src/Examples/MarkdownShortcuts (React, Vue)",
+      "page": "[Markdown shortcuts](https://tiptap.dev/docs/examples/basics/markdown-shortcuts)",
+      "ember": "app/demos/Examples/MarkdownShortcuts",
+      "docs": "[Markdown shortcuts](/examples/markdown-shortcuts)",
+      "spec": true,
+      "specTests": 6,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/Menus (React, Vue)",
+      "page": "[Menus](https://tiptap.dev/docs/examples/advanced/menus)",
+      "ember": "app/demos/Examples/Menus",
+      "docs": "[Menus](/examples/menus)",
+      "spec": true,
+      "specTests": 3,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/Minimal (React, Vue)",
+      "page": "[Minimal setup](https://tiptap.dev/docs/examples/basics/minimal-setup)",
+      "ember": "app/demos/Examples/Minimal",
+      "docs": "[Minimal setup](/examples/minimal-setup)",
+      "spec": true,
+      "specTests": 4,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/MultiMention (React, Vue)",
+      "page": "[Mentions](https://tiptap.dev/docs/examples/advanced/mentions)",
+      "ember": "app/demos/Examples/MultiMention",
+      "docs": "[Mentions](/examples/mentions)",
+      "spec": true,
+      "specTests": 23,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/NodePos (React)",
+      "page": "",
+      "ember": "app/demos/Examples/NodePos",
+      "docs": "[Examples](/examples/all-examples)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/Performance (React)",
+      "page": "[Performance](https://tiptap.dev/docs/examples/advanced/react-performance)",
+      "ember": "app/demos/Examples/Performance",
+      "docs": "[Performance](/examples/performance)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported",
+      "note": "Counts toolbar state recomputations (Glimmer has no component re-render)."
+    },
+    {
+      "upstream": "demos/src/Examples/ResizableImages (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Examples/ResizableImages",
+      "docs": "[Examples](/examples/all-examples)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/ResizableNodes (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Examples/ResizableNodes",
+      "docs": "[Examples](/examples/all-examples)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/Savvy (React, Vue)",
+      "page": "[Clever editor](https://tiptap.dev/docs/examples/advanced/clever-editor)",
+      "ember": "app/demos/Examples/Savvy",
+      "docs": "[Clever editor](/examples/clever-editor)",
+      "spec": true,
+      "specTests": 2,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/StaticRendering (React)",
+      "page": "",
+      "ember": "app/demos/Examples/StaticRendering",
+      "docs": "[Examples](/examples/all-examples)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported",
+      "note": "React tab becomes an Ember tab (static-renderer's renderToElement + Glimmer components in place)."
+    },
+    {
+      "upstream": "demos/src/Examples/StaticRenderingAdvanced (React)",
+      "page": "",
+      "ember": "app/demos/Examples/StaticRenderingAdvanced",
+      "docs": "[Examples](/examples/all-examples)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported",
+      "note": "Glimmer target for static-renderer's renderToElement."
+    },
+    {
+      "upstream": "demos/src/Examples/SuggestionPositioning (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Examples/SuggestionPositioning",
+      "docs": "[Examples](/examples/all-examples)",
+      "spec": true,
+      "specTests": 5,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/Tables (React, Vue)",
+      "page": "[Tables](https://tiptap.dev/docs/examples/basics/tables)",
+      "ember": "app/demos/Examples/Tables",
+      "docs": "[Tables](/examples/tables)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/Tasks (React, Vue)",
+      "page": "[Tasks](https://tiptap.dev/docs/examples/basics/tasks)",
+      "ember": "app/demos/Examples/Tasks",
+      "docs": "[Tasks](/examples/tasks)",
+      "spec": true,
+      "specTests": 3,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/TextDirection (React)",
+      "page": "[Text direction](https://tiptap.dev/docs/examples/basics/text-direction)",
+      "ember": "app/demos/Examples/TextDirection",
+      "docs": "[Text direction](/examples/text-direction)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/TransformPastedHTML (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Examples/TransformPastedHTML",
+      "docs": "[Examples](/examples/all-examples)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Examples/Transition (Vue)",
+      "page": "",
+      "ember": "app/demos/Examples/Transition",
+      "docs": "[Examples](/examples/all-examples)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported",
+      "note": "Vue <transition> becomes a small fade-toggle component."
+    },
+    {
+      "upstream": "demos/src/Examples/TypographyRTL (React)",
+      "page": "",
+      "ember": "app/demos/Examples/TypographyRTL",
+      "docs": "[Examples](/examples/all-examples)",
+      "spec": true,
+      "specTests": 4,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Experiments/All (Vue)",
+      "page": "",
+      "ember": "app/demos/Experiments/All",
+      "docs": "[Experiments](/examples/all-experiments)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Experiments/CollaborationAnnotation (Vue)",
+      "page": "",
+      "ember": "app/demos/Experiments/CollaborationAnnotation",
+      "docs": "[Experiments](/examples/all-experiments)",
+      "spec": true,
+      "specTests": 8,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Experiments/CollaborationMappingPerformance (React)",
+      "page": "",
+      "ember": "app/demos/Experiments/CollaborationMappingPerformance",
+      "docs": "[Experiments](/examples/all-experiments)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported",
+      "note": "y-webrtc dropped; local Y.Doc."
+    },
+    {
+      "upstream": "demos/src/Experiments/Commands (Vue)",
+      "page": "[Slash commands](https://tiptap.dev/docs/examples/experiments/slash-commands)",
+      "ember": "app/demos/Experiments/Commands",
+      "docs": "[Slash commands](/examples/slash-commands)",
+      "spec": true,
+      "specTests": 3,
+      "status": "ported",
+      "note": "Slash commands; list rendered with EmberRenderer."
+    },
+    {
+      "upstream": "demos/src/Experiments/DestroyingEditor (Vue)",
+      "page": "",
+      "ember": "app/demos/Experiments/DestroyingEditor",
+      "docs": "[Experiments](/examples/all-experiments)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Experiments/Embeds (Vue)",
+      "page": "[iframe embeds](https://tiptap.dev/docs/examples/experiments/iframe)",
+      "ember": "app/demos/Experiments/Embeds",
+      "docs": "[iframe embeds](/examples/iframe)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Experiments/ExtensionStorage (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Experiments/ExtensionStorage",
+      "docs": "[Experiments](/examples/all-experiments)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Experiments/Figure (Vue)",
+      "page": "[Figure](https://tiptap.dev/docs/examples/experiments/figure)",
+      "ember": "app/demos/Experiments/Figure",
+      "docs": "[Figure](/examples/figure)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Experiments/GenericFigure (Vue)",
+      "page": "[Generic figure](https://tiptap.dev/docs/examples/experiments/generic-figure)",
+      "ember": "app/demos/Experiments/GenericFigure",
+      "docs": "[Generic figure](/examples/generic-figure)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Experiments/GlobalDragHandle (Vue)",
+      "page": "",
+      "ember": "app/demos/Experiments/GlobalDragHandle",
+      "docs": "[Experiments](/examples/all-experiments)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Experiments/InputRuleUndo (React)",
+      "page": "",
+      "ember": "app/demos/Experiments/InputRuleUndo",
+      "docs": "[Experiments](/examples/all-experiments)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Experiments/IsolatingClear (React)",
+      "page": "",
+      "ember": "app/demos/Experiments/IsolatingClear",
+      "docs": "[Experiments](/examples/all-experiments)",
+      "spec": true,
+      "specTests": 1,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Experiments/Linter (Vue)",
+      "page": "[Linting](https://tiptap.dev/docs/examples/experiments/linting)",
+      "ember": "app/demos/Experiments/Linter",
+      "docs": "[Linting](/examples/linting)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Experiments/MultipleEditorStyles (React)",
+      "page": "",
+      "ember": "app/demos/Experiments/MultipleEditorStyles",
+      "docs": "[Experiments](/examples/all-experiments)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Experiments/MultipleEditors (Vue)",
+      "page": "[Collaborative fields](https://tiptap.dev/docs/examples/experiments/collaborative-fields)",
+      "ember": "app/demos/Experiments/MultipleEditors",
+      "docs": "[Collaborative fields](/examples/collaborative-fields)",
+      "spec": true,
+      "specTests": 1,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Experiments/OnDelete (React)",
+      "page": "",
+      "ember": "app/demos/Experiments/OnDelete",
+      "docs": "[Experiments](/examples/all-experiments)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported",
+      "note": "Upstream reads newPos, which v3's delete event lacks (throws); uses newFrom."
+    },
+    {
+      "upstream": "demos/src/Experiments/OnUpdateRerender (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Experiments/OnUpdateRerender",
+      "docs": "[Experiments](/examples/all-experiments)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Experiments/Tailwind (JS)",
+      "page": "",
+      "ember": "app/demos/Experiments/Tailwind",
+      "docs": "[Experiments](/examples/all-experiments)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported",
+      "note": "No Tailwind in the app: equivalent plain CSS for the prose classes."
+    },
+    {
+      "upstream": "demos/src/Extensions/BackgroundColor (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/BackgroundColor",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/BubbleMenu (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/BubbleMenu",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/CharacterCount (React, Vue)",
+      "page": "[Character count](https://tiptap.dev/docs/editor/extensions/functionality/character-count)",
+      "ember": "app/demos/Extensions/CharacterCount",
+      "docs": "[Character count](/examples/character-count)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/Collaboration (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/Collaboration",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported",
+      "note": "y-webrtc replaced by two Y.Docs synced in the page."
+    },
+    {
+      "upstream": "demos/src/Extensions/CollaborationCaret (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/CollaborationCaret",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported",
+      "note": "Two local peers with their own Awareness."
+    },
+    {
+      "upstream": "demos/src/Extensions/CollaborationContentCheck (React)",
+      "page": "",
+      "ember": "app/demos/Extensions/CollaborationContentCheck",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/CollaborationDeletedSnapshot (React)",
+      "page": "",
+      "ember": "app/demos/Extensions/CollaborationDeletedSnapshot",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": true,
+      "specTests": 1,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/CollaborationMapPositions (React)",
+      "page": "",
+      "ember": "app/demos/Extensions/CollaborationMapPositions",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/CollaborationWithMenus (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/CollaborationWithMenus",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported",
+      "note": "Two local peers."
+    },
+    {
+      "upstream": "demos/src/Extensions/Color (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/Color",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/DragHandle (React, Vue)",
+      "page": "[Drag handle](https://tiptap.dev/docs/editor/extensions/functionality/drag-handle-react)",
+      "ember": "app/demos/Extensions/DragHandle",
+      "docs": "[Drag handle](/examples/drag-handle)",
+      "spec": true,
+      "specTests": 1,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/DragHandleWithNodeViews (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/DragHandleWithNodeViews",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/Dropcursor (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/Dropcursor",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/FileHandler (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/FileHandler",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/FindAndReplace (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/FindAndReplace",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/FindAndReplaceContinuedParagraphs (React)",
+      "page": "",
+      "ember": "app/demos/Extensions/FindAndReplaceContinuedParagraphs",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": true,
+      "specTests": 3,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/FloatingMenu (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/FloatingMenu",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": true,
+      "specTests": 2,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/Focus (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/Focus",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": true,
+      "specTests": 1,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/FontFamily (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/FontFamily",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/FontSize (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/FontSize",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/Gapcursor (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/Gapcursor",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/InvisibleCharacters (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/InvisibleCharacters",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/LineHeight (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/LineHeight",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/ListKeymap (React)",
+      "page": "",
+      "ember": "app/demos/Extensions/ListKeymap",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": true,
+      "specTests": 12,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/Mathematics (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/Mathematics",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported",
+      "note": "Upstream calls setInlineMath/setBlockMath, which 3.35.2 doesn't have; uses insertInlineMath/insertBlockMath."
+    },
+    {
+      "upstream": "demos/src/Extensions/Placeholder (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/Placeholder",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/SchemaSpec (React)",
+      "page": "",
+      "ember": "app/demos/Extensions/SchemaSpec",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": true,
+      "specTests": 2,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/Selection (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/Selection",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": true,
+      "specTests": 1,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/TableOfContents (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/TableOfContents",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/TextAlign (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/TextAlign",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": true,
+      "specTests": 7,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/TrailingNode (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/TrailingNode",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/Typography (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/Typography",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": true,
+      "specTests": 3,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/TypographyWithOverrides (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/TypographyWithOverrides",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": true,
+      "specTests": 1,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/UndoRedo (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/UndoRedo",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": true,
+      "specTests": 6,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/UniqueID (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Extensions/UniqueID",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Extensions/UniqueIDWithYdoc (React)",
+      "page": "",
+      "ember": "app/demos/Extensions/UniqueIDWithYdoc",
+      "docs": "[Extensions](/examples/all-extensions)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported",
+      "note": "@hocuspocus/transformer replaced by prosemirrorJSONToYDoc from @tiptap/y-tiptap."
+    },
+    {
+      "upstream": "demos/src/GuideContent/ExportHTML (React, Vue)",
+      "page": "",
+      "ember": "app/demos/GuideContent/ExportHTML",
+      "docs": "[GuideContent](/examples/all-guidecontent)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/GuideContent/ExportJSON (React, Vue)",
+      "page": "",
+      "ember": "app/demos/GuideContent/ExportJSON",
+      "docs": "[GuideContent](/examples/all-guidecontent)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/GuideContent/GenerateHTML (React, Vue)",
+      "page": "",
+      "ember": "app/demos/GuideContent/GenerateHTML",
+      "docs": "[GuideContent](/examples/all-guidecontent)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/GuideContent/GenerateJSON (React, Vue)",
+      "page": "",
+      "ember": "app/demos/GuideContent/GenerateJSON",
+      "docs": "[GuideContent](/examples/all-guidecontent)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/GuideContent/GenerateText (React, Vue)",
+      "page": "",
+      "ember": "app/demos/GuideContent/GenerateText",
+      "docs": "[GuideContent](/examples/all-guidecontent)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/GuideContent/ReadOnly (React, Vue)",
+      "page": "",
+      "ember": "app/demos/GuideContent/ReadOnly",
+      "docs": "[GuideContent](/examples/all-guidecontent)",
+      "spec": true,
+      "specTests": 2,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/GuideContent/StaticRenderHTML (React, Vue)",
+      "page": "",
+      "ember": "app/demos/GuideContent/StaticRenderHTML",
+      "docs": "[GuideContent](/examples/all-guidecontent)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/GuideContent/StaticRenderReact (React)",
+      "page": "",
+      "ember": "app/demos/GuideContent/StaticRenderReact",
+      "docs": "[GuideContent](/examples/all-guidecontent)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported",
+      "note": "No Glimmer target in @tiptap/static-renderer: renders DOM nodes with its generic renderToElement."
+    },
+    {
+      "upstream": "demos/src/GuideGettingStarted/VModel (Vue)",
+      "page": "",
+      "ember": "app/demos/GuideGettingStarted/VModel",
+      "docs": "[GuideGettingStarted](/examples/all-guidegettingstarted)",
+      "spec": true,
+      "specTests": 1,
+      "status": "ported",
+      "note": "v-model becomes @value + @onUpdate."
+    },
+    {
+      "upstream": "demos/src/GuideMarkViews/ReactComponent (React)",
+      "page": "",
+      "ember": "app/demos/GuideMarkViews/ReactComponent",
+      "docs": "[GuideMarkViews](/examples/all-guidemarkviews)",
+      "spec": true,
+      "specTests": 4,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/GuideMarkViews/VueComponent (Vue)",
+      "page": "",
+      "ember": "app/demos/GuideMarkViews/VueComponent",
+      "docs": "[GuideMarkViews](/examples/all-guidemarkviews)",
+      "spec": true,
+      "specTests": 3,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/GuideNodeViews/Decorations (React, Vue)",
+      "page": "",
+      "ember": "app/demos/GuideNodeViews/Decorations",
+      "docs": "[GuideNodeViews](/examples/all-guidenodeviews)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/GuideNodeViews/DragHandle (React, Vue)",
+      "page": "[Drag handle](https://tiptap.dev/docs/editor/extensions/functionality/drag-handle-react)",
+      "ember": "app/demos/GuideNodeViews/DragHandle",
+      "docs": "[Drag handle](/examples/drag-handle)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/GuideNodeViews/JavaScript (Vue)",
+      "page": "",
+      "ember": "app/demos/GuideNodeViews/JavaScript",
+      "docs": "[GuideNodeViews](/examples/all-guidenodeviews)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/GuideNodeViews/JavaScriptContent (Vue)",
+      "page": "",
+      "ember": "app/demos/GuideNodeViews/JavaScriptContent",
+      "docs": "[GuideNodeViews](/examples/all-guidenodeviews)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/GuideNodeViews/ReactComponent (React)",
+      "page": "",
+      "ember": "app/demos/GuideNodeViews/ReactComponent",
+      "docs": "[GuideNodeViews](/examples/all-guidenodeviews)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/GuideNodeViews/ReactComponentContent (React)",
+      "page": "",
+      "ember": "app/demos/GuideNodeViews/ReactComponentContent",
+      "docs": "[GuideNodeViews](/examples/all-guidenodeviews)",
+      "spec": true,
+      "specTests": 1,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/GuideNodeViews/ReactComponentContext (React)",
+      "page": "",
+      "ember": "app/demos/GuideNodeViews/ReactComponentContext",
+      "docs": "[GuideNodeViews](/examples/all-guidenodeviews)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported",
+      "note": "React context becomes a service."
+    },
+    {
+      "upstream": "demos/src/GuideNodeViews/VueComponent (Vue)",
+      "page": "",
+      "ember": "app/demos/GuideNodeViews/VueComponent",
+      "docs": "[GuideNodeViews](/examples/all-guidenodeviews)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/GuideNodeViews/VueComponentContent (Vue)",
+      "page": "",
+      "ember": "app/demos/GuideNodeViews/VueComponentContent",
+      "docs": "[GuideNodeViews](/examples/all-guidenodeviews)",
+      "spec": true,
+      "specTests": 1,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Markdown/CustomSyntax (React)",
+      "page": "[Markdown](https://tiptap.dev/docs/editor/markdown)",
+      "ember": "app/demos/Markdown/CustomSyntax",
+      "docs": "[Markdown](/examples/markdown)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Markdown/Full (React)",
+      "page": "[Markdown](https://tiptap.dev/docs/editor/markdown)",
+      "ember": "app/demos/Markdown/Full",
+      "docs": "[Markdown](/examples/markdown)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Markdown/Parse (React)",
+      "page": "[Markdown](https://tiptap.dev/docs/editor/markdown)",
+      "ember": "app/demos/Markdown/Parse",
+      "docs": "[Markdown](/examples/markdown)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Markdown/Serialize (React)",
+      "page": "[Markdown](https://tiptap.dev/docs/editor/markdown)",
+      "ember": "app/demos/Markdown/Serialize",
+      "docs": "[Markdown](/examples/markdown)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Marks/Bold (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Marks/Bold",
+      "docs": "[Marks](/examples/all-marks)",
+      "spec": true,
+      "specTests": 8,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Marks/Code (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Marks/Code",
+      "docs": "[Marks](/examples/all-marks)",
+      "spec": true,
+      "specTests": 7,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Marks/Highlight (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Marks/Highlight",
+      "docs": "[Marks](/examples/all-marks)",
+      "spec": true,
+      "specTests": 9,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Marks/Italic (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Marks/Italic",
+      "docs": "[Marks](/examples/all-marks)",
+      "spec": true,
+      "specTests": 7,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Marks/Link (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Marks/Link",
+      "docs": "[Marks](/examples/all-marks)",
+      "spec": true,
+      "specTests": 16,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Marks/RubyText (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Marks/RubyText",
+      "docs": "[Marks](/examples/all-marks)",
+      "spec": true,
+      "specTests": 3,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Marks/Strike (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Marks/Strike",
+      "docs": "[Marks](/examples/all-marks)",
+      "spec": true,
+      "specTests": 5,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Marks/Subscript (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Marks/Subscript",
+      "docs": "[Marks](/examples/all-marks)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Marks/Superscript (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Marks/Superscript",
+      "docs": "[Marks](/examples/all-marks)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Marks/TextStyle (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Marks/TextStyle",
+      "docs": "[Marks](/examples/all-marks)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Marks/Underline (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Marks/Underline",
+      "docs": "[Marks](/examples/all-marks)",
+      "spec": true,
+      "specTests": 5,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/Audio (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/Audio",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/Blockquote (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/Blockquote",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": true,
+      "specTests": 12,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/BulletList (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/BulletList",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": true,
+      "specTests": 7,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/CodeBlock (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/CodeBlock",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": true,
+      "specTests": 10,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/CodeBlockLowlight (React, Vue)",
+      "page": "[Syntax highlighting](https://tiptap.dev/docs/examples/advanced/syntax-highlighting)",
+      "ember": "app/demos/Nodes/CodeBlockLowlight",
+      "docs": "[Syntax highlighting](/examples/syntax-highlighting)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/Details (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/Details",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/DetailsOpenWithoutDelay (React)",
+      "page": "",
+      "ember": "app/demos/Nodes/DetailsOpenWithoutDelay",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/Document (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/Document",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/Emoji (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/Emoji",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": true,
+      "specTests": 4,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/HardBreak (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/HardBreak",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": true,
+      "specTests": 5,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/Heading (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/Heading",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": true,
+      "specTests": 6,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/HorizontalRule (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/HorizontalRule",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": true,
+      "specTests": 6,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/Image (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/Image",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/ListItem (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/ListItem",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": true,
+      "specTests": 3,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/Mention (React, Vue)",
+      "page": "[Mentions](https://tiptap.dev/docs/examples/advanced/mentions)",
+      "ember": "app/demos/Nodes/Mention",
+      "docs": "[Mentions](/examples/mentions)",
+      "spec": true,
+      "specTests": 14,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/OrderedList (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/OrderedList",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": true,
+      "specTests": 10,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/Paragraph (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/Paragraph",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": true,
+      "specTests": 4,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/Table (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/Table",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/TaskItem (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/TaskItem",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/TaskList (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/TaskList",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": true,
+      "specTests": 6,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/Text (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/Text",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": true,
+      "specTests": 1,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/Twitch (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/Twitch",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Nodes/Youtube (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Nodes/Youtube",
+      "docs": "[Nodes](/examples/all-nodes)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Overview/Installation (Vue)",
+      "page": "",
+      "ember": "app/demos/Overview/Installation",
+      "docs": "[Overview](/examples/all-overview)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Tutorials/1-1-textarea (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Tutorials/1-1-textarea",
+      "docs": "[Tutorials](/examples/all-tutorials)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Tutorials/1-2-tiptap (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Tutorials/1-2-tiptap",
+      "docs": "[Tutorials](/examples/all-tutorials)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Tutorials/1-3-yjs (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Tutorials/1-3-yjs",
+      "docs": "[Tutorials](/examples/all-tutorials)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported"
+    },
+    {
+      "upstream": "demos/src/Tutorials/1-4-collab (React, Vue)",
+      "page": "",
+      "ember": "app/demos/Tutorials/1-4-collab",
+      "docs": "[Tutorials](/examples/all-tutorials)",
+      "spec": false,
+      "specTests": 0,
+      "status": "ported",
+      "note": "TiptapCollabProvider replaced by a BroadcastChannel provider (syncs across tabs)."
+    }
+  ]
+}

@@ -1,0 +1,1089 @@
+{
+  "tag": "v3.35.2",
+  "demos": [
+    {
+      "id": "Bugs/AndroidBackspace",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Commands/Cut",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Commands/InsertContent",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Commands/InsertContentApplyingRules",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Commands/SetContent",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Demos/CollaborationSplitPane",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Demos/SingleRoomCollab",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Examples/Accessibility",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Examples/AutolinkValidation",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/Book",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/CSSModules",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/CodeBlockLanguage",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/CollaborativeEditing",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/Community",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/CrossEditorDrop",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Examples/CustomDocument",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/CustomParagraph",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/DecorationComponents",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/Decorations",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/Default",
+      "frameworks": [
+        "React",
+        "Svelte",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/Drawing",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/EnterShortcuts",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/Formatting",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/Images",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/InteractivityComponent",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/InteractivityComponentContent",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/InteractivityComponentProvideInject",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/JSX",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/MarkdownShortcuts",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/Menus",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/Minimal",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/MultiMention",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/NodePos",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Examples/Performance",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Examples/ResizableImages",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/ResizableNodes",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/Savvy",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/StaticRendering",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Examples/StaticRenderingAdvanced",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Examples/SuggestionPositioning",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/Tables",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/Tasks",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/TextDirection",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Examples/TransformPastedHTML",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/Transition",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "Examples/TypographyRTL",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Experiments/All",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "Experiments/CollaborationAnnotation",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "Experiments/CollaborationMappingPerformance",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Experiments/Commands",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "Experiments/DestroyingEditor",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "Experiments/Embeds",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "Experiments/ExtensionStorage",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Experiments/Figure",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "Experiments/GenericFigure",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "Experiments/GlobalDragHandle",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "Experiments/InputRuleUndo",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Experiments/IsolatingClear",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Experiments/Linter",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "Experiments/MultipleEditorStyles",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Experiments/MultipleEditors",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "Experiments/OnDelete",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Experiments/OnUpdateRerender",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Experiments/Tailwind",
+      "frameworks": [
+        "JS"
+      ]
+    },
+    {
+      "id": "Extensions/BackgroundColor",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/BubbleMenu",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/CharacterCount",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/Collaboration",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/CollaborationCaret",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/CollaborationContentCheck",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Extensions/CollaborationDeletedSnapshot",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Extensions/CollaborationMapPositions",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Extensions/CollaborationWithMenus",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/Color",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/DragHandle",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/DragHandleWithNodeViews",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/Dropcursor",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/FileHandler",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/FindAndReplace",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/FindAndReplaceContinuedParagraphs",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Extensions/FloatingMenu",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/Focus",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/FontFamily",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/FontSize",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/Gapcursor",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/InvisibleCharacters",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/LineHeight",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/ListKeymap",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Extensions/Mathematics",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/Placeholder",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/SchemaSpec",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Extensions/Selection",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/TableOfContents",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/TextAlign",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/TrailingNode",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/Typography",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/TypographyWithOverrides",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/UndoRedo",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/UniqueID",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Extensions/UniqueIDWithYdoc",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "GuideContent/ExportHTML",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "GuideContent/ExportJSON",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "GuideContent/GenerateHTML",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "GuideContent/GenerateJSON",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "GuideContent/GenerateText",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "GuideContent/ReadOnly",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "GuideContent/StaticRenderHTML",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "GuideContent/StaticRenderReact",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "GuideGettingStarted/VModel",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "GuideMarkViews/ReactComponent",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "GuideMarkViews/VueComponent",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "GuideNodeViews/Decorations",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "GuideNodeViews/DragHandle",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "GuideNodeViews/JavaScript",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "GuideNodeViews/JavaScriptContent",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "GuideNodeViews/ReactComponent",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "GuideNodeViews/ReactComponentContent",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "GuideNodeViews/ReactComponentContext",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "GuideNodeViews/VueComponent",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "GuideNodeViews/VueComponentContent",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "Markdown/CustomSyntax",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Markdown/Full",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Markdown/Parse",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Markdown/Serialize",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Marks/Bold",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Marks/Code",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Marks/Highlight",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Marks/Italic",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Marks/Link",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Marks/RubyText",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Marks/Strike",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Marks/Subscript",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Marks/Superscript",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Marks/TextStyle",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Marks/Underline",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/Audio",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/Blockquote",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/BulletList",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/CodeBlock",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/CodeBlockLowlight",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/Details",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/DetailsOpenWithoutDelay",
+      "frameworks": [
+        "React"
+      ]
+    },
+    {
+      "id": "Nodes/Document",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/Emoji",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/HardBreak",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/Heading",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/HorizontalRule",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/Image",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/ListItem",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/Mention",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/OrderedList",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/Paragraph",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/Table",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/TaskItem",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/TaskList",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/Text",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/Twitch",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Nodes/Youtube",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Overview/Installation",
+      "frameworks": [
+        "Vue"
+      ]
+    },
+    {
+      "id": "Tutorials/1-1-textarea",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Tutorials/1-2-tiptap",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Tutorials/1-3-yjs",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "Tutorials/1-4-collab",
+      "frameworks": [
+        "React",
+        "Vue"
+      ]
+    }
+  ]
+}

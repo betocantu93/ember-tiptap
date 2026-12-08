@@ -55,7 +55,11 @@ async function htmlPages(dir) {
 
 // Demos that talk to hosts the docs can't reach (external media, embeds) may log network errors;
 // they are not ember-tiptap errors.
-const ignored = [/youtube|twitch|unsplash|placehold|picsum|googleapis|gstatic/i];
+const ignored = [
+  /youtube|twitch|unsplash|placehold|picsum|googleapis|gstatic/i,
+  // the browser's own log line for a request to an unreachable external host (sandboxes, offline)
+  /Failed to load resource: net::ERR_/,
+];
 
 const browser = await chromium.launch(
   process.env.PLAYWRIGHT_CHROMIUM_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH } : {},

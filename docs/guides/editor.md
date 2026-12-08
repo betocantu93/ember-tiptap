@@ -21,14 +21,14 @@ const editor = new Editor({ extensions: [StarterKit], content: '<p>Hi</p>' });
 `<EditorContent>` also renders plain `@tiptap/core` editors; those just aren't autotracked.
 
 ::: tip Methods in templates
-`{{this.editor.getHTML}}` calls `getHTML` without `this`. Use a getter
+<code v-pre>{{this.editor.getHTML}}</code> calls `getHTML` without `this`. Use a getter
 (`get html() { return this.editor.getHTML(); }`) or a helper function.
 :::
 
 ## EditorContent
 
-`<EditorContent @editor={{this.editor}} />` mounts the editor's DOM into its element and renders the
-editor's node views and mark views (as `{{in-element}}` portals, like React's portals). Its
+<code v-pre>&lt;EditorContent @editor={{this.editor}} /></code> mounts the editor's DOM into its element and renders the
+editor's node views and mark views (as <code v-pre>{{in-element}}</code> portals, like React's portals). Its
 `...attributes` go on the wrapper element. If it is torn down, the editor survives and can be
 rendered again by another `<EditorContent>`.
 

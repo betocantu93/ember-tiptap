@@ -28,7 +28,7 @@ import { BubbleMenu } from 'ember-tiptap/menus';
 | `@options` | Floating UI options: `placement`, `offset`, `flip`, `shift`, `arrow`, `size`, `autoPlacement`, `hide`, `inline`, `onShow`, `onHide`, … |
 
 Changing an arg updates the plugin (an `updateOptions` meta transaction, like React) without
-re-registering it. `...attributes` (including `{{on}}`) apply to the menu's content element, which
+re-registering it. `...attributes` (including <code v-pre>{{on}}</code>) apply to the menu's content element, which
 sits inside the element the plugin positions.
 
 <EmberDemo name="Extensions/BubbleMenu" />

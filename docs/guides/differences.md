@@ -9,7 +9,7 @@
 | options re-read on every render | pass a function: `useEditor(this, () => ({ … }))` |
 | `useEditorState({ editor, selector })` | `useEditorState(this, { editor: () => this.args.editor, selector }).current` |
 | Vue's reactive `Editor` | the same: `Editor` is autotracked |
-| `<EditorContent editor={editor} />` | `<EditorContent @editor={{this.editor}} />` |
+| `<EditorContent editor={editor} />` | <code v-pre>&lt;EditorContent @editor={{this.editor}} /></code> |
 | `<Tiptap editor>` + `useTiptap()` | `<Tiptap @editor as \|tiptap\|>` yields `tiptap.editor` and `<tiptap.Content>` |
 | `useCurrentEditor()`, `EditorContext` | pass `@editor` or yield it (Ember has no context API) |
 | `ReactNodeViewRenderer(Component, options)` | `EmberNodeViewRenderer(Component, options)` |
@@ -21,7 +21,7 @@
 | `ref.current.onKeyDown` (forwardRef) | `renderer.ref.onKeyDown` (the component calls `@ref` with itself) |
 | `ReactWidgetRenderer` | `EmberWidgetRenderer` |
 | `@tiptap/react/menus` | `ember-tiptap/menus` |
-| `<BubbleMenu editor={editor} className="x">` | `<BubbleMenu @editor={{this.editor}} class="x">` |
+| `<BubbleMenu editor={editor} className="x">` | <code v-pre>&lt;BubbleMenu @editor={{this.editor}} class="x"></code> |
 | `@tiptap/extension-drag-handle-react` | `ember-tiptap/drag-handle` |
 | React context / Vue provide-inject into node views | services (node views run with the app's owner) |
 
@@ -34,7 +34,7 @@
 - **Tables in node views**: Vue adopts `<node-view-content as="tbody">` as the content element. In
   Ember, set `contentDOMElementTag` (e.g. `'tr'`) so the content element nested in your
   `<NodeViewContent @as="tbody">` has a valid tag.
-- **Menus**: `...attributes` (class, style, `{{on}}`) go to the menu's content element, inside the
+- **Menus**: `...attributes` (class, style, <code v-pre>{{on}}</code>) go to the menu's content element, inside the
   element the plugin positions (Glimmer can't let a plugin move an element it rendered in place).
 - **`EmberRenderer` args** are the keys of `props` at first render; `updateProps` with a new key
   re-renders the component.

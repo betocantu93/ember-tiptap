@@ -1,0 +1,255 @@
+[
+  {
+    "slug": "default-text-editor",
+    "title": "Default text editor",
+    "tiptap": "https://tiptap.dev/docs/examples/basics/default-text-editor",
+    "demos": [
+      "Examples/Default"
+    ],
+    "description": "The default setup: StarterKit, text styles, task lists and a toolbar whose button states come from `useEditorState`."
+  },
+  {
+    "slug": "formatting",
+    "title": "Text formatting",
+    "tiptap": "https://tiptap.dev/docs/examples/basics/formatting",
+    "demos": [
+      "Examples/Formatting"
+    ],
+    "description": "Marks and alignment: highlight, text align, and the usual inline formatting."
+  },
+  {
+    "slug": "tables",
+    "title": "Tables",
+    "tiptap": "https://tiptap.dev/docs/examples/basics/tables",
+    "demos": [
+      "Examples/Tables"
+    ],
+    "description": "`@tiptap/extension-table` with row and column commands, merging and headers."
+  },
+  {
+    "slug": "tasks",
+    "title": "Tasks",
+    "tiptap": "https://tiptap.dev/docs/examples/basics/tasks",
+    "demos": [
+      "Examples/Tasks"
+    ],
+    "description": "Task lists with nested items."
+  },
+  {
+    "slug": "images",
+    "title": "Images",
+    "tiptap": "https://tiptap.dev/docs/examples/basics/images",
+    "demos": [
+      "Examples/Images"
+    ],
+    "description": "Images inserted by URL."
+  },
+  {
+    "slug": "long-texts",
+    "title": "Long texts",
+    "tiptap": "https://tiptap.dev/docs/examples/basics/long-texts",
+    "demos": [
+      "Examples/Book"
+    ],
+    "description": "A whole novel (Moby-Dick) in one editor: ProseMirror only renders what changes."
+  },
+  {
+    "slug": "markdown-shortcuts",
+    "title": "Markdown shortcuts",
+    "tiptap": "https://tiptap.dev/docs/examples/basics/markdown-shortcuts",
+    "demos": [
+      "Examples/MarkdownShortcuts"
+    ],
+    "description": "Input rules: type `#`, `>`, `*`, `1.` or backticks and the content turns into headings, quotes, lists and code."
+  },
+  {
+    "slug": "minimal-setup",
+    "title": "Minimal setup",
+    "tiptap": "https://tiptap.dev/docs/examples/basics/minimal-setup",
+    "demos": [
+      "Examples/Minimal"
+    ],
+    "description": "Only Document, Paragraph and Text."
+  },
+  {
+    "slug": "text-direction",
+    "title": "Text direction",
+    "tiptap": "https://tiptap.dev/docs/examples/basics/text-direction",
+    "demos": [
+      "Examples/TextDirection"
+    ],
+    "description": "Right-to-left and automatic text direction."
+  },
+  {
+    "slug": "clever-editor",
+    "title": "Clever editor",
+    "tiptap": "https://tiptap.dev/docs/examples/advanced/clever-editor",
+    "demos": [
+      "Examples/Savvy"
+    ],
+    "description": "Custom input rules and extensions that react to what you type."
+  },
+  {
+    "slug": "collaborative-editing",
+    "title": "Collaborative editing",
+    "tiptap": "https://tiptap.dev/docs/examples/advanced/collaborative-editing",
+    "demos": [
+      "Examples/CollaborativeEditing",
+      "Demos/CollaborationSplitPane"
+    ],
+    "description": "Y.js collaboration with carets. Upstream connects to a hosted provider; here two Y.Docs are synced inside the page, so the second editor plays another user."
+  },
+  {
+    "slug": "drawing",
+    "title": "Drawing",
+    "tiptap": "https://tiptap.dev/docs/examples/advanced/drawing",
+    "demos": [
+      "Examples/Drawing"
+    ],
+    "description": "A node view with an SVG drawing canvas (d3)."
+  },
+  {
+    "slug": "forced-content-structure",
+    "title": "Forced content structure",
+    "tiptap": "https://tiptap.dev/docs/examples/advanced/forced-content-structure",
+    "demos": [
+      "Examples/CustomDocument"
+    ],
+    "description": "A custom document schema that always starts with a heading."
+  },
+  {
+    "slug": "interactive-node-views",
+    "title": "Interactive node views",
+    "tiptap": "https://tiptap.dev/docs/examples/advanced/interactive-react-and-vue-views",
+    "demos": [
+      "Examples/InteractivityComponent",
+      "Examples/InteractivityComponentContent",
+      "Examples/InteractivityComponentProvideInject"
+    ],
+    "description": "Glimmer components inside the document: a counter with `updateAttributes`, a node view with editable content, and a node view that reads a service (Vue's provide/inject example)."
+  },
+  {
+    "slug": "mentions",
+    "title": "Mentions",
+    "tiptap": "https://tiptap.dev/docs/examples/advanced/mentions",
+    "demos": [
+      "Examples/Community",
+      "Nodes/Mention",
+      "Examples/MultiMention"
+    ],
+    "description": "`@tiptap/extension-mention` with the suggestion list rendered by a Glimmer component through `EmberRenderer`, plus a character count."
+  },
+  {
+    "slug": "menus",
+    "title": "Menus",
+    "tiptap": "https://tiptap.dev/docs/examples/advanced/menus",
+    "demos": [
+      "Examples/Menus"
+    ],
+    "description": "`<BubbleMenu>` and `<FloatingMenu>` from `ember-tiptap/menus`."
+  },
+  {
+    "slug": "performance",
+    "title": "Performance",
+    "tiptap": "https://tiptap.dev/docs/examples/advanced/react-performance",
+    "demos": [
+      "Examples/Performance"
+    ],
+    "description": "Toolbar re-renders with `useEditorState` vs. reading the editor directly. See the [performance guide](/guides/performance)."
+  },
+  {
+    "slug": "syntax-highlighting",
+    "title": "Syntax highlighting",
+    "tiptap": "https://tiptap.dev/docs/examples/advanced/syntax-highlighting",
+    "demos": [
+      "Examples/CodeBlockLanguage",
+      "Nodes/CodeBlockLowlight"
+    ],
+    "description": "Code blocks highlighted with lowlight, with a language picker node view."
+  },
+  {
+    "slug": "drag-handle",
+    "title": "Drag handle",
+    "tiptap": "https://tiptap.dev/docs/editor/extensions/functionality/drag-handle-react",
+    "demos": [
+      "Extensions/DragHandle",
+      "GuideNodeViews/DragHandle"
+    ],
+    "description": "`<DragHandle>` from `ember-tiptap/drag-handle`, and a node view with its own `data-drag-handle`."
+  },
+  {
+    "slug": "character-count",
+    "title": "Character count",
+    "tiptap": "https://tiptap.dev/docs/editor/extensions/functionality/character-count",
+    "demos": [
+      "Extensions/CharacterCount"
+    ],
+    "description": "`CharacterCount` with a limit, read through `editor.storage` (autotracked)."
+  },
+  {
+    "slug": "markdown",
+    "title": "Markdown",
+    "tiptap": "https://tiptap.dev/docs/editor/markdown",
+    "demos": [
+      "Markdown/Full",
+      "Markdown/Parse",
+      "Markdown/Serialize",
+      "Markdown/CustomSyntax"
+    ],
+    "description": "`@tiptap/markdown`: parse Markdown into the editor, serialize it back, and custom syntax."
+  },
+  {
+    "slug": "slash-commands",
+    "title": "Slash commands",
+    "tiptap": "https://tiptap.dev/docs/examples/experiments/slash-commands",
+    "demos": [
+      "Experiments/Commands"
+    ],
+    "description": "Type `/` for a command list rendered with `EmberRenderer`; keyboard handling goes through `renderer.ref`."
+  },
+  {
+    "slug": "linting",
+    "title": "Linting",
+    "tiptap": "https://tiptap.dev/docs/examples/experiments/linting",
+    "demos": [
+      "Experiments/Linter"
+    ],
+    "description": "Decorations that flag problems in the text."
+  },
+  {
+    "slug": "iframe",
+    "title": "iframe embeds",
+    "tiptap": "https://tiptap.dev/docs/examples/experiments/iframe",
+    "demos": [
+      "Experiments/Embeds"
+    ],
+    "description": "An iframe node."
+  },
+  {
+    "slug": "collaborative-fields",
+    "title": "Collaborative fields",
+    "tiptap": "https://tiptap.dev/docs/examples/experiments/collaborative-fields",
+    "demos": [
+      "Experiments/MultipleEditors"
+    ],
+    "description": "Several editors on one Y.Doc."
+  },
+  {
+    "slug": "figure",
+    "title": "Figure",
+    "tiptap": "https://tiptap.dev/docs/examples/experiments/figure",
+    "demos": [
+      "Experiments/Figure"
+    ],
+    "description": "An image with a caption."
+  },
+  {
+    "slug": "generic-figure",
+    "title": "Generic figure",
+    "tiptap": "https://tiptap.dev/docs/examples/experiments/generic-figure",
+    "demos": [
+      "Experiments/GenericFigure"
+    ],
+    "description": "Figures around tables and images."
+  }
+]
