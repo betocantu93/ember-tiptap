@@ -1,0 +1,28 @@
+# compiled output
+dist/
+dist-tests/
+declarations/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+
+# from scenarios
+tmp/
+config/optional-features.json
+ember-cli-build.cjs
+
+# npm/pnpm/yarn pack output
+*.tgz
+
+# deps & caches
+node_modules/
+.eslintcache
+.prettiercache
+
+# playwright
+test-results/
+playwright-report/
+blob-report/
+
+# potentially containing secrets
+*.local
+.claude/

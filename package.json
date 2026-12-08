@@ -1,0 +1,32 @@
+{
+  "name": "ember-tiptap-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ember-tiptap: Tiptap for Ember. A port of @tiptap/react and @tiptap/vue-3 on top of @tiptap/core",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/betocantu93/ember-tiptap.git"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "pnpm --filter ember-tiptap build",
+    "dev": "concurrently \"pnpm --filter ember-tiptap start\" \"pnpm --filter ember-examples dev\" --names addon,examples --prefixColors auto",
+    "docs:dev": "pnpm --filter docs dev",
+    "docs:build": "pnpm --filter docs build",
+    "docs:preview": "pnpm --filter docs preview",
+    "lint": "pnpm --filter ember-tiptap lint && pnpm sync:e2e:check",
+    "test": "pnpm --filter ember-tiptap test",
+    "test:e2e": "pnpm build && pnpm --filter playwright test:ember",
+    "sync:e2e": "node scripts/sync-tiptap-specs.mjs",
+    "sync:e2e:check": "node scripts/sync-tiptap-specs.mjs --check",
+    "parity": "node scripts/parity.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">= 22.12"
+  }
+}

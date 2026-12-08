@@ -1,0 +1,24 @@
+// Mirrors the exports of @tiptap/react and @tiptap/vue-3 (see DESIGN.md, "API mapping").
+export { Editor } from './editor.ts';
+export type { AnyEditor } from './editor.ts';
+export { default as EditorContent } from './components/editor-content.gts';
+export type { EditorContentSignature } from './components/editor-content.gts';
+export { default as NodeViewWrapper } from './components/node-view-wrapper.gts';
+export type { NodeViewWrapperSignature } from './components/node-view-wrapper.gts';
+export { default as NodeViewContent } from './components/node-view-content.gts';
+export type { NodeViewContentSignature } from './components/node-view-content.gts';
+export { default as MarkViewContent } from './components/mark-view-content.gts';
+export type { MarkViewContentSignature } from './components/mark-view-content.gts';
+export { default as Tiptap } from './components/tiptap.gts';
+export type { TiptapSignature } from './components/tiptap.gts';
+export { default as EditorProvider } from './components/editor-provider.gts';
+export type { EditorProviderSignature } from './components/editor-provider.gts';
+export * from './ember-mark-view-renderer.ts';
+export * from './ember-node-view-renderer.ts';
+export * from './ember-renderer.ts';
+export * from './ember-widget-renderer.ts';
+export * from './types.ts';
+export * from './use-editor.ts';
+export * from './use-editor-state.ts';
+export { createContentComponent } from './-private/content-component.ts';
+export * from '@tiptap/core';
