@@ -70,6 +70,32 @@ function viewOwnerFor(owner: Owner): Owner {
 // A plain object: `renderComponent`'s own default when there is no owner.
 const fallbackOwner = {} as Owner;
 
+const liveRenderers = new WeakMap<Editor, Set<EmberRenderer<any, any>>>();
+
+/**
+ * The renderers of `editor` that are not destroyed yet. Destroying the editor destroys them.
+ */
+export function getLiveRenderers(editor: Editor): ReadonlySet<EmberRenderer<any, any>> {
+  return liveRenderers.get(editor) ?? new Set();
+}
+
+function track(renderer: EmberRenderer<any, any>): void {
+  const { editor } = renderer;
+  let set = liveRenderers.get(editor);
+
+  if (!set) {
+    const renderers = new Set<EmberRenderer<any, any>>();
+
+    set = renderers;
+    liveRenderers.set(editor, renderers);
+    editor.on('destroy', () => {
+      [...renderers].forEach((item) => item.destroy());
+    });
+  }
+
+  set.add(renderer);
+}
+
 /**
  * Renders a Glimmer component into an element created here, outside of the editor's content.
  * Use it for suggestion popups, widgets and anything else Tiptap asks a framework to render.
@@ -138,6 +164,7 @@ export class EmberRenderer<R = unknown, TProps extends object = Record<string, u
       this.element.classList.add(...className.split(' ').filter(Boolean));
     }
 
+    track(this);
     this.render();
   }
 
@@ -210,6 +237,7 @@ export class EmberRenderer<R = unknown, TProps extends object = Record<string, u
     }
 
     this.destroyed = true;
+    liveRenderers.get(this.editor)?.delete(this);
     this.result?.destroy();
     this.result = null;
 

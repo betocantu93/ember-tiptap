@@ -16,6 +16,7 @@ import type {
 
 import { getTextSelectionAncestorPositions } from './-private/get-text-selection-ancestor-positions.ts';
 import { EditorPortal, registerView } from './-private/portal-renderer.ts';
+import { scheduleMicrotask } from './-private/schedule.ts';
 import { getNodeViewSelectionTracker } from './-private/selection-tracker.ts';
 import { captureDOMSelection } from './capture-dom-selection.ts';
 import type { AnyEditor } from './editor.ts';
@@ -95,6 +96,26 @@ export class EmberNodeView<
    */
   @tracked decorationClasses = '';
 
+  private latestDecorationClasses = '';
+
+  /**
+   * Updates `decorationClasses` on the next microtask (it is tracked, and ProseMirror calls
+   * `update` inside transactions that can run during a render).
+   */
+  private setDecorationClasses(classes: string): void {
+    if (classes === this.latestDecorationClasses) {
+      return;
+    }
+
+    this.latestDecorationClasses = classes;
+
+    scheduleMicrotask(() => {
+      if (this.decorationClasses !== this.latestDecorationClasses) {
+        this.decorationClasses = this.latestDecorationClasses;
+      }
+    });
+  }
+
   /**
    * The last known position of this node view, used to detect position-only
    * changes that don't produce a new node object reference.
@@ -129,7 +150,8 @@ export class EmberNodeView<
   ) {
     super(component, props, options);
 
-    this.decorationClasses = this.getDecorationClasses();
+    this.latestDecorationClasses = this.getDecorationClasses();
+    this.decorationClasses = this.latestDecorationClasses;
 
     if (!this.node.isLeaf) {
       if (this.options.contentDOMElementTag) {
@@ -309,7 +331,7 @@ export class EmberNodeView<
     innerDecorations: DecorationSource,
   ): boolean {
     const rerenderComponent = (props?: Record<string, unknown>) => {
-      this.decorationClasses = this.getDecorationClasses();
+      this.setDecorationClasses(this.getDecorationClasses());
       this.renderer.updateProps(props);
 
       if (typeof this.options.attrs === 'function') {
@@ -362,11 +384,7 @@ export class EmberNodeView<
       this.decorations = decorations as DecorationWithType[];
       this.innerDecorations = innerDecorations;
 
-      const decorationClasses = this.getDecorationClasses();
-
-      if (decorationClasses !== this.decorationClasses) {
-        this.decorationClasses = decorationClasses;
-      }
+      this.setDecorationClasses(this.getDecorationClasses());
 
       return true;
     }

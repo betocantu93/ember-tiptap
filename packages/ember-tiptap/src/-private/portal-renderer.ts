@@ -2,6 +2,7 @@ import { trackedObject } from '@ember/reactive/collections';
 
 import type { AnyEditor } from '../editor.ts';
 import type { PortalRenderer } from './content-component.ts';
+import { scheduleMicrotask } from './schedule.ts';
 
 let nextId = 0;
 
@@ -58,6 +59,13 @@ export class EditorPortal implements PortalRenderer {
   readonly editor: AnyEditor;
 
   /**
+   * The latest props, untracked. `props` (tracked) catches up on the next microtask.
+   */
+  private values: Record<string, unknown>;
+
+  private pendingKeys = new Set<string>();
+
+  /**
    * Set once destroyed, so queued or late renders do nothing.
    */
   destroyed = false;
@@ -68,6 +76,7 @@ export class EditorPortal implements PortalRenderer {
     this.kind = kind;
     this.component = component;
     this.editor = editor;
+    this.values = { ...props };
     this.props = trackedObject({ ...props });
     this.element = document.createElement(as);
     this.element.classList.add('ember-renderer');
@@ -93,16 +102,48 @@ export class EditorPortal implements PortalRenderer {
   /**
    * Updates the component's args. Keys whose value is unchanged are skipped, so only what reads a
    * changed arg re-renders.
+   *
+   * ProseMirror calls node views (`update`, `selectNode`, …) synchronously inside transactions,
+   * which can run while Glimmer renders, so the tracked args are written on the next microtask,
+   * like React re-renders a portal on its next render.
    */
   updateProps(props: Record<string, unknown> = {}): void {
     if (this.destroyed) {
       return;
     }
 
+    const shouldSchedule = this.pendingKeys.size === 0;
+
     for (const [key, value] of Object.entries(props)) {
-      if (this.props[key] !== value) {
-        this.props[key] = value;
+      if (this.values[key] !== value) {
+        this.values[key] = value;
+        this.pendingKeys.add(key);
       }
+    }
+
+    if (shouldSchedule && this.pendingKeys.size > 0) {
+      scheduleMicrotask(() => this.flush());
+    }
+  }
+
+  /**
+   * The latest value of an arg, including updates not yet flushed to the tracked props.
+   */
+  getProp(key: string): unknown {
+    return this.values[key];
+  }
+
+  private flush(): void {
+    const keys = [...this.pendingKeys];
+
+    this.pendingKeys.clear();
+
+    if (this.destroyed) {
+      return;
+    }
+
+    for (const key of keys) {
+      this.props[key] = this.values[key];
     }
   }
 

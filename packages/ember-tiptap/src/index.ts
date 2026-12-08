@@ -22,3 +22,4 @@ export * from './use-editor.ts';
 export * from './use-editor-state.ts';
 export { createContentComponent } from './-private/content-component.ts';
 export * from '@tiptap/core';
+export { untrackedEditorRead } from './editor.ts';

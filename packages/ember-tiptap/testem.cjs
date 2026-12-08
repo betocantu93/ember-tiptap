@@ -2,7 +2,7 @@
 
 if (typeof module !== 'undefined') {
   module.exports = {
-    test_page: 'tests/index.html?hidepassed',
+    test_page: ['tests/index.html?hidepassed', 'tests/android/index.html?hidepassed'],
     cwd: 'dist-tests',
     disable_watching: true,
     launch_in_ci: ['Chrome'],

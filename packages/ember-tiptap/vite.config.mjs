@@ -18,6 +18,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         tests: 'tests/index.html',
+        android: 'tests/android/index.html',
       },
     },
   },
