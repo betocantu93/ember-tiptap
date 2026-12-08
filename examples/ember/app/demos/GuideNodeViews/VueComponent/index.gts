@@ -7,14 +7,14 @@ import { EditorContent, useEditor } from 'ember-tiptap';
 import EmberComponent from './extension.ts';
 import './styles.scss';
 
-export default class VueComponentDemo extends Component {
+export default class EmberComponentDemo extends Component {
   editor = useEditor(this, {
     extensions: [StarterKit, EmberComponent],
     content: `
         <p>
           This is still the text editor you’re used to, but enriched with node views.
         </p>
-        <vue-component count="0"></vue-component>
+        <ember-component count="0"></ember-component>
         <p>
           Did you see that? That’s an Ember component. We are really living in the future.
         </p>

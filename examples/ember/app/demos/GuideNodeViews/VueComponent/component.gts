@@ -13,8 +13,7 @@ export default class Counter extends Component<EmberNodeViewSignature> {
   };
 
   <template>
-    {{! "vue-component" is upstream's class name }}
-    <NodeViewWrapper class="vue-component">
+    <NodeViewWrapper class="ember-component">
       <label>Ember Component</label>
 
       <div class="content">
