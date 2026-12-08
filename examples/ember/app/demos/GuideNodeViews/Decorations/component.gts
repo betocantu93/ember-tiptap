@@ -30,8 +30,7 @@ export default class DecorationsView extends Component<EmberNodeViewSignature> {
   };
 
   <template>
-    {{! "react-component" is upstream's class name }}
-    <NodeViewWrapper class="react-component">
+    <NodeViewWrapper class="ember-component">
       <label contenteditable="false">Ember Decorations (rendered: {{this.renderCount}}x)</label>
 
       <NodeViewContent class="content is-editable" />

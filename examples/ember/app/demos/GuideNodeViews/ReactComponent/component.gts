@@ -13,8 +13,7 @@ export default class Counter extends Component<EmberNodeViewSignature> {
   };
 
   <template>
-    {{! "react-component" is upstream's class name }}
-    <NodeViewWrapper class="react-component">
+    <NodeViewWrapper class="ember-component">
       <label>Ember Component</label>
 
       <div class="content">

@@ -14,7 +14,7 @@ const contextValue = {
   value: 'Hi from an Ember service!',
 };
 
-export default class ReactComponentContext extends Component {
+export default class EmberComponentContext extends Component {
   constructor(owner: Owner, args: object) {
     super(owner, args);
 
@@ -35,7 +35,7 @@ export default class ReactComponentContext extends Component {
     <p>
       This is still the text editor you’re used to, but enriched with node views.
     </p>
-    <react-component count="0"></react-component>
+    <ember-component count="0"></ember-component>
     <p>
       Did you see that? That’s an Ember component. We are really living in the future.
     </p>

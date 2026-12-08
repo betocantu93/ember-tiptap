@@ -4,7 +4,7 @@ import { EmberNodeViewRenderer } from 'ember-tiptap';
 import Component from './component.gts';
 
 export default Node.create({
-  name: 'reactComponent',
+  name: 'emberComponent',
 
   group: 'block',
 
@@ -21,13 +21,13 @@ export default Node.create({
   parseHTML() {
     return [
       {
-        tag: 'react-component',
+        tag: 'ember-component',
       },
     ];
   },
 
   renderHTML({ HTMLAttributes }) {
-    return ['react-component', mergeAttributes(HTMLAttributes)];
+    return ['ember-component', mergeAttributes(HTMLAttributes)];
   },
 
   addNodeView() {

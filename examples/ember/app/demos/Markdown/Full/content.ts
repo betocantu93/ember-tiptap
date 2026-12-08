@@ -133,19 +133,19 @@ $$
 40*5/38
 $$
 
-### Custom React Component
+### Custom Ember Component
 
-:::react {content="This is a custom React node view with fenced syntax!"}
+:::ember {content="This is a custom Ember node view with fenced syntax!"}
 
 Isn't this great?
 
 :::
 
-:::react {content="Here is another custom React node view with more content!"}
+:::ember {content="Here is another custom Ember node view with more content!"}
 
 Another one with even more inline content to **edit**!
 
-:::react {content="Nested node"}
+:::ember {content="Nested node"}
 
 Nested content is also supported!
 

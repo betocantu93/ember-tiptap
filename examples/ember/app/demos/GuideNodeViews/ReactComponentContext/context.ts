@@ -9,4 +9,4 @@ export default class NodeViewContextService extends Service {
   @tracked value = 'this is the default value which should not show up';
 }
 
-export const SERVICE_NAME = 'guide-node-views-react-component-context';
+export const SERVICE_NAME = 'guide-node-views-ember-component-context';

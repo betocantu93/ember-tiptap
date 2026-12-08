@@ -12,7 +12,7 @@ Reference ports: `Examples/Default` (toolbar with `useEditorState`) and `Example
 
 1. **Port the React version** (`React/`), and the Vue version when there is no React one. Same
    extensions, same content, same behaviour, same DOM that the spec looks at: element structure,
-   class names (keep `react-component` etc. when the spec selects them), button labels, `data-*`
+   class names (keep `react-component` etc. only when a vendored spec selects them; otherwise use Ember names such as `ember-component`), button labels, `data-*`
    attributes, ids. Visible prose may say "Ember" instead of "React".
 2. **The vendored spec is the judge**: `tests/playwright/demos/src/<Category>/<Demo>/index.spec.ts`
    must pass unchanged. Never edit files under `tests/playwright/demos/` (CI checks their hashes).

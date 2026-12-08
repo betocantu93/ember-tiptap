@@ -1,6 +1,6 @@
 // Port of demos/src/Markdown/Full (tiptap v3.35.2).
-// The custom node view is a Glimmer component (EmberNodeViewRenderer); its markdown syntax keeps
-// upstream's `:::react` name so the shared content parses unchanged.
+// The custom node view is a Glimmer component (EmberNodeViewRenderer), written `:::ember` in
+// markdown (upstream's React demo calls it `:::react`).
 import 'katex/dist/katex.min.css';
 
 import Component from '@glimmer/component';
@@ -41,7 +41,7 @@ const or = (value: unknown, fallback: string) => (value ? String(value as string
 
 // Custom Ember component for demonstration
 const CustomEmberComponent: TOC<EmberNodeViewSignature> = <template>
-  <NodeViewWrapper class="custom-react-node">
+  <NodeViewWrapper class="custom-ember-node">
     <div style={{boxStyle}}>
       <h4 style={{titleStyle}}>Custom Ember Component</h4>
       <p style={{textStyle}}>
@@ -55,8 +55,8 @@ const CustomEmberComponent: TOC<EmberNodeViewSignature> = <template>
 </template>;
 
 // Custom node extension with an Ember node view
-const CustomReactNode = Node.create({
-  name: 'customReactNode',
+const CustomEmberNode = Node.create({
+  name: 'customEmberNode',
 
   group: 'block',
 
@@ -73,24 +73,24 @@ const CustomReactNode = Node.create({
   parseHTML() {
     return [
       {
-        tag: 'div[data-type="custom-react-node"]',
+        tag: 'div[data-type="custom-ember-node"]',
       },
     ];
   },
 
   renderHTML({ HTMLAttributes }) {
-    return ['div', { 'data-type': 'custom-react-node', ...HTMLAttributes }, 0];
+    return ['div', { 'data-type': 'custom-ember-node', ...HTMLAttributes }, 0];
   },
 
   addNodeView() {
     return EmberNodeViewRenderer(CustomEmberComponent);
   },
 
-  markdownTokenName: 'customReactNode',
+  markdownTokenName: 'customEmberNode',
 
   ...createBlockMarkdownSpec({
-    nodeName: 'customReactNode',
-    name: 'react',
+    nodeName: 'customEmberNode',
+    name: 'ember',
   }),
 });
 
@@ -156,7 +156,7 @@ export default class Full extends Component {
         ],
       }),
       Mathematics,
-      CustomReactNode,
+      CustomEmberNode,
     ],
     content: '# Markdown Test\n\nClick **"Parse Markdown"** to load content from the left panel.',
     contentType: 'markdown',
