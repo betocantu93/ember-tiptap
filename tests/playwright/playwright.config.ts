@@ -77,10 +77,14 @@ export default defineConfig({
       ? [{ name: `${browser.name}-vue-only`, use: browser.use, testMatch: vueOnlySpecs }]
       : []),
   ]),
+  // A production build served by `vite preview`: deterministic, unlike the dev server, which
+  // optimizes dependencies on the fly and reloads pages mid-test. E2E_DEV=1 uses the dev server.
   webServer: {
-    command: `pnpm --filter ember-examples exec vite --port ${port} --strictPort --host 127.0.0.1`,
+    command: process.env['E2E_DEV']
+      ? `pnpm --filter ember-examples exec vite --port ${port} --strictPort --host 127.0.0.1`
+      : `pnpm --filter ember-examples build && pnpm --filter ember-examples exec vite preview --port ${port} --strictPort --host 127.0.0.1`,
     url: `http://127.0.0.1:${port}/src/Examples/Default/Ember/`,
     reuseExistingServer: !process.env['CI'],
-    timeout: 120_000,
+    timeout: 300_000,
   },
 });

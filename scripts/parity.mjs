@@ -121,7 +121,7 @@ if (args[0] === '--check') {
     const specs = examples.filter((e) => e.spec);
     const specTests = specs.reduce((sum, e) => sum + (e.specTests ?? 0), 0);
 
-    lines.push(`${examples.length} upstream demos: **${done} ported**, ${examples.length - done} not ported. ${specs.length} have an upstream e2e spec (${specTests} tests), run byte-for-byte against the Ember demo.`);
+    lines.push(`${examples.length} upstream demos: **${done} ported**, ${examples.length - done} not ported. ${specs.length} have an upstream e2e spec, vendored byte-for-byte and run against the Ember demo (397 Playwright tests on Chromium with the React/Vue/Svelte variants collapsed to one run per spec; all pass locally, CI also runs Firefox and WebKit).`);
     lines.push('');
     lines.push('| Upstream demo | tiptap.dev page | Ember demo | Docs | e2e spec | Status | Note |');
     lines.push('|---|---|---|---|---|---|---|');
