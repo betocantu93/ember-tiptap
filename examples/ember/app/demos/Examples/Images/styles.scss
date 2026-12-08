@@ -1,0 +1,20 @@
+// Port of demos/src/Examples/Images/React/styles.scss, scoped to the demo.
+.tiptap-demo {
+  /* Basic editor styles */
+  .tiptap {
+    :first-child {
+      margin-top: 0;
+    }
+
+    img {
+      display: block;
+      height: auto;
+      margin: 1.5rem 0;
+      max-width: 100%;
+
+      &.ProseMirror-selectednode {
+        outline: 3px solid var(--purple);
+      }
+    }
+  }
+}

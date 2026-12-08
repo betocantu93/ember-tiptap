@@ -1,0 +1,24 @@
+// Port of the <style scoped> block of demos/src/Examples/Transition/Vue/index.vue, scoped to the demo.
+.tiptap-demo {
+  .fade-enter-active,
+  .fade-leave-active {
+    transition: opacity 1s ease;
+  }
+
+  .fade-enter-from,
+  .fade-leave-to {
+    opacity: 0;
+  }
+
+  hr {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .tiptap-wrapper {
+    background-color: var(--purple-light);
+    border: 2px solid var(--purple);
+    border-radius: 0.5rem;
+    margin: 1rem 0;
+  }
+}
