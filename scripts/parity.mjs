@@ -91,6 +91,7 @@ if (args[0] === '--check') {
 
   if (!failed) console.log('✓ the manifest covers every upstream adapter test');
 } else {
+  const cell = (text) => String(text ?? '').replace(/\|/g, '\\|').replace(/</g, '&lt;').replace(/\{\{/g, '{&#8203;{');
   const count = (list, status) => list.filter((t) => t.status === status).length;
   const tests = testsManifest.tests;
   const examples = examplesManifest.examples;
@@ -108,7 +109,7 @@ if (args[0] === '--check') {
   lines.push('|---|---|---|---|---|');
 
   for (const t of tests) {
-    lines.push(`| \`${t.upstream}\` | ${t.module} | ${t.name.replace(/\|/g, '\\|')} | ${t.status} | ${(t.note ?? '').replace(/\|/g, '\\|')} |`);
+    lines.push(`| \`${t.upstream}\` | ${cell(t.module)} | ${cell(t.name)} | ${t.status} | ${cell(t.note)} |`);
   }
 
   lines.push('');
@@ -126,7 +127,7 @@ if (args[0] === '--check') {
     lines.push('|---|---|---|---|---|---|---|');
 
     for (const e of examples) {
-      lines.push(`| \`${e.upstream}\` | ${e.page ?? ''} | ${e.ember ? `\`${e.ember}\`` : ''} | ${e.docs ?? ''} | ${e.spec ? `${e.specTests} tests` : ''} | ${e.status} | ${(e.note ?? '').replace(/\|/g, '\\|')} |`);
+      lines.push(`| \`${e.upstream}\` | ${e.page ?? ''} | ${e.ember ? `\`${e.ember}\`` : ''} | ${e.docs ?? ''} | ${e.spec ? `${e.specTests} tests` : ''} | ${e.status} | ${cell(e.note)} |`);
     }
   }
 
