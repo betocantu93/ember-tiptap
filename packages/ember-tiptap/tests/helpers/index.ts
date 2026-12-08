@@ -26,3 +26,19 @@ export async function flushTwoAnimationFrames(): Promise<void> {
   );
   await settled();
 }
+
+import { modifier } from 'ember-modifier';
+
+let captured: Element | null = null;
+
+/**
+ * Captures the element it is attached to, for content rendered into detached elements (menus,
+ * drag handles) that `document.querySelector` can't reach.
+ */
+export const capture = modifier((element: Element) => {
+  captured = element;
+});
+
+export function lastCaptured<T extends Element = HTMLElement>(): T {
+  return captured as T;
+}
