@@ -22,9 +22,15 @@ guide, for Ember.
 
 ## Measured
 
-Typing 200 characters at the end of the long-text demo (Chromium, Playwright, this repo's
-`scripts/perf.mjs`) with a 25-button toolbar:
+Typing 200 characters at the end of a 1,000-block document with a 24-button toolbar (headless
+Chromium, `node scripts/perf.mjs`, harness `examples/ember/app/demos/Perf/Typing`; one keystroke per
+frame, latency measured to the next frame):
 
-<!--PERF-->
+
+
+Both stay within a frame at this size: the document itself never re-renders through Glimmer, and
+Tiptap's own transaction work dominates. The difference is the toolbar: with `useEditorState` it
+rendered twice (first render, and once when "Undo" became enabled) instead of once per keystroke.
+That headroom is what keeps large toolbars, word counters and sidebars cheap.
 
 <EmberDemo name="Examples/Performance" />

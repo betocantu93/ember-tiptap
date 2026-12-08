@@ -158,7 +158,11 @@ Node views (args, `updateAttributes`, `deleteNode`, `getPos`, selection, decorat
 
 ### 8.4 Performance
 
-Typing in a long document (the `Examples/Performance` and `Book` demos): measure keystroke-to-paint time with a toolbar that reads the editor directly vs. through `useEditorState`, with Playwright, and record the numbers in section 12. Upstream's React performance example exists to show `useEditorState` avoiding re-renders; the Ember measurement checks that the toolbar's render count stays flat while typing.
+`scripts/perf.mjs` types 200 characters at the end of a 1,000-block document (harness `examples/ember/app/demos/Perf/Typing`, 24-button toolbar) and reports toolbar renders and keystroke-to-next-frame latency, with the toolbar reading the editor directly vs. through `useEditorState`. Result (headless Chromium, 2026-12-08):
+
+
+
+Latency is within one frame either way (ProseMirror owns the document; no Glimmer re-render of the content); the toolbar renders 2 times with `useEditorState` vs. once per keystroke when it reads the editor.
 
 ## 9. Docs and CI
 
