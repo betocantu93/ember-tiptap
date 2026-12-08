@@ -19,8 +19,9 @@ Reference ports: `Examples/Default` (toolbar with `useEditorState`) and `Example
    Some demos have no spec; make them behave like upstream anyway.
 3. **Styles**: copy upstream's `styles.scss` (and other `.scss`) next to `index.gts`, wrapped in
    `.tiptap-demo { … }` (the app wraps every demo in `<div class="tiptap-demo">`; nesting keeps demo
-   styles out of the docs' theme). Indent the original by two spaces inside the wrapper. Import it
-   from `index.gts` (`import './styles.scss';`).
+   styles out of the docs' theme). Indent the original by two spaces inside the wrapper; `@use` lines
+   stay above the wrapper (Sass rejects them inside a rule). Import it from `index.gts`
+   (`import './styles.scss';`).
 4. **Ember idioms**, from `ember-tiptap`:
    - `editor = useEditor(this, { extensions, content })` in a class component; `<EditorContent @editor={{this.editor}} />`.
    - Toolbars: `state = useEditorState(this, { editor: () => this.args.editor, selector })`, read `this.state.current.x`.
@@ -40,9 +41,13 @@ Reference ports: `Examples/Default` (toolbar with `useEditorState`) and `Example
      `renderer.destroy()`. Keyboard: the list component calls `this.args.ref?.(this)` in its constructor,
      and `onKeyDown` delegates to `renderer.ref?.onKeyDown(props)` (React's `ref.current.onKeyDown`).
    - Services work in node views and renderers (the app's owner), e.g. `@service` in a node view component.
-5. **TypeScript**: strict, typed signatures (`Component<EmberNodeViewSignature>`, `Component<{ Args: { editor: Editor } }>`).
+5. **Gotchas**: type constructor owners as `Owner` from `@ember/owner`; callbacks that fire while the
+   editor is first created (Y.js awareness, `onCreate`) and write tracked state must defer the write
+   (`queueMicrotask`), since the editor is created during render; a demo that needs its own service
+   registers it on the owner (`owner.register`) if it isn't registered yet.
+6. **TypeScript**: strict, typed signatures (`Component<EmberNodeViewSignature>`, `Component<{ Args: { editor: Editor } }>`).
    `pnpm --filter ember-examples lint:types` must not report errors in your files.
-6. Header comment in `index.gts`: `// Port of demos/src/<Category>/<Demo> (tiptap v3.35.2).` plus any deliberate difference.
+7. Header comment in `index.gts`: `// Port of demos/src/<Category>/<Demo> (tiptap v3.35.2).` plus any deliberate difference.
 
 ## Running a spec
 

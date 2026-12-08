@@ -67,6 +67,12 @@ export function isEditorDisposed(editor: CoreEditor): boolean {
   return editor.isDestroyed && editor.options.element !== null;
 }
 
+function entangle(editor: object): void {
+  if (!untrackedDepth.get(editor)) {
+    void signalFor(editor).revision;
+  }
+}
+
 function notify(editor: CoreEditor): void {
   const signal = signalFor(editor);
 
@@ -99,12 +105,14 @@ export class Editor extends CoreEditor {
    * The `<EditorContent>` that renders this editor's node and mark views, if any.
    * Mirrors `EditorWithContentComponent.contentComponent` in `@tiptap/react`.
    */
-  contentComponent: ContentComponent | null = null;
+  // Optional (`?`) and no private members: a plain `@tiptap/core` Editor is assignable to this type,
+  // so code typed with either `Editor` works with both.
+  declare contentComponent?: ContentComponent | null;
 
   /**
    * Whether an `<EditorContent>` has mounted this editor.
    */
-  isEditorContentInitialized = false;
+  declare isEditorContentInitialized?: boolean;
 
   constructor(options: Partial<EditorOptions> = {}) {
     super(options);
@@ -118,26 +126,21 @@ export class Editor extends CoreEditor {
     this.on('destroy', () => disposed.add(this));
   }
 
-  private entangle(): void {
-    if (!untrackedDepth.get(this)) {
-      void signalFor(this).revision;
-    }
-  }
 
   override get state(): EditorState {
-    this.entangle();
+    entangle(this);
 
     return super.state;
   }
 
   override get storage(): Storage {
-    this.entangle();
+    entangle(this);
 
     return super.storage;
   }
 
   override get isEditable(): boolean {
-    this.entangle();
+    entangle(this);
 
     return super.isEditable;
   }
