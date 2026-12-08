@@ -26,7 +26,10 @@ Typing 200 characters at the end of a 1,000-block document with a 24-button tool
 Chromium, `node scripts/perf.mjs`, harness `examples/ember/app/demos/Perf/Typing`; one keystroke per
 frame, latency measured to the next frame):
 
-
+| Toolbar | Keystrokes | Toolbar renders | Median keystroke → frame (ms) | p95 (ms) | Total (ms) |
+|---|---|---|---|---|---|
+| `useEditorState` selector | 200 | 2 | 16.7 | 17.4 | 3335 |
+| reads the editor directly | 200 | 202 | 16.7 | 18.1 | 3327 |
 
 Both stay within a frame at this size: the document itself never re-renders through Glimmer, and
 Tiptap's own transaction work dominates. The difference is the toolbar: with `useEditorState` it

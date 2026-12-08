@@ -160,7 +160,10 @@ Node views (args, `updateAttributes`, `deleteNode`, `getPos`, selection, decorat
 
 `scripts/perf.mjs` types 200 characters at the end of a 1,000-block document (harness `examples/ember/app/demos/Perf/Typing`, 24-button toolbar) and reports toolbar renders and keystroke-to-next-frame latency, with the toolbar reading the editor directly vs. through `useEditorState`. Result (headless Chromium, 2026-12-08):
 
-
+| Toolbar | Keystrokes | Toolbar renders | Median keystroke → frame (ms) | p95 (ms) | Total (ms) |
+|---|---|---|---|---|---|
+| `useEditorState` selector | 200 | 2 | 16.7 | 17.4 | 3335 |
+| reads the editor directly | 200 | 202 | 16.7 | 18.1 | 3327 |
 
 Latency is within one frame either way (ProseMirror owns the document; no Glimmer re-render of the content); the toolbar renders 2 times with `useEditorState` vs. once per keystroke when it reads the editor.
 
