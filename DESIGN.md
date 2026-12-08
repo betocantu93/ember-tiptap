@@ -132,13 +132,13 @@ Upstream has no adapter code for `@tiptap/suggestion`: demos render the list wit
 
 ## 6. Supported versions
 
-- `ember-source >= 6.8` (first LTS with `@ember/reactive/collections`; `renderComponent` is public there too). The addon's templates import `on`, `fn`, `hash` from `@ember/modifier` / `@ember/helper` instead of relying on Ember 7.1's built-in keywords, so 6.8 works. Docs and examples use the keywords.
+- `ember-source >= 6.12` (the current LTS). 6.8 has `@ember/reactive/collections` and `renderComponent`, but its `renderComponent` fails when a root is destroyed or re-rendered (`Cannot read properties of null (reading 'syscall')`, 25 of 117 QUnit tests, all `EmberRenderer`/widget ones, measured with `@embroider/try apply ember-lts-6.8`); 6.12.1 passes all 117. The addon's templates import `on`, `fn`, `hash` from `@ember/modifier` / `@ember/helper` instead of relying on Ember 7.1's built-in keywords, so 6.12 works. Docs and examples use the keywords.
 - `@tiptap/core`, `@tiptap/pm` `^3.35.2` as peers (upstream adapters peer on the same version).
-- Tested with `@embroider/try`: `ember-lts-6.8`, `ember-lts-6.12`, `ember-latest`, `ember-beta`, `ember-alpha`.
+- Tested with `@embroider/try`: `ember-lts-6.12`, `ember-latest`, `ember-beta`, `ember-alpha`.
 
 ## 7. Tree-shaking
 
-ESM only, `"sideEffects": false` (except `./tests/**`), rollup `preserveModules` so each component is its own module (a component registers its template at module scope; a bundler can only drop that statement by dropping the whole module). Three entry points: `ember-tiptap`, `ember-tiptap/menus` (pulls Floating UI), `ember-tiptap/drag-handle`. No app-tree re-exports. A consumer-build check (section 9) builds an app that imports only `useEditor` + `EditorContent` and asserts that menus, Floating UI, `EmberRenderer` and the widget renderer are absent.
+ESM only, `"sideEffects": false` (except `./tests/**`), rollup `preserveModules` so each component is its own module (a component registers its template at module scope; a bundler can only drop that statement by dropping the whole module). Three entry points: `ember-tiptap`, `ember-tiptap/menus` (pulls Floating UI), `ember-tiptap/drag-handle`. No app-tree re-exports. `scripts/tree-shaking-check.mjs` (CI) bundles a consumer that imports only `useEditor` + `EditorContent` with Vite and asserts that menus, the drag handle, `EmberRenderer`, the widget renderer and `useEditorState` (fast-equals) are absent: 15.5 KiB of ember-tiptap code remain. (esbuild keeps more: it can't drop a namespace that `export * from '@tiptap/core'` re-exports from an external; Vite/Rollup/Rolldown, which Embroider apps use, can.)
 
 ## 8. Tests
 
@@ -187,7 +187,7 @@ See `PARITY.md`: upstream demo → Ember demo → status (docs page, e2e spec st
 | Portal render is async: code reading the node view's DOM right after a transaction sees the empty wrapper | Same as React; tests `await settled()`; the content element is connected immediately so ProseMirror's selection mapping works |
 | A tracked write during render (transaction inside a render) | every editor-driven tracked write goes through `scheduleMicrotask` |
 | Autotracked modifiers re-running on every transaction | `<EditorContent>`'s modifiers read the editor inside `untrackedEditorRead` |
-| `renderComponent` changes (it is new public API) | only `EmberRenderer` uses it; try scenarios cover 6.8 → alpha |
+| `renderComponent` changes (it is new public API; broken for destroy/re-render in 6.8) | only `EmberRenderer` uses it; minimum 6.12; try scenarios cover 6.12 → alpha |
 | Upstream specs that depend on React-only DOM (`.react-renderer`) | listed in PARITY.md as adapted or N/A, never edited |
 
 ## 13. Milestones

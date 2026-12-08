@@ -46,7 +46,7 @@ pnpm build && pnpm --filter ember-tiptap lint           # eslint, prettier, embe
 pnpm test && node scripts/parity.mjs --check            # QUnit + upstream test parity
 node scripts/tree-shaking-check.mjs                     # unused exports are dropped
 pnpm test:e2e                                           # vendored Tiptap demo specs (Playwright)
-pnpm dlx @embroider/try apply ember-lts-6.8 --cwd packages/ember-tiptap   # one Ember version
+pnpm dlx @embroider/try apply ember-lts-6.12 --cwd packages/ember-tiptap   # one Ember version
 ```
 
 ## Bumping Tiptap
