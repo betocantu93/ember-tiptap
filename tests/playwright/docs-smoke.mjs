@@ -59,6 +59,8 @@ const ignored = [
   /youtube|twitch|unsplash|placehold|picsum|googleapis|gstatic/i,
   // the browser's log line for any failed request: same-origin failures are reported by the response listener
   /Failed to load resource/,
+  // the YouTube player (inside its iframe) calls navigator.keyboard.getLayoutMap(), which iframes may not
+  /getLayoutMap\(\) must be called from a top-level browsing context/,
 ];
 
 const browser = await chromium.launch(
