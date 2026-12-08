@@ -1,0 +1,58 @@
+.ember-demo {
+  position: relative;
+  margin: 16px 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  color: #2e2b29;
+}
+
+.ember-demo__bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg-soft);
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.ember-demo__canvas {
+  min-height: 120px;
+  padding: 1rem;
+}
+
+.ember-demo__placeholder,
+.ember-demo__error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+}
+
+.ember-demo__error {
+  color: var(--vp-c-danger-1);
+  padding: 16px;
+  white-space: pre-wrap;
+}
+
+/* VitePress styles `.vp-doc` descendants (lists, tables, headings, code); a demo restores its own. */
+.vp-doc .ember-demo .tiptap h1,
+.vp-doc .ember-demo .tiptap h2,
+.vp-doc .ember-demo .tiptap h3 {
+  border-top: 0;
+  padding-top: 0;
+  letter-spacing: normal;
+}
+
+.vp-doc .ember-demo table {
+  display: table;
+  margin: 0;
+}
+
+.vp-doc .ember-demo li + li {
+  margin-top: 0;
+}
