@@ -4,6 +4,9 @@ hero:
   name: ember-tiptap
   text: Tiptap for Ember
   tagline: The headless rich-text editor framework, with node views, menus and suggestions rendered by Glimmer components. A port of @tiptap/react and @tiptap/vue-3.
+  image:
+    src: /hero.svg
+    alt: An editor with a toolbar, a bubble menu and an Ember component inside the document
   actions:
     - theme: brand
       text: Get started
