@@ -1,0 +1,13 @@
+// Port of demos/src/Extensions/FontFamily/React/styles.scss, scoped to the demo.
+.tiptap-demo {
+  /* Basic editor styles */
+  .tiptap {
+    :first-child {
+      margin-top: 0;
+    }
+  }
+
+  & {
+    --title-font-family: 'Helvetica', sans-serif;
+  }
+}

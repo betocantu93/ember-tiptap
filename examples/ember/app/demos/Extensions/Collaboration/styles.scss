@@ -1,0 +1,30 @@
+// Port of demos/src/Extensions/Collaboration/React/styles.scss, scoped to the demo.
+.tiptap-demo {
+  /* Basic editor styles */
+  .tiptap {
+    :first-child {
+      margin-top: 0;
+    }
+
+    /* Placeholder (at the top) */
+    p.is-editor-empty:first-child::before {
+      color: var(--gray-4);
+      content: attr(data-placeholder);
+      float: left;
+      height: 0;
+      pointer-events: none;
+    }
+  }
+}
+
+// Added for the Ember port: the two local peers.
+.tiptap-demo .collab-peer + .collab-peer {
+  border-top: 1px dashed var(--gray-3);
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+}
+.tiptap-demo .collab-peer-label {
+  color: var(--gray-5);
+  font-size: 0.75rem;
+  margin: 0 0 0.5rem;
+}

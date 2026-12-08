@@ -1,0 +1,21 @@
+// Port of demos/src/Extensions/LineHeight/React/styles.scss, scoped to the demo.
+.tiptap-demo {
+  /* Basic editor styles */
+  .tiptap {
+    line-height: 1;
+    :first-child {
+      margin-top: 0;
+    }
+
+    img {
+      display: block;
+      height: auto;
+      margin: 1.5rem 0;
+      max-width: 100%;
+
+      &.ProseMirror-selectednode {
+        outline: 3px solid var(--purple);
+      }
+    }
+  }
+}
