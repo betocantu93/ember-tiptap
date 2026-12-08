@@ -76,6 +76,8 @@ export default {
           return;
         }
 
+        // scopes this demo's styles (`.tiptap-demo[data-demo=…]`) to the popup
+        component.element.dataset['demo'] = 'Experiments/Commands';
         component.element.style.position = 'absolute';
 
         document.body.appendChild(component.element);

@@ -1,5 +1,5 @@
 // Port of demos/src/Extensions/TableOfContents/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Extensions/TableOfContents'] {
   /* Basic editor styles */
   .tiptap {
     :first-child {

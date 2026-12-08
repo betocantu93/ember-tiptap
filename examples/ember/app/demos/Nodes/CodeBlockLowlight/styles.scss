@@ -1,5 +1,5 @@
 // Port of demos/src/Nodes/CodeBlockLowlight/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Nodes/CodeBlockLowlight'] {
   /* Basic editor styles */
   .tiptap {
     :first-child {

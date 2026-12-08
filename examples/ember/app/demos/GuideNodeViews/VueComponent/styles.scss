@@ -1,5 +1,5 @@
 // Port of the <style> blocks of demos/src/{GuideNodeViews/VueComponent/Vue/index.vue, GuideNodeViews/VueComponent/Vue/Component.vue}, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='GuideNodeViews/VueComponent'] {
   /* Basic editor styles */
   .tiptap {
     :first-child {

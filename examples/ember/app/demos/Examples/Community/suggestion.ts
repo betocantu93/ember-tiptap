@@ -73,6 +73,8 @@ export default {
           className: 'tiptap-demo',
         });
 
+        // scopes this demo's styles (`.tiptap-demo[data-demo=…]`) to the popup
+        renderer.element.dataset['demo'] = 'Examples/Community';
         renderer.element.style.position = 'absolute';
 
         document.body.appendChild(renderer.element);

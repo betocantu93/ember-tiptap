@@ -1,5 +1,5 @@
 // Port of the <style> block of demos/src/Experiments/GlobalDragHandle/Vue/index.vue, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Experiments/GlobalDragHandle'] {
   .global-drag-handle {
     position: absolute;
 

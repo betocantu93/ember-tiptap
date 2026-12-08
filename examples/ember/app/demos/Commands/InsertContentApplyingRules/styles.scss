@@ -1,5 +1,5 @@
 // Port of demos/src/Commands/InsertContentApplyingRules/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Commands/InsertContentApplyingRules'] {
   /* Basic editor styles */
   .tiptap {
     :first-child {

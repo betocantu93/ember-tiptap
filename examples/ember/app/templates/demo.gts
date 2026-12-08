@@ -10,7 +10,7 @@ const Demo: TOC<{ Args: { model: DemoModel } }> = <template>
     {{! keyed by id: navigating between demos builds a fresh one }}
     {{#each (array @model.id) key="@identity"}}
       {{#let (asComponent @model.component) as |DemoComponent|}}
-        <div class="tiptap-demo"><DemoComponent /></div>
+        <div class="tiptap-demo" data-demo={{@model.id}}><DemoComponent /></div>
       {{/let}}
     {{/each}}
   {{else}}

@@ -1,5 +1,5 @@
 // Port of demos/src/Extensions/UniqueID/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Extensions/UniqueID'] {
   /* Basic editor styles */
   .tiptap {
     :first-child {

@@ -1,5 +1,5 @@
 // Port of demos/src/Markdown/Full/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Markdown/Full'] {
   .markdown-parser-demo {
     display: flex;
     flex-direction: column;

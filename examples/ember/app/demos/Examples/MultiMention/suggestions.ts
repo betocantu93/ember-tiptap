@@ -43,6 +43,8 @@ const render: SuggestionOptions['render'] = () => {
         return;
       }
 
+      // scopes this demo's styles (`.tiptap-demo[data-demo=…]`) to the popup
+      component.element.dataset['demo'] = 'Examples/MultiMention';
       component.element.style.position = 'absolute';
 
       document.body.appendChild(component.element);

@@ -1,5 +1,5 @@
 // Port of demos/src/Markdown/Serialize/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Markdown/Serialize'] {
   .grid {
     display: flex;
     flex-direction: column;

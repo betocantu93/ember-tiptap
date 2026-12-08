@@ -1,5 +1,5 @@
 // Port of the <style> block of demos/src/Experiments/Linter/Vue/index.vue, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Experiments/Linter'] {
   /* Basic editor styles */
   .tiptap {
     padding-right: 1.25rem;

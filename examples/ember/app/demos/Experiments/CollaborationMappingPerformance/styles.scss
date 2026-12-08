@@ -1,5 +1,5 @@
 // Port of demos/src/Experiments/CollaborationMappingPerformance/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Experiments/CollaborationMappingPerformance'] {
   /* Basic editor styles */
   .tiptap {
     :first-child {

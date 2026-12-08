@@ -1,5 +1,5 @@
 // Port of demos/src/Extensions/DragHandleWithNodeViews/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Extensions/DragHandleWithNodeViews'] {
   .ProseMirror {
     padding-inline: 4rem;
 

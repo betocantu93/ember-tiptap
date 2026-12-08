@@ -1,5 +1,5 @@
 // Port of demos/src/Extensions/Color/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Extensions/Color'] {
   /* Basic editor styles */
   .tiptap {
     :first-child {

@@ -1,7 +1,7 @@
 // Port of the <style> block of demos/src/Experiments/Embeds/Vue/index.vue, scoped to the demo.
 @use 'sass:math';
 
-.tiptap-demo {
+.tiptap-demo[data-demo='Experiments/Embeds'] {
   .tiptap {
     > * + * {
       margin-top: 0.75em;

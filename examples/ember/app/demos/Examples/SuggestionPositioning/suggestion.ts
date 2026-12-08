@@ -49,6 +49,8 @@ export default {
           className: 'tiptap-demo',
         });
 
+        // scopes this demo's styles (`.tiptap-demo[data-demo=…]`) to the popup
+        component.element.dataset['demo'] = 'Examples/SuggestionPositioning';
         // Managed positioning: the plugin mounts the element into the container,
         // keeps it anchored to the cursor, and repositions it on scroll/resize.
         unmount = props.mount(component.element);

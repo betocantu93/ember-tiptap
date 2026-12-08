@@ -1,5 +1,5 @@
 // Port of demos/src/Examples/StaticRendering/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Examples/StaticRendering'] {
   /* Basic editor styles */
   .tiptap {
     :first-child {

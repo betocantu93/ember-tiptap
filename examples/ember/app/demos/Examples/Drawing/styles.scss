@@ -1,5 +1,5 @@
 // Port of demos/src/Examples/Drawing/Vue/Component.vue's <style>, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Examples/Drawing'] {
   .draw {
     svg {
       background: #f1f3f5;

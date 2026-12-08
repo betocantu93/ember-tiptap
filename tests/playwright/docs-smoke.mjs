@@ -79,7 +79,8 @@ page.on('response', (r) => r.status() >= 400 && r.url().startsWith(origin) && re
 let demos = 0;
 for (const path of await htmlPages(dist)) {
   current = path;
-  await page.goto(`${origin}${base}${path}`, { waitUntil: 'networkidle' });
+  // not 'networkidle': external embeds (YouTube) can keep the network busy; each demo is awaited below
+  await page.goto(`${origin}${base}${path}`, { waitUntil: 'load' });
   const count = await page.locator('.ember-demo').count();
   for (let i = 0; i < count; i++) {
     const demo = page.locator('.ember-demo').nth(i);

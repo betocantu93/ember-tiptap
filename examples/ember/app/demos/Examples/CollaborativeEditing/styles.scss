@@ -1,5 +1,5 @@
 // Port of demos/src/Examples/CollaborativeEditing/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Examples/CollaborativeEditing'] {
   /* Basic editor styles */
   .tiptap {
     > * + * {
@@ -202,7 +202,7 @@
 }
 
 // ember-tiptap port: the simulated second visitor.
-.tiptap-demo {
+.tiptap-demo[data-demo='Examples/CollaborativeEditing'] {
   .collab-peer-label {
     font-size: 12px;
     font-weight: 600;

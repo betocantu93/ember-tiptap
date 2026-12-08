@@ -1,5 +1,5 @@
 // Port of demos/src/Nodes/HorizontalRule/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Nodes/HorizontalRule'] {
   .tiptap {
     :first-child {
       margin-top: 0;

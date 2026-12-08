@@ -1,5 +1,5 @@
 // Port of demos/src/Extensions/CharacterCount/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Extensions/CharacterCount'] {
   /* Basic editor styles */
   .tiptap {
     :first-child {

@@ -1,5 +1,5 @@
 // Port of the <style> block of demos/src/Experiments/All/Vue/index.vue, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Experiments/All'] {
   /* Basic editor styles */
   .tiptap {
     :first-child {

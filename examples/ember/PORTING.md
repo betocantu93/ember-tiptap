@@ -18,8 +18,9 @@ Reference ports: `Examples/Default` (toolbar with `useEditorState`) and `Example
    must pass unchanged. Never edit files under `tests/playwright/demos/` (CI checks their hashes).
    Some demos have no spec; make them behave like upstream anyway.
 3. **Styles**: copy upstream's `styles.scss` (and other `.scss`) next to `index.gts`, wrapped in
-   `.tiptap-demo { … }` (the app wraps every demo in `<div class="tiptap-demo">`; nesting keeps demo
-   styles out of the docs' theme). Indent the original by two spaces inside the wrapper; `@use` lines
+   `.tiptap-demo[data-demo='<Category>/<Demo>'] { … }` (the app and the docs wrap every demo in
+   `<div class="tiptap-demo" data-demo="<Category>/<Demo>">`; nesting keeps demo styles out of the docs' theme
+   and out of other demos, which share one bundle: the docs' all-examples pages mount many at once). Indent the original by two spaces inside the wrapper; `@use` lines
    stay above the wrapper (Sass rejects them inside a rule). Import it from `index.gts`
    (`import './styles.scss';`).
 4. **Ember idioms**, from `ember-tiptap`:
@@ -36,7 +37,7 @@ Reference ports: `Examples/Default` (toolbar with `useEditorState`) and `Example
      (class, style, `{{on}}`) go to the menu's content element.
    - Drag handle: `import { DragHandle } from 'ember-tiptap/drag-handle'`, `@class` sets the handle element's class.
    - Suggestion popups / anything rendered outside the content: `new EmberRenderer(Component, { editor, props, className: 'tiptap-demo' })`
-     (the `tiptap-demo` class makes the demo's scoped styles apply to the popup), append `renderer.element`
+     plus `renderer.element.dataset['demo'] = '<Category>/<Demo>'` (so the demo's scoped styles apply to the popup), append `renderer.element`
      to `document.body`, position it with `@floating-ui/dom` like upstream, `renderer.updateProps(…)`,
      `renderer.destroy()`. Keyboard: the list component calls `this.args.ref?.(this)` in its constructor,
      and `onKeyDown` delegates to `renderer.ref?.onKeyDown(props)` (React's `ref.current.onKeyDown`).

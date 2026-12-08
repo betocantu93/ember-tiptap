@@ -1,5 +1,5 @@
 // Port of demos/src/Markdown/CustomSyntax/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Markdown/CustomSyntax'] {
   .grid {
     display: flex;
     flex-direction: column;

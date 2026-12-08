@@ -1,5 +1,5 @@
 // Port of demos/src/Nodes/ListItem/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Nodes/ListItem'] {
   /* Basic editor styles */
   .tiptap {
     :first-child {

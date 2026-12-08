@@ -1,5 +1,5 @@
 // Port of demos/src/Marks/Highlight/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Marks/Highlight'] {
   /* Basic editor styles */
   .tiptap {
     :first-child {

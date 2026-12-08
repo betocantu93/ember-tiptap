@@ -1,5 +1,5 @@
 // Port of demos/src/Tutorials/1-3-yjs/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Tutorials/1-3-yjs'] {
   /* Basic editor styles */
   .tiptap {
     :first-child {

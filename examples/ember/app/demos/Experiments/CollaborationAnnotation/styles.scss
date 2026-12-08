@@ -1,5 +1,5 @@
 // Port of the <style> block of demos/src/Experiments/CollaborationAnnotation/Vue/index.vue, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Experiments/CollaborationAnnotation'] {
   .annotation-clients {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -1,5 +1,5 @@
 // Port of demos/src/Extensions/TrailingNode/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Extensions/TrailingNode'] {
   /* Basic editor styles */
   .tiptap {
     :first-child {

@@ -1,5 +1,5 @@
 // Port of the <style> blocks of demos/src/{GuideMarkViews/VueComponent/Vue/index.vue, GuideMarkViews/VueComponent/Vue/Component.vue}, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='GuideMarkViews/VueComponent'] {
   /* Basic editor styles */
   .tiptap {
     :first-child {

@@ -1,5 +1,5 @@
 // Port of demos/src/Examples/AutolinkValidation/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Examples/AutolinkValidation'] {
   /* Basic editor styles */
   .tiptap {
     :first-child {

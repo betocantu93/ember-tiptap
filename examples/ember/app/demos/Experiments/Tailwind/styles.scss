@@ -1,7 +1,7 @@
 // Plain-CSS stand-in for the Tailwind classes upstream loads from the Tailwind CDN (with the
 // typography plugin): `prose prose-sm sm:prose-base lg:prose-lg xl:prose-2xl m-5 focus:outline-none`.
 // Values follow @tailwindcss/typography's defaults; only what this content uses is covered.
-.tiptap-demo {
+.tiptap-demo[data-demo='Experiments/Tailwind'] {
   .tiptap.prose {
     --prose-body: #374151;
     --prose-headings: #111827;

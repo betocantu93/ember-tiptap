@@ -44,6 +44,8 @@ export default {
           className: 'tiptap-demo',
         });
 
+        // scopes this demo's styles (`.tiptap-demo[data-demo=…]`) to the popup
+        component.element.dataset['demo'] = 'Nodes/Emoji';
         document.body.appendChild(component.element);
         repositionComponent(props.editor);
       },

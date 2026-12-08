@@ -1,5 +1,5 @@
 // Port of demos/src/Demos/SingleRoomCollab/React/styles.scss, scoped to the demo.
-.tiptap-demo {
+.tiptap-demo[data-demo='Demos/SingleRoomCollab'] {
   /* Basic editor styles */
   .tiptap {
     > * + * {
