@@ -57,8 +57,8 @@ async function htmlPages(dir) {
 // they are not ember-tiptap errors.
 const ignored = [
   /youtube|twitch|unsplash|placehold|picsum|googleapis|gstatic/i,
-  // the browser's own log line for a request to an unreachable external host (sandboxes, offline)
-  /Failed to load resource: net::ERR_/,
+  // the browser's log line for any failed request: same-origin failures are reported by the response listener
+  /Failed to load resource/,
 ];
 
 const browser = await chromium.launch(
@@ -72,7 +72,9 @@ const report = (message) => {
 };
 page.on('pageerror', (e) => report(e.message));
 page.on('console', (m) => m.type() === 'error' && report(`console: ${m.text()}`));
-page.on('response', (r) => r.status() >= 400 && report(`${r.status()} ${r.url()}`));
+// Only the site's own requests count: demos embed media from external hosts (YouTube, image
+// placeholders) that may rate-limit or be unreachable from CI.
+page.on('response', (r) => r.status() >= 400 && r.url().startsWith(origin) && report(`${r.status()} ${r.url()}`));
 
 let demos = 0;
 for (const path of await htmlPages(dist)) {

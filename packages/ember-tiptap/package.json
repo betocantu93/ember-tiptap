@@ -18,6 +18,7 @@
   },
   "license": "MIT",
   "author": "ember-tiptap contributors",
+  "type": "module",
   "imports": {
     "#src/*": "./src/*"
   },
