@@ -27,3 +27,4 @@ blob-report/
 *.local
 .claude/
 tests/playwright/.cache/
+.tree-shaking-consumer.js

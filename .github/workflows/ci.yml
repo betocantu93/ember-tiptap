@@ -1,0 +1,116 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request: {}
+
+concurrency:
+  group: ci-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint, types, publint, vendored specs untouched
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm sync:e2e:check
+      - run: pnpm build
+      - run: pnpm --filter ember-tiptap lint
+      - run: pnpm --filter ember-examples lint:types
+      - run: pnpm dlx publint --strict
+        working-directory: packages/ember-tiptap
+      # an app importing only useEditor + EditorContent must not bundle menus, Floating UI, ...
+      - run: node scripts/tree-shaking-check.mjs
+
+  test:
+    name: QUnit + upstream test parity
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test
+      # every ported/adapted @tiptap/react + @tiptap/vue-3 test ran and passed under its upstream name
+      - run: node scripts/parity.mjs --check
+
+  try-scenarios:
+    name: QUnit on ${{ matrix.scenario }}
+    runs-on: ubuntu-latest
+    needs: test
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [ember-lts-6.8, ember-lts-6.12, ember-latest, ember-beta, ember-alpha]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm dlx @embroider/try apply ${{ matrix.scenario }}
+        working-directory: packages/ember-tiptap
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter ember-tiptap test
+
+  e2e:
+    name: Tiptap demo specs (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter playwright exec playwright install --with-deps ${{ matrix.browser }}
+      - run: pnpm --filter playwright exec playwright test --project=${{ matrix.browser }} --project=${{ matrix.browser }}-vue-only
+        env:
+          CI: true
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-results-${{ matrix.browser }}
+          path: tests/playwright/test-results
+          retention-days: 7
+
+  docs:
+    name: Docs build + smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build && DOCS_BASE=/ember-tiptap/ pnpm docs:build
+      - run: pnpm --filter playwright exec playwright install --with-deps chromium
+      # load every page and demo: the build alone doesn't catch a demo that crashes at runtime
+      - run: node tests/playwright/docs-smoke.mjs base=/ember-tiptap/
