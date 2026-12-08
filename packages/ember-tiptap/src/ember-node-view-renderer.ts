@@ -8,11 +8,7 @@ import type {
 } from '@tiptap/core';
 import { getRenderedAttributes, NodeView } from '@tiptap/core';
 import type { Node as ProseMirrorNode } from '@tiptap/pm/model';
-import type {
-  Decoration,
-  DecorationSource,
-  NodeView as ProseMirrorNodeView,
-} from '@tiptap/pm/view';
+import type { Decoration, DecorationSource } from '@tiptap/pm/view';
 
 import { getTextSelectionAncestorPositions } from './-private/get-text-selection-ancestor-positions.ts';
 import { EditorPortal, registerView } from './-private/portal-renderer.ts';
@@ -67,7 +63,9 @@ export interface EmberNodeViewRendererOptions extends NodeViewRendererOptions {
  * A component that can render a node view: a class or template-only component whose args are
  * `EmberNodeViewProps`.
  */
-export type EmberNodeViewComponent = ComponentLike<EmberNodeViewSignature<Element>>;
+export type EmberNodeViewComponent = ComponentLike<
+  EmberNodeViewSignature<Element>
+>;
 
 /**
  * Node views and the args `<EmberNodeViewRenderer>`'s portal passes to the component.
@@ -155,9 +153,13 @@ export class EmberNodeView<
 
     if (!this.node.isLeaf) {
       if (this.options.contentDOMElementTag) {
-        this.contentDOMElement = document.createElement(this.options.contentDOMElementTag);
+        this.contentDOMElement = document.createElement(
+          this.options.contentDOMElementTag,
+        );
       } else {
-        this.contentDOMElement = document.createElement(this.node.isInline ? 'span' : 'div');
+        this.contentDOMElement = document.createElement(
+          this.node.isInline ? 'span' : 'div',
+        );
       }
 
       this.contentDOMElement.dataset['nodeViewContentEmber'] = '';
@@ -186,7 +188,8 @@ export class EmberNodeView<
     }
   }
 
-  declare private cachedExtensionWithSyncedStorage: NodeViewRendererProps['extension'] | undefined;
+  declare private cachedExtensionWithSyncedStorage:
+    NodeViewRendererProps['extension'] | undefined;
 
   /**
    * Returns a proxy of the extension that redirects storage access to the editor's mutable storage.
@@ -201,7 +204,11 @@ export class EmberNodeView<
       this.cachedExtensionWithSyncedStorage = new Proxy(extension, {
         get(target, prop, receiver) {
           if (prop === 'storage') {
-            return (editor.storage as Record<string, unknown>)[extension.name] ?? {};
+            return (
+              (editor.storage as unknown as Record<string, unknown>)[
+                extension.name
+              ] ?? {}
+            );
           }
 
           return Reflect.get(target, prop, receiver) as unknown;
@@ -220,7 +227,7 @@ export class EmberNodeView<
     const props: Record<string, unknown> = {
       editor: this.editor,
       node: this.node,
-      decorations: this.decorations as DecorationWithType[],
+      decorations: this.decorations,
       innerDecorations: this.innerDecorations,
       view: this.view,
       selected: false,
@@ -267,7 +274,9 @@ export class EmberNodeView<
       first !== this.contentDOMElement &&
       !first.hasAttribute('data-node-view-wrapper')
     ) {
-      throw Error('Please use the NodeViewWrapper component for your node view.');
+      throw Error(
+        'Please use the NodeViewWrapper component for your node view.',
+      );
     }
 
     return this.renderer.element;
@@ -290,7 +299,10 @@ export class EmberNodeView<
    * Port of the `nodeViewContentRef` callback in `ReactNodeView.mount()`.
    */
   attachContentDOM(element: HTMLElement): void {
-    if (this.contentDOMElement && element.firstChild !== this.contentDOMElement) {
+    if (
+      this.contentDOMElement &&
+      element.firstChild !== this.contentDOMElement
+    ) {
       // remove the nodeViewWrapper attribute from the element
       if (element.hasAttribute('data-node-view-wrapper')) {
         element.removeAttribute('data-node-view-wrapper');
@@ -349,7 +361,7 @@ export class EmberNodeView<
       const oldInnerDecorations = this.innerDecorations;
 
       this.node = node;
-      this.decorations = decorations as DecorationWithType[];
+      this.decorations = decorations;
       this.innerDecorations = innerDecorations;
       this.currentPos = this.getPos();
 
@@ -381,7 +393,7 @@ export class EmberNodeView<
     // still detect and publish a position shift for tracked node views.
     if (!nodeChanged) {
       this.node = node;
-      this.decorations = decorations as DecorationWithType[];
+      this.decorations = decorations;
       this.innerDecorations = innerDecorations;
 
       this.setDecorationClasses(this.getDecorationClasses());
@@ -392,7 +404,7 @@ export class EmberNodeView<
     const newPos = this.getPos();
 
     this.node = node;
-    this.decorations = decorations as DecorationWithType[];
+    this.decorations = decorations;
     this.innerDecorations = innerDecorations;
     this.currentPos = newPos;
 
@@ -428,21 +440,29 @@ export class EmberNodeView<
   deselectNode(): void {
     this.nodeSelected = false;
     this.updateSelectedState(
-      this.options.selectedOnTextSelection === true && this.isTextSelectionInside(),
+      this.options.selectedOnTextSelection === true &&
+        this.isTextSelectionInside(),
     );
   }
 
   setSelectionInside(selectionInside: boolean): void {
     const selected =
-      this.nodeSelected || (this.options.selectedOnTextSelection === true && selectionInside);
+      this.nodeSelected ||
+      (this.options.selectedOnTextSelection === true && selectionInside);
 
     this.renderer.updateProps({ selectionInside, selected });
-    this.renderer.element.classList.toggle('ProseMirror-selectednode', selected);
+    this.renderer.element.classList.toggle(
+      'ProseMirror-selectednode',
+      selected,
+    );
   }
 
   private updateSelectedState(selected: boolean): void {
     this.renderer.updateProps({ selected });
-    this.renderer.element.classList.toggle('ProseMirror-selectednode', selected);
+    this.renderer.element.classList.toggle(
+      'ProseMirror-selectednode',
+      selected,
+    );
   }
 
   private isTextSelectionInside(): boolean {
@@ -450,19 +470,26 @@ export class EmberNodeView<
 
     return (
       typeof pos === 'number' &&
-      getTextSelectionAncestorPositions(this.editor.state.selection).includes(pos)
+      getTextSelectionAncestorPositions(this.editor.state.selection).includes(
+        pos,
+      )
     );
   }
 
   getDecorationClasses(): string {
     return (this.decorations as DecorationWithType[])
-      .flatMap((item) => (item.type as { attrs?: { class?: string } }).attrs?.class ?? [])
+      .flatMap(
+        (item) =>
+          (item.type as { attrs?: { class?: string } }).attrs?.class ?? [],
+      )
       .join(' ');
   }
 
   /**
    * Destroy the component's portal.
    */
+  // ProseMirror's NodeView / MarkView interface, not Ember's classic hook.
+  // eslint-disable-next-line ember/classic-decorator-hooks
   destroy(): void {
     this.renderer.destroy();
     getNodeViewSelectionTracker(this.editor).unregister(this);
@@ -480,11 +507,14 @@ export class EmberNodeView<
    */
   updateElementAttributes(): void {
     if (this.options.attrs) {
-      let attrsObj: Record<string, string> = {};
+      let attrsObj: Record<string, string>;
 
       if (typeof this.options.attrs === 'function') {
         const extensionAttributes = this.editor.extensionManager.attributes;
-        const HTMLAttributes = getRenderedAttributes(this.node, extensionAttributes);
+        const HTMLAttributes = getRenderedAttributes(
+          this.node,
+          extensionAttributes,
+        );
 
         attrsObj = this.options.attrs({ node: this.node, HTMLAttributes });
       } else {
@@ -525,7 +555,7 @@ export function EmberNodeViewRenderer(
         deselectNode: () => {},
         stopEvent: () => false,
         ignoreMutation: () => true,
-      } as unknown as ProseMirrorNodeView;
+      };
     }
 
     return new EmberNodeView(component, props, options);

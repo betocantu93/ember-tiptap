@@ -22,7 +22,8 @@ export default {
     ...addon.output(),
     preserveModules: true,
     preserveModulesRoot: 'src',
-    entryFileNames: (chunk) => `${chunk.name.replace(/\.(gts|gjs|ts|js)$/, '')}.js`,
+    entryFileNames: (chunk) =>
+      `${chunk.name.replace(/\.(gts|gjs|ts|js)$/, '')}.js`,
   },
 
   plugins: [

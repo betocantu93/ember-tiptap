@@ -48,6 +48,25 @@ export function untrackedEditorRead<T>(editor: object, callback: () => T): T {
   }
 }
 
+const disposed = new WeakSet<object>();
+
+/**
+ * Whether `editor.destroy()` was called. Core's `isDestroyed` is also `true` for an editor that
+ * was never mounted (`immediatelyRender: false`), which `<EditorContent>` must still mount.
+ */
+export function isEditorDisposed(editor: CoreEditor): boolean {
+  if (disposed.has(editor)) {
+    return true;
+  }
+
+  if (editor instanceof Editor) {
+    return false;
+  }
+
+  // A plain core editor: never mounted if it was created without an element.
+  return editor.isDestroyed && editor.options.element !== null;
+}
+
 function notify(editor: CoreEditor): void {
   const signal = signalFor(editor);
 
@@ -96,6 +115,7 @@ export class Editor extends CoreEditor {
     this.on('update', onChange);
     this.on('mount', onChange);
     this.on('unmount', onChange);
+    this.on('destroy', () => disposed.add(this));
   }
 
   private entangle(): void {

@@ -1,3 +1,5 @@
+// `@HTMLAttributes` is upstream's arg name (NodeViewProps / MarkViewProps).
+/* eslint-disable ember/template-no-capital-arguments */
 import Component from '@glimmer/component';
 import { getOwner, setOwner } from '@ember/owner';
 import type { ComponentLike } from '@glint/template';
@@ -7,10 +9,14 @@ import { Plugin, PluginKey } from '@tiptap/pm/state';
 import { ContentComponent } from '../-private/content-component.ts';
 import type { PortalRenderer } from '../-private/content-component.ts';
 import { syncEditorOptions } from '../-private/editor-options.ts';
-import { untrackedEditorRead } from '../editor.ts';
+import { scheduleMicrotask } from '../-private/schedule.ts';
+import { isEditorDisposed, untrackedEditorRead } from '../editor.ts';
 import type { AnyEditor } from '../editor.ts';
 import { handleMobileEnter } from '../handle-mobile-enter.ts';
-import type { EmberMarkViewSignature, EmberNodeViewSignature } from '../types.ts';
+import type {
+  EmberMarkViewSignature,
+  EmberNodeViewSignature,
+} from '../types.ts';
 
 const mobileEnterPluginKey = new PluginKey('emberMobileEnter');
 
@@ -67,35 +73,55 @@ export default class EditorContent extends Component<EditorContentSignature> {
    */
   contentComponent = new ContentComponent();
 
-  mount = modifier<{ Element: HTMLDivElement; Args: { Positional: [AnyEditor | null | undefined] } }>(
-    (element, [editor]) => {
-      if (!editor || editor.isDestroyed) {
-        return;
-      }
-
-      // Untracked: the modifier must only re-run when @editor changes, not on every transaction.
-      untrackedEditorRead(editor, () => this.init(element, editor));
-
-      return () => untrackedEditorRead(editor, () => this.teardown(editor));
-    },
-  );
-
-  syncOptions = modifier<{ Args: { Positional: [AnyEditor | null | undefined] } }>(
-    (_element, [editor]) => {
-      if (editor) {
-        // Autotracked: re-runs when tracked state read by a `useEditor(this, () => options)`
-        // thunk changes, and applies the new options with `setOptions`.
-        syncEditorOptions(editor);
-      }
-    },
-  );
-
-  private init(element: HTMLDivElement, editor: AnyEditor): void {
-    if (editor.contentComponent) {
-      // Already rendered by another <EditorContent>.
+  mount = modifier<{
+    Element: HTMLDivElement;
+    Args: { Positional: [AnyEditor | null | undefined] };
+  }>((element, [editor]) => {
+    if (!editor || isEditorDisposed(editor)) {
       return;
     }
 
+    let active = true;
+
+    // Untracked: the modifier must only re-run when @editor changes, not on every transaction.
+    const tryInit = (): void => {
+      if (!active || isEditorDisposed(editor)) {
+        return;
+      }
+
+      if (
+        editor.contentComponent &&
+        editor.contentComponent !== this.contentComponent
+      ) {
+        // Still rendered by another <EditorContent> whose teardown hasn't run yet (Glimmer
+        // installs the new modifier before destroying the old one): try again after it.
+        scheduleMicrotask(tryInit);
+
+        return;
+      }
+
+      untrackedEditorRead(editor, () => this.mountEditor(element, editor));
+    };
+
+    tryInit();
+
+    return () => {
+      active = false;
+      untrackedEditorRead(editor, () => this.unmountEditor(editor));
+    };
+  });
+
+  syncOptions = modifier<{
+    Args: { Positional: [AnyEditor | null | undefined] };
+  }>((_element, [editor]) => {
+    if (editor) {
+      // Autotracked: re-runs when tracked state read by a `useEditor(this, () => options)`
+      // thunk changes, and applies the new options with `setOptions`.
+      syncEditorOptions(editor);
+    }
+  });
+
+  private mountEditor(element: HTMLDivElement, editor: AnyEditor): void {
     if (!getOwner(editor)) {
       const owner = getOwner(this);
 
@@ -141,14 +167,14 @@ export default class EditorContent extends Component<EditorContentSignature> {
     editor.isEditorContentInitialized = true;
   }
 
-  private teardown(editor: AnyEditor): void {
+  private unmountEditor(editor: AnyEditor): void {
     if (editor.contentComponent !== this.contentComponent) {
       return;
     }
 
     editor.isEditorContentInitialized = false;
 
-    if (!editor.isDestroyed && hasView(editor)) {
+    if (!isEditorDisposed(editor) && hasView(editor)) {
       editor.unregisterPlugin(mobileEnterPluginKey);
       editor.view.setProps({
         nodeViews: {},
@@ -161,7 +187,11 @@ export default class EditorContent extends Component<EditorContentSignature> {
     // try to reset the editor element
     // may fail if this editor's view.dom was never initialized/mounted yet
     try {
-      if (editor.isDestroyed || !editor.view.dom?.parentNode) {
+      if (
+        isEditorDisposed(editor) ||
+        !hasView(editor) ||
+        !editor.view.dom?.parentNode
+      ) {
         return;
       }
 
@@ -178,7 +208,11 @@ export default class EditorContent extends Component<EditorContentSignature> {
   }
 
   <template>
-    <div ...attributes {{this.mount @editor}} {{this.syncOptions @editor}}></div>
+    <div
+      ...attributes
+      {{this.mount @editor}}
+      {{this.syncOptions @editor}}
+    ></div>
     {{#each this.contentComponent.renderers key="id" as |renderer|}}
       {{#in-element renderer.element insertBefore=null}}
         {{#if (isNodeView renderer)}}

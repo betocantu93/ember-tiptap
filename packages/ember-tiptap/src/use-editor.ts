@@ -2,7 +2,10 @@ import { registerDestructor } from '@ember/destroyable';
 import { getOwner, setOwner } from '@ember/owner';
 import type { EditorOptions } from '@tiptap/core';
 
-import { CALLBACK_KEYS, registerOptionsSource } from './-private/editor-options.ts';
+import {
+  CALLBACK_KEYS,
+  registerOptionsSource,
+} from './-private/editor-options.ts';
 import type { OptionsInput } from './-private/editor-options.ts';
 import { Editor } from './editor.ts';
 
@@ -48,7 +51,10 @@ const isSSR = typeof window === 'undefined';
  *   <template><EditorContent @editor={{this.editor}} /></template>
  * }
  */
-export function useEditor(owner: object, options: OptionsInput<UseEditorOptions> = {}): Editor {
+export function useEditor(
+  owner: object,
+  options: OptionsInput<UseEditorOptions> = {},
+): Editor {
   const read = typeof options === 'function' ? options : () => options;
   const initial = read();
   let latest: UseEditorOptions = initial;
@@ -61,7 +67,11 @@ export function useEditor(owner: object, options: OptionsInput<UseEditorOptions>
       (latest[key] as ((...a: unknown[]) => unknown) | undefined)?.(...args);
   }
 
-  const { immediatelyRender, shouldRerenderOnTransaction: _ignored, ...editorOptions } = initial;
+  const {
+    immediatelyRender,
+    shouldRerenderOnTransaction: _ignored,
+    ...editorOptions
+  } = initial;
   const renderNow = (immediatelyRender ?? true) && !isSSR;
 
   const optionsToApply: Partial<EditorOptions> = {

@@ -26,7 +26,11 @@ module('vue-3 | useEditor', function (hooks) {
     const original = Node.prototype.replaceChild;
     let replaceChildCalls = 0;
 
-    Node.prototype.replaceChild = function <T extends Node>(this: Node, node: Node, child: T): T {
+    Node.prototype.replaceChild = function <T extends Node>(
+      this: Node,
+      node: Node,
+      child: T,
+    ): T {
       replaceChildCalls += 1;
 
       return original.call(this, node, child) as T;

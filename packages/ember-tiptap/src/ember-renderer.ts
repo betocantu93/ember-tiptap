@@ -7,7 +7,9 @@ import { renderComponent } from '@ember/renderer';
 import type { ComponentLike } from '@glint/template';
 import type { Editor } from '@tiptap/core';
 
-export interface EmberRendererOptions<TProps extends object = Record<string, unknown>> {
+export interface EmberRendererOptions<
+  TProps extends object = Record<string, unknown>,
+> {
   /**
    * The editor instance. The component gets the editor's owner (set by `useEditor` or
    * `<EditorContent>`), so services work.
@@ -70,21 +72,26 @@ function viewOwnerFor(owner: Owner): Owner {
 // A plain object: `renderComponent`'s own default when there is no owner.
 const fallbackOwner = {} as Owner;
 
-const liveRenderers = new WeakMap<Editor, Set<EmberRenderer<any, any>>>();
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- any props shape
+type AnyEmberRenderer = EmberRenderer<unknown, any>;
+
+const liveRenderers = new WeakMap<Editor, Set<AnyEmberRenderer>>();
 
 /**
  * The renderers of `editor` that are not destroyed yet. Destroying the editor destroys them.
  */
-export function getLiveRenderers(editor: Editor): ReadonlySet<EmberRenderer<any, any>> {
+export function getLiveRenderers(
+  editor: Editor,
+): ReadonlySet<AnyEmberRenderer> {
   return liveRenderers.get(editor) ?? new Set();
 }
 
-function track(renderer: EmberRenderer<any, any>): void {
+function track(renderer: AnyEmberRenderer): void {
   const { editor } = renderer;
   let set = liveRenderers.get(editor);
 
   if (!set) {
-    const renderers = new Set<EmberRenderer<any, any>>();
+    const renderers = new Set<AnyEmberRenderer>();
 
     set = renderers;
     liveRenderers.set(editor, renderers);
@@ -114,7 +121,10 @@ function track(renderer: EmberRenderer<any, any>): void {
  * renderer.updateProps({ items: nextItems });
  * renderer.destroy();
  */
-export class EmberRenderer<R = unknown, TProps extends object = Record<string, unknown>> {
+export class EmberRenderer<
+  R = unknown,
+  TProps extends object = Record<string, unknown>,
+> {
   id: string;
 
   editor: Editor;
@@ -151,12 +161,17 @@ export class EmberRenderer<R = unknown, TProps extends object = Record<string, u
    */
   constructor(
     component: ComponentLike<{ Args: TProps & EmberRendererRefArgs }>,
-    { editor, props = {} as TProps, as = 'div', className = '' }: EmberRendererOptions<TProps>,
+    {
+      editor,
+      props = {} as TProps,
+      as = 'div',
+      className = '',
+    }: EmberRendererOptions<TProps>,
   ) {
     this.id = Math.floor(Math.random() * 0xffffffff).toString();
     this.component = component;
     this.editor = editor;
-    this.props = trackedObject({ ...props }) as TProps;
+    this.props = trackedObject<TProps>({ ...props });
     this.element = document.createElement(as);
     this.element.classList.add('ember-renderer');
 
@@ -185,7 +200,10 @@ export class EmberRenderer<R = unknown, TProps extends object = Record<string, u
 
     // One getter per prop, so each arg is read from the tracked props on demand.
     for (const key of this.renderedKeys) {
-      Object.defineProperty(args, key, { enumerable: true, get: () => props[key] });
+      Object.defineProperty(args, key, {
+        enumerable: true,
+        get: () => props[key],
+      });
     }
 
     if (!('ref' in args)) {
@@ -197,7 +215,11 @@ export class EmberRenderer<R = unknown, TProps extends object = Record<string, u
     const appOwner = getOwner(this.editor);
     const owner = appOwner ? viewOwnerFor(appOwner) : fallbackOwner;
 
-    this.result = renderComponent(this.component, { into: this.element, owner, args });
+    this.result = renderComponent(this.component, {
+      into: this.element,
+      owner,
+      args,
+    });
   }
 
   /**

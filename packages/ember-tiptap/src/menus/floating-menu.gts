@@ -72,13 +72,21 @@ export default class FloatingMenu extends Component<FloatingMenuSignature> {
   register = modifier<{ Args: { Positional: [AnyEditor | null | undefined] } }>(
     (_element, [editor]) =>
       this.menu.register(editor, 'FloatingMenu', (element) =>
-        FloatingMenuPlugin({ ...this.latestOptions!, editor: editor!, element }),
+        FloatingMenuPlugin({
+          ...this.latestOptions!,
+          editor: editor!,
+          element,
+        }),
       ),
   );
 
   <template>
     {{#in-element this.menu.element insertBefore=null}}
-      <div ...attributes {{this.trackOptions}} {{this.register @editor}}>{{yield}}</div>
+      <div
+        ...attributes
+        {{this.trackOptions}}
+        {{this.register @editor}}
+      >{{yield}}</div>
     {{/in-element}}
   </template>
 }

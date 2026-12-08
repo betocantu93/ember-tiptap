@@ -26,7 +26,11 @@ module('vue-3 | Editor', function () {
       await settled();
 
       assert.strictEqual(getValue(text), 'Hello');
-      assert.strictEqual(runs, 2, 'the cache was invalidated by the transaction');
+      assert.strictEqual(
+        runs,
+        2,
+        'the cache was invalidated by the transaction',
+      );
     } finally {
       editor.destroy();
     }

@@ -8,7 +8,9 @@ import Text from '@tiptap/extension-text';
 
 import { EmberRenderer } from '#src/index.ts';
 
-const TestComponent: TOC<{ Args: object }> = <template><div>Test</div></template>;
+const TestComponent: TOC<{ Args: object }> = <template>
+  <div>Test</div>
+</template>;
 
 module('vue-3 | VueRenderer', function (hooks) {
   let editor: Editor | null = null;

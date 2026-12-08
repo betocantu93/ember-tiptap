@@ -2,7 +2,10 @@
 
 if (typeof module !== 'undefined') {
   module.exports = {
-    test_page: ['tests/index.html?hidepassed', 'tests/android/index.html?hidepassed'],
+    test_page: [
+      'tests/index.html?hidepassed',
+      'tests/android/index.html?hidepassed',
+    ],
     cwd: 'dist-tests',
     disable_watching: true,
     // TAP output for scripts/parity.mjs (which upstream tests ran and passed)

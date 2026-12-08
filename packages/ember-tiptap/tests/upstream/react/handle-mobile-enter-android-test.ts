@@ -13,11 +13,20 @@ import { handleMobileEnter } from '#src/handle-mobile-enter.ts';
 
 // Runs on tests/android/index.html, which sets Android's user agent before ProseMirror loads
 // (upstream does it with `vi.hoisted`). Tests switch it per test like upstream's `vi.stubGlobal`.
-const ANDROID = ['Android', 'Mozilla/5.0 (Linux; Android 14) Chrome/140.0.0.0'] as const;
+const ANDROID = [
+  'Android',
+  'Mozilla/5.0 (Linux; Android 14) Chrome/140.0.0.0',
+] as const;
 
 function stubNavigator(platform: string, userAgent: string): void {
-  Object.defineProperty(navigator, 'platform', { configurable: true, value: platform });
-  Object.defineProperty(navigator, 'userAgent', { configurable: true, value: userAgent });
+  Object.defineProperty(navigator, 'platform', {
+    configurable: true,
+    value: platform,
+  });
+  Object.defineProperty(navigator, 'userAgent', {
+    configurable: true,
+    value: userAgent,
+  });
 }
 
 function restoreNavigator(): void {
@@ -104,9 +113,14 @@ module('react | handleMobileEnter', function (hooks) {
 
     view.domObserver.flush();
     // Keep the selectionchange pending until beforeinput.
-    document.removeEventListener('selectionchange', view.domObserver.onSelectionChange);
-    document.getSelection()!.collapse(contentDOM.firstChild!, 3);
-    view.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 13 }));
+    document.removeEventListener(
+      'selectionchange',
+      view.domObserver.onSelectionChange,
+    );
+    document.getSelection()!.collapse(contentDOM.firstChild, 3);
+    view.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', keyCode: 13 }),
+    );
   }
 
   (
@@ -142,8 +156,12 @@ module('react | handleMobileEnter', function (hooks) {
   });
 
   test('preserves native Enter detection when no handler accepts it', function (assert) {
-    const contentDOM = createEditor({ enableCoreExtensions: { keymap: false } });
-    const view = editor!.view as EditorView & { input: { lastKeyCode: number | null } };
+    const contentDOM = createEditor({
+      enableCoreExtensions: { keymap: false },
+    });
+    const view = editor!.view as EditorView & {
+      input: { lastKeyCode: number | null };
+    };
 
     queueSelectionChange(contentDOM);
 
@@ -174,7 +192,9 @@ module('react | handleMobileEnter', function (hooks) {
     document.getSelection()!.collapse(text, 11);
 
     assert.true(beforeInput({ isComposing: true }).defaultPrevented);
-    editor!.view.dispatchEvent(new CompositionEvent('compositionend', { data: 'world' }));
+    editor!.view.dispatchEvent(
+      new CompositionEvent('compositionend', { data: 'world' }),
+    );
     editor!.commands.insertContent('Next');
 
     assert.strictEqual(editor!.getHTML(), '<p>Hello world</p><p>Next</p>');
@@ -188,7 +208,9 @@ module('react | handleMobileEnter', function (hooks) {
     ] as const
   ).forEach(([inputType, shiftKey]) => {
     test(`uses custom keyboard handlers for ${inputType}`, function (assert) {
-      const handleKeyDown = spy((_view: EditorView, _event: KeyboardEvent) => true);
+      const handleKeyDown = spy(
+        (_view: EditorView, _event: KeyboardEvent) => true,
+      );
 
       createEditor({ editorProps: { handleKeyDown } });
 
@@ -212,7 +234,9 @@ module('react | handleMobileEnter', function (hooks) {
     assert.strictEqual(editor!.getHTML(), '<p>Hello</p>');
   });
 
-  ([{ cancelable: false }, { inputType: 'insertText' }] as InputEventInit[]).forEach((options) => {
+  (
+    [{ cancelable: false }, { inputType: 'insertText' }] as InputEventInit[]
+  ).forEach((options) => {
     test(`leaves unrelated or noncancelable input alone: ${JSON.stringify(options)}`, function (assert) {
       createEditor();
 
@@ -224,7 +248,10 @@ module('react | handleMobileEnter', function (hooks) {
   test('respects an already handled event', function (assert) {
     createEditor();
 
-    const event = new InputEvent('beforeinput', { inputType: 'insertParagraph', cancelable: true });
+    const event = new InputEvent('beforeinput', {
+      inputType: 'insertParagraph',
+      cancelable: true,
+    });
 
     event.preventDefault();
     handleMobileEnter(editor!, event);

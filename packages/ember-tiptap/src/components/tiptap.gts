@@ -1,6 +1,6 @@
 import Component from '@glimmer/component';
 import { hash } from '@ember/helper';
-import type { ComponentLike, WithBoundArgs } from '@glint/template';
+import type { WithBoundArgs } from '@glint/template';
 
 import type { AnyEditor } from '../editor.ts';
 import EditorContent from './editor-content.gts';
@@ -18,7 +18,7 @@ export interface TiptapSignature {
         /** The editor passed as `@editor`. */
         editor: AnyEditor;
         /** `<EditorContent>` bound to the editor. */
-        Content: WithBoundArgs<typeof EditorContent, 'editor'> & ComponentLike;
+        Content: WithBoundArgs<typeof EditorContent, 'editor'>;
       },
     ];
   };
@@ -40,13 +40,19 @@ export default class Tiptap extends Component<TiptapSignature> {
     const { editor } = this.args;
 
     if (!editor) {
-      throw new Error('Tiptap: An editor instance is required. Pass a non-null `editor` prop.');
+      throw new Error(
+        'Tiptap: An editor instance is required. Pass a non-null `editor` prop.',
+      );
     }
 
     return editor;
   }
 
   <template>
-    {{yield (hash editor=this.editor Content=(component EditorContent editor=this.editor))}}
+    {{yield
+      (hash
+        editor=this.editor Content=(component EditorContent editor=this.editor)
+      )
+    }}
   </template>
 }

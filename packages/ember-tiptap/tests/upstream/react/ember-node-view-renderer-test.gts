@@ -7,7 +7,12 @@ import type Owner from '@ember/owner';
 import type { TOC } from '@ember/component/template-only';
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
-import { render, resetOnerror, setupOnerror } from '@ember/test-helpers';
+import {
+  render,
+  resetOnerror,
+  setupOnerror,
+  type RenderingTestContext,
+} from '@ember/test-helpers';
 import { Editor, Node } from '@tiptap/core';
 import type { NodeViewRendererProps } from '@tiptap/core';
 import type { NodeView as ProseMirrorNodeView } from '@tiptap/pm/view';
@@ -39,12 +44,19 @@ type Args = EmberNodeViewSignature['Args'];
 function countRender(node: Args['node'], ..._deps: unknown[]): string {
   const renderKey = `${node.type.name}:${node.textContent}`;
 
-  selectionStateRenderCounts.set(renderKey, (selectionStateRenderCounts.get(renderKey) ?? 0) + 1);
+  selectionStateRenderCounts.set(
+    renderKey,
+    (selectionStateRenderCounts.get(renderKey) ?? 0) + 1,
+  );
 
   return '';
 }
 
-function renderContainer(args: Args, _tick: number, ..._deps: unknown[]): string {
+function renderContainer(
+  args: Args,
+  _tick: number,
+  ..._deps: unknown[]
+): string {
   const id = args.node.attrs['id'] as string;
 
   if (explodingIds.has(id)) {
@@ -91,7 +103,10 @@ class ContainerComponent extends Component<EmberNodeViewSignature> {
     }
 
     // Destroy this node view while mounted, then create a new one mid-update
-    this.args.editor.commands.deleteRange({ from: pos, to: pos + this.args.node.nodeSize });
+    this.args.editor.commands.deleteRange({
+      from: pos,
+      to: pos + this.args.node.nodeSize,
+    });
     this.args.editor.commands.insertContentAt(0, {
       type: 'container',
       attrs: { id: 'fresh' },
@@ -184,13 +199,17 @@ const Item = Node.create({
 
 const ContainerWithTextSelection = Container.extend({
   addNodeView() {
-    return EmberNodeViewRenderer(ContainerComponent, { selectedOnTextSelection: true });
+    return EmberNodeViewRenderer(ContainerComponent, {
+      selectedOnTextSelection: true,
+    });
   },
 });
 
 const ItemWithTextSelection = Item.extend({
   addNodeView() {
-    return EmberNodeViewRenderer(ItemComponent, { selectedOnTextSelection: true });
+    return EmberNodeViewRenderer(ItemComponent, {
+      selectedOnTextSelection: true,
+    });
   },
 });
 
@@ -212,7 +231,9 @@ const Widget = Node.create({
   },
 });
 
-const createEditorWithContainers = ({ selectedOnTextSelection = false } = {}) => {
+const createEditorWithContainers = ({
+  selectedOnTextSelection = false,
+} = {}) => {
   return new Editor({
     extensions: [
       Document,
@@ -244,23 +265,29 @@ const createEditorWithWidget = () => {
 const clickReplace = (id: string) => {
   document
     .querySelector(`[data-testid="replace-${id}"]`)!
-    .dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    .dispatchEvent(
+      new MouseEvent('click', { bubbles: true, cancelable: true }),
+    );
 };
 
 const getSelectedStates = (container: Element) => {
-  return Array.from(container.querySelectorAll('[data-node-view-selected]'), (element) =>
-    element.getAttribute('data-node-view-selected'),
+  return Array.from(
+    container.querySelectorAll('[data-node-view-selected]'),
+    (element) => element.getAttribute('data-node-view-selected'),
   );
 };
 
 module('react | ReactNodeViewRenderer', function (hooks) {
   setupRenderingTest(hooks);
 
-  async function renderEditor(this: { element: Element }, editor: Editor): Promise<Element> {
+  async function renderEditor(
+    this: RenderingTestContext,
+    editor: Editor,
+  ): Promise<Element> {
     await render(<template><EditorContent @editor={{editor}} /></template>);
     await flushMicrotasks();
 
-    return this.element;
+    return this.element as Element;
   }
 
   hooks.afterEach(function () {
@@ -280,15 +307,13 @@ module('react | ReactNodeViewRenderer', function (hooks) {
         const renderNodeView = EmberNodeViewRenderer(EmberParagraphComponent);
 
         return (props: NodeViewRendererProps) => {
-          fallbackNodeView = renderNodeView(props) as ProseMirrorNodeView;
+          fallbackNodeView = renderNodeView(props);
 
           return fallbackNodeView;
         };
       },
     });
-    let editor: Editor | undefined;
-
-    editor = new Editor({
+    const editor = new Editor({
       extensions: [Document, FallbackParagraph, Text],
       content: '<p>Hello</p>',
     });
@@ -300,7 +325,7 @@ module('react | ReactNodeViewRenderer', function (hooks) {
     assert.true(editor.isDestroyed);
   });
 
-  test('renders nested node views and resolves getPos during render', async function (assert) {
+  test('renders nested node views and resolves getPos during render', async function (this: RenderingTestContext, assert) {
     const editor = createEditorWithContainers();
     const container = await renderEditor.call(this, editor);
 
@@ -311,7 +336,7 @@ module('react | ReactNodeViewRenderer', function (hooks) {
     editor.destroy();
   });
 
-  test('only selects the node view targeted by ProseMirror', async function (assert) {
+  test('only selects the node view targeted by ProseMirror', async function (this: RenderingTestContext, assert) {
     const editor = createEditorWithContainers();
     const container = await renderEditor.call(this, editor);
 
@@ -319,12 +344,17 @@ module('react | ReactNodeViewRenderer', function (hooks) {
 
     await flushAnimationFrame();
 
-    assert.deepEqual(getSelectedStates(container), ['true', 'false', 'false', 'false']);
+    assert.deepEqual(getSelectedStates(container), [
+      'true',
+      'false',
+      'false',
+      'false',
+    ]);
 
     editor.destroy();
   });
 
-  test('marks only node views containing the text selection as selectionInside', async function (assert) {
+  test('marks only node views containing the text selection as selectionInside', async function (this: RenderingTestContext, assert) {
     const editor = createEditorWithContainers();
     const container = await renderEditor.call(this, editor);
 
@@ -350,8 +380,10 @@ module('react | ReactNodeViewRenderer', function (hooks) {
     editor.destroy();
   });
 
-  test('keeps selectedOnTextSelection without rerendering an unchanged node view path', async function (assert) {
-    const editor = createEditorWithContainers({ selectedOnTextSelection: true });
+  test('keeps selectedOnTextSelection without rerendering an unchanged node view path', async function (this: RenderingTestContext, assert) {
+    const editor = createEditorWithContainers({
+      selectedOnTextSelection: true,
+    });
     const container = await renderEditor.call(this, editor);
 
     editor.commands.selectAll();
@@ -364,7 +396,12 @@ module('react | ReactNodeViewRenderer', function (hooks) {
 
     await flushMicrotasks();
 
-    assert.deepEqual(getSelectedStates(container), ['true', 'true', 'false', 'false']);
+    assert.deepEqual(getSelectedStates(container), [
+      'true',
+      'true',
+      'false',
+      'false',
+    ]);
     assert.strictEqual(
       selectionStateRenderCounts.get('container:first'),
       initialRenderCounts.get('container:first')! + 1,
@@ -393,8 +430,10 @@ module('react | ReactNodeViewRenderer', function (hooks) {
     editor.destroy();
   });
 
-  test('keeps a node selected when its NodeSelection moves to an internal text selection', async function (assert) {
-    const editor = createEditorWithContainers({ selectedOnTextSelection: true });
+  test('keeps a node selected when its NodeSelection moves to an internal text selection', async function (this: RenderingTestContext, assert) {
+    const editor = createEditorWithContainers({
+      selectedOnTextSelection: true,
+    });
     const container = await renderEditor.call(this, editor);
 
     editor.commands.setNodeSelection(0);
@@ -407,14 +446,22 @@ module('react | ReactNodeViewRenderer', function (hooks) {
 
     const selectedState = container.querySelector('[data-node-view-selected]')!;
 
-    assert.strictEqual(selectedState.getAttribute('data-node-view-selected'), 'true');
-    assert.strictEqual(selectionStateRenderCounts.get('container:first'), renderCount + 1);
+    assert.strictEqual(
+      selectedState.getAttribute('data-node-view-selected'),
+      'true',
+    );
+    assert.strictEqual(
+      selectionStateRenderCounts.get('container:first'),
+      renderCount + 1,
+    );
 
     editor.destroy();
   });
 
-  test('deselects a node when its NodeSelection moves to an external text selection', async function (assert) {
-    const editor = createEditorWithContainers({ selectedOnTextSelection: true });
+  test('deselects a node when its NodeSelection moves to an external text selection', async function (this: RenderingTestContext, assert) {
+    const editor = createEditorWithContainers({
+      selectedOnTextSelection: true,
+    });
     const container = await renderEditor.call(this, editor);
 
     editor.commands.setNodeSelection(0);
@@ -425,12 +472,17 @@ module('react | ReactNodeViewRenderer', function (hooks) {
     editor.commands.setTextSelection(secondContainerPosition + 3);
     await flushMicrotasks();
 
-    assert.deepEqual(getSelectedStates(container), ['false', 'false', 'true', 'true']);
+    assert.deepEqual(getSelectedStates(container), [
+      'false',
+      'false',
+      'true',
+      'true',
+    ]);
 
     editor.destroy();
   });
 
-  test('keeps new React paragraph content connected while its portal is queued', async function (assert) {
+  test('keeps new React paragraph content connected while its portal is queued', async function (this: RenderingTestContext, assert) {
     const editor = createEditorWithEmberParagraph();
     const container = await renderEditor.call(this, editor);
 
@@ -439,9 +491,14 @@ module('react | ReactNodeViewRenderer', function (hooks) {
 
     const secondParagraphPosition = editor.state.doc.firstChild!.nodeSize;
 
-    assert.strictEqual(editor.state.selection.from, secondParagraphPosition + 1);
+    assert.strictEqual(
+      editor.state.selection.from,
+      secondParagraphPosition + 1,
+    );
 
-    const contentElements = container.querySelectorAll('[data-node-view-content-ember]');
+    const contentElements = container.querySelectorAll(
+      '[data-node-view-content-ember]',
+    );
 
     assert.strictEqual(contentElements.length, 2);
     assert.true(contentElements[1]!.isConnected);
@@ -453,20 +510,25 @@ module('react | ReactNodeViewRenderer', function (hooks) {
 
     await flushMicrotasks();
 
-    assert.true(contentElements[1]!.parentElement?.hasAttribute('data-node-view-content'));
+    assert.true(
+      contentElements[1]!.parentElement?.hasAttribute('data-node-view-content'),
+    );
 
     editor.destroy();
   });
 
-  test('resolves getPos to undefined while the view desc is detached mid-update', async function (assert) {
+  test('resolves getPos to undefined while the view desc is detached mid-update', async function (this: RenderingTestContext, assert) {
     const editor = createEditorWithContainers();
     const container = await renderEditor.call(this, editor);
 
     // Recreate the state ProseMirror's view tree goes through while it
     // updates: the desc has a parent but is not in parent.children yet.
     // getPos then walks past the end of the children array and throws.
-    const desc = (container.querySelector('.ember-renderer') as unknown as { pmViewDesc: any })
-      .pmViewDesc;
+    const desc = (
+      container.querySelector('.ember-renderer') as unknown as {
+        pmViewDesc: any;
+      }
+    ).pmViewDesc;
     const siblings = desc.parent.children as unknown[];
 
     siblings.splice(siblings.indexOf(desc), 1);
@@ -485,7 +547,7 @@ module('react | ReactNodeViewRenderer', function (hooks) {
     editor.destroy();
   });
 
-  test('does not select the node view when the selection covers its former position', async function (assert) {
+  test('does not select the node view when the selection covers its former position', async function (this: RenderingTestContext, assert) {
     const editor = createEditorWithWidget();
     const container = await renderEditor.call(this, editor);
 
@@ -502,7 +564,7 @@ module('react | ReactNodeViewRenderer', function (hooks) {
     editor.destroy();
   });
 
-  test('selects the node view when it is selected at its new position', async function (assert) {
+  test('selects the node view when it is selected at its new position', async function (this: RenderingTestContext, assert) {
     const editor = createEditorWithWidget();
     const container = await renderEditor.call(this, editor);
 
@@ -518,7 +580,7 @@ module('react | ReactNodeViewRenderer', function (hooks) {
     editor.destroy();
   });
 
-  test('does not crash when node views are created while React has pending updates', async function (assert) {
+  test('does not crash when node views are created while React has pending updates', async function (this: RenderingTestContext, assert) {
     const editor = createEditorWithContainers();
     const container = await renderEditor.call(this, editor);
 
@@ -533,13 +595,15 @@ module('react | ReactNodeViewRenderer', function (hooks) {
     assert.strictEqual(editor.state.doc.firstChild?.attrs['id'], 'fresh');
     assert.dom('.tiptap', container).exists();
     assert.true(
-      editor.commands.insertContentAt(editor.state.doc.content.size, { type: 'paragraph' }),
+      editor.commands.insertContentAt(editor.state.doc.content.size, {
+        type: 'paragraph',
+      }),
     );
 
     editor.destroy();
   });
 
-  test('renders node views without React warnings when setContent runs inside an effect', async function (assert) {
+  test('renders node views without React warnings when setContent runs inside an effect', async function (this: RenderingTestContext, assert) {
     const editor = createEditorWithWidget();
     const errors: unknown[] = [];
 
@@ -567,7 +631,7 @@ module('react | ReactNodeViewRenderer', function (hooks) {
     editor.destroy();
   });
 
-  test('keeps the editor intact when a component throws after node views are replaced', async function (assert) {
+  test('keeps the editor intact when a component throws after node views are replaced', async function (this: RenderingTestContext, assert) {
     const editor = createEditorWithContainers();
     await renderEditor.call(this, editor);
 
@@ -596,7 +660,9 @@ module('react | ReactNodeViewRenderer', function (hooks) {
     }
 
     assert.true(
-      renderFailures.some((error) => String(error).includes('render bomb in container a')),
+      renderFailures.some((error) =>
+        String(error).includes('render bomb in container a'),
+      ),
       'the render error surfaces',
     );
 
@@ -606,7 +672,9 @@ module('react | ReactNodeViewRenderer', function (hooks) {
     // The ProseMirror transaction must complete even though a component render threw.
     assert.strictEqual(editor.state.doc.firstChild?.attrs['id'], 'fresh');
     assert.true(
-      editor.commands.insertContentAt(editor.state.doc.content.size, { type: 'paragraph' }),
+      editor.commands.insertContentAt(editor.state.doc.content.size, {
+        type: 'paragraph',
+      }),
     );
 
     editor.destroy();

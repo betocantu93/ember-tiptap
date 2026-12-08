@@ -1,6 +1,10 @@
 import type { ComponentLike } from '@glint/template';
 import { createWidgetDecoration } from '@tiptap/core';
-import type { Editor, WidgetDecoration, WidgetDecorationOptions } from '@tiptap/core';
+import type {
+  Editor,
+  WidgetDecoration,
+  WidgetDecorationOptions,
+} from '@tiptap/core';
 
 import { EmberRenderer } from './ember-renderer.ts';
 import type { EmberRendererRefArgs } from './ember-renderer.ts';
@@ -14,8 +18,9 @@ export interface EmberWidgetDecorationProps {
   getPos: () => number | undefined;
 }
 
-export interface EmberWidgetRendererOptions<P extends object = object>
-  extends WidgetDecorationOptions {
+export interface EmberWidgetRendererOptions<
+  P extends object = object,
+> extends WidgetDecorationOptions {
   /**
    * The editor instance.
    */
@@ -70,7 +75,9 @@ const WIDGET_CACHE = Symbol('tiptapEmberWidgetCache');
  * }
  */
 export function EmberWidgetRenderer<P extends object = object>(
-  component: ComponentLike<{ Args: P & EmberWidgetDecorationProps & EmberRendererRefArgs }>,
+  component: ComponentLike<{
+    Args: P & EmberWidgetDecorationProps & EmberRendererRefArgs;
+  }>,
   options: EmberWidgetRendererOptions<P>,
 ): WidgetDecoration {
   const { editor, props = {} as P, as = 'span', className } = options;
@@ -82,12 +89,15 @@ export function EmberWidgetRenderer<P extends object = object>(
     cacheKey: WIDGET_CACHE,
     context: (getPos) => ({ editor, getPos }),
     create: (renderProps) =>
-      new EmberRenderer(component as ComponentLike<{ Args: Record<string, unknown> }>, {
-        editor,
-        as,
-        className,
-        props: renderProps,
-      }),
+      new EmberRenderer(
+        component as ComponentLike<{ Args: Record<string, unknown> }>,
+        {
+          editor,
+          as,
+          className,
+          props: renderProps,
+        },
+      ),
     materialize: (renderer) => renderer.element,
   });
 }

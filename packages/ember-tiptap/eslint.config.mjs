@@ -93,6 +93,38 @@ export default defineConfig([
       'import-x/extensions': ['error', 'always', { ignorePackages: true }],
     },
   },
+  {
+    files: ['**/*.{ts,gts}'],
+    rules: {
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          destructuredArrayIgnorePattern: '^_',
+        },
+      ],
+    },
+  },
+  /**
+   * Tests ported from @tiptap/react and @tiptap/vue-3 keep upstream's shape (mocks, `any`,
+   * explicit flushes after helpers), so the strictest type-aware rules are relaxed there.
+   */
+  {
+    files: ['tests/**/*.{ts,gts}'],
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'off',
+      '@typescript-eslint/no-unsafe-assignment': 'off',
+      '@typescript-eslint/no-unsafe-member-access': 'off',
+      '@typescript-eslint/no-unsafe-call': 'off',
+      '@typescript-eslint/no-unsafe-return': 'off',
+      '@typescript-eslint/no-unsafe-argument': 'off',
+      '@typescript-eslint/unbound-method': 'off',
+      '@typescript-eslint/no-non-null-assertion': 'off',
+      'ember/no-settled-after-test-helper': 'off',
+      'ember/template-no-positive-tabindex': 'off',
+    },
+  },
   /**
    * CJS node files
    */

@@ -29,7 +29,11 @@ class EditableIndicator extends Component<IndicatorSignature> {
   });
 
   <template>
-    <div data-testid="editable-state">{{if this.isEditable.current "true" "false"}}</div>
+    <div data-testid="editable-state">{{if
+        this.isEditable.current
+        "true"
+        "false"
+      }}</div>
   </template>
 }
 
@@ -39,7 +43,9 @@ class ContentIndicator extends Component<IndicatorSignature> {
     selector: (ctx) => ctx.editor.getText(),
   });
 
-  <template><div data-testid="content-state">{{this.text.current}}</div></template>
+  <template>
+    <div data-testid="content-state">{{this.text.current}}</div>
+  </template>
 }
 
 class TransactionCountIndicator extends Component<IndicatorSignature> {
@@ -48,11 +54,13 @@ class TransactionCountIndicator extends Component<IndicatorSignature> {
     selector: (ctx) => ctx.transactionNumber,
   });
 
-  <template><div data-testid="tx-number">{{this.transactionNumber.current}}</div></template>
+  <template>
+    <div data-testid="tx-number">{{this.transactionNumber.current}}</div>
+  </template>
 }
 
 const text = (testId: string) =>
-  document.querySelector(`[data-testid="${testId}"]`)!.textContent!.trim();
+  document.querySelector(`[data-testid="${testId}"]`)!.textContent.trim();
 
 module('react | useEditorState', function (hooks) {
   setupRenderingTest(hooks);
@@ -95,7 +103,9 @@ module('react | useEditorState', function (hooks) {
   test('notifies once per document change (transaction + update are deduped)', async function (assert) {
     const editor = createTestEditor();
 
-    await render(<template><TransactionCountIndicator @editor={{editor}} /></template>);
+    await render(
+      <template><TransactionCountIndicator @editor={{editor}} /></template>,
+    );
 
     const before = Number(text('tx-number'));
 
@@ -113,11 +123,15 @@ module('react | useEditorState', function (hooks) {
   test('still notifies on selection-only transactions (which emit no update event)', async function (assert) {
     const editor = createTestEditor();
 
-    await render(<template><TransactionCountIndicator @editor={{editor}} /></template>);
+    await render(
+      <template><TransactionCountIndicator @editor={{editor}} /></template>,
+    );
 
     const before = Number(text('tx-number'));
 
-    editor.view.dispatch(editor.state.tr.setSelection(TextSelection.atStart(editor.state.doc)));
+    editor.view.dispatch(
+      editor.state.tr.setSelection(TextSelection.atStart(editor.state.doc)),
+    );
     await settled();
 
     const after = Number(text('tx-number'));
@@ -145,13 +159,18 @@ module('react | useEditorState', function (hooks) {
     });
 
     class StateIndicator extends Component {
-      state = useEditorState(this, { editor, selector: (ctx) => ctx.editor.state });
+      state = useEditorState(this, {
+        editor,
+        selector: (ctx) => ctx.editor.state,
+      });
 
       get count(): string {
         return String(this.state.current.storedMarks?.length ?? 0);
       }
 
-      <template><div data-testid="stored-marks">{{this.count}}</div></template>
+      <template>
+        <div data-testid="stored-marks">{{this.count}}</div>
+      </template>
     }
 
     await render(<template><StateIndicator /></template>);

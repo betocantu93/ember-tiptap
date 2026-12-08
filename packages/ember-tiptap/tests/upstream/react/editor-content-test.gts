@@ -26,7 +26,10 @@ module('react | createContentComponent', function () {
     contentComponent.setRenderer('first', createRenderer('first'));
     contentComponent.setRenderer('second', createRenderer('second'));
 
-    assert.deepEqual([...contentComponent.getSnapshot().keys()], ['first', 'second']);
+    assert.deepEqual(
+      [...contentComponent.getSnapshot().keys()],
+      ['first', 'second'],
+    );
     assert.strictEqual(contentComponent.notifications, 0);
 
     await Promise.resolve();
@@ -71,7 +74,10 @@ module('react | EditorContent', function (hooks) {
 
     shadowRoot.appendChild(container);
 
-    const view = renderComponent(EditorContent, { into: container, args: { editor } });
+    const view = renderComponent(EditorContent, {
+      into: container,
+      args: { editor },
+    });
 
     await settled();
 

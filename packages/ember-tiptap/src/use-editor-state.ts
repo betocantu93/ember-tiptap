@@ -7,10 +7,11 @@ import type { OptionsInput } from './-private/editor-options.ts';
 import { scheduleMicrotask } from './-private/schedule.ts';
 import { untrackedEditorRead } from './editor.ts';
 
-export type EditorStateSnapshot<TEditor extends Editor | null = Editor | null> = {
-  editor: TEditor;
-  transactionNumber: number;
-};
+export type EditorStateSnapshot<TEditor extends Editor | null = Editor | null> =
+  {
+    editor: TEditor;
+    transactionNumber: number;
+  };
 
 export type UseEditorStateOptions<
   TSelectorResult,
@@ -43,9 +44,10 @@ export interface EditorStateBox<T> {
  * Keeps the selected value in sync with the editor, outside of rendering.
  * Port of `EditorStateManager` from `@tiptap/react`.
  */
-class EditorStateManager<TSelectorResult, TEditor extends Editor | null>
-  implements EditorStateBox<TSelectorResult>
-{
+class EditorStateManager<
+  TSelectorResult,
+  TEditor extends Editor | null,
+> implements EditorStateBox<TSelectorResult> {
   /**
    * Bumped when the selected value changes; the only tracked state, so readers of `current`
    * re-render exactly when the value they read changes.
@@ -87,7 +89,7 @@ class EditorStateManager<TSelectorResult, TEditor extends Editor | null>
   private resolveEditor(): TEditor {
     const { editor } = this.options;
 
-    return typeof editor === 'function' ? (editor as () => TEditor)() : editor;
+    return typeof editor === 'function' ? editor() : editor;
   }
 
   private select(editor: TEditor): TSelectorResult {
@@ -115,7 +117,10 @@ class EditorStateManager<TSelectorResult, TEditor extends Editor | null>
     let lastTransaction: unknown;
 
     const fn = (props?: { transaction?: unknown }) => {
-      if (props?.transaction !== undefined && props.transaction === lastTransaction) {
+      if (
+        props?.transaction !== undefined &&
+        props.transaction === lastTransaction
+      ) {
         return;
       }
 

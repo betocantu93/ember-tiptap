@@ -90,7 +90,9 @@ class NodeViewSelectionTracker {
   private findInsideViews(): Set<TrackedNodeView> {
     const insideViews = new Set<TrackedNodeView>();
 
-    for (const position of getTextSelectionAncestorPositions(this.editor.state.selection)) {
+    for (const position of getTextSelectionAncestorPositions(
+      this.editor.state.selection,
+    )) {
       const dom = this.editor.view.nodeDOM(position);
       const view = dom ? this.views.get(dom) : undefined;
 
@@ -105,7 +107,9 @@ class NodeViewSelectionTracker {
 
 const trackers = new WeakMap<Editor, NodeViewSelectionTracker>();
 
-export function getNodeViewSelectionTracker(editor: Editor): NodeViewSelectionTracker {
+export function getNodeViewSelectionTracker(
+  editor: Editor,
+): NodeViewSelectionTracker {
   let tracker = trackers.get(editor);
 
   if (!tracker) {

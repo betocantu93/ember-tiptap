@@ -35,7 +35,10 @@ module('vue-3 | EditorContent', function (hooks) {
 
     shadowRoot.appendChild(target);
 
-    const app = renderComponent(EditorContent, { into: target, args: { editor } });
+    const app = renderComponent(EditorContent, {
+      into: target,
+      args: { editor },
+    });
 
     mountedApps.push(app);
 

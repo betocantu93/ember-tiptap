@@ -12,6 +12,7 @@ import { clearRender, render, settled } from '@ember/test-helpers';
 import { htmlSafe } from '@ember/template';
 import { modifier } from 'ember-modifier';
 import type { Plugin, PluginKey } from '@tiptap/pm/state';
+import type { Editor } from '@tiptap/core';
 
 import { FloatingMenu } from '#src/menus/index.ts';
 
@@ -22,7 +23,7 @@ function createEditor() {
     setMeta: () => tr,
   };
 
-  return {
+  const editor = {
     registered,
     unregistered,
     isDestroyed: false,
@@ -39,14 +40,18 @@ function createEditor() {
       tr,
     },
   };
-}
 
+  // A stand-in for the editor, like upstream's mock.
+  return editor as typeof editor & Editor;
+}
 
 class State {
   @tracked className = 'floating-menu';
   @tracked testId: string | undefined = 'floating-element';
   @tracked label: string | undefined = 'Floating menu';
-  @tracked style = htmlSafe('z-index: 8888; margin-top: 12px; position: relative;');
+  @tracked style = htmlSafe(
+    'z-index: 8888; margin-top: 12px; position: relative;',
+  );
   @tracked tabIndex: string | undefined = '3';
   @tracked onClick: ((event: MouseEvent) => void) | undefined;
   @tracked onDoubleClick: (() => void) | undefined;
@@ -92,7 +97,10 @@ module('react | FloatingMenu', function (hooks) {
           tabindex={{state.tabIndex}}
           {{on "click" onClick}}
           {{on "dblclick" onDoubleClick}}
-        ><button type="button" {{capture}}>{{state.action}}</button></FloatingMenu>
+        ><button
+            type="button"
+            {{capture}}
+          >{{state.action}}</button></FloatingMenu>
       </template>,
     );
 
@@ -103,13 +111,20 @@ module('react | FloatingMenu', function (hooks) {
     const element = menuElement.parentElement as HTMLDivElement;
 
     assert.ok(element instanceof HTMLDivElement, 'the plugin element exists');
-    assert.strictEqual(element.style.position, 'absolute', 'the plugin manages position');
+    assert.strictEqual(
+      element.style.position,
+      'absolute',
+      'the plugin manages position',
+    );
     assert.strictEqual(element.style.visibility, 'hidden');
     assert.ok(plugin.spec.view, 'the plugin has a view');
 
     assert.ok(menuElement instanceof HTMLDivElement);
     assert.strictEqual(menuElement.className, 'floating-menu');
-    assert.strictEqual(menuElement.getAttribute('data-testid'), 'floating-element');
+    assert.strictEqual(
+      menuElement.getAttribute('data-testid'),
+      'floating-element',
+    );
     assert.strictEqual(menuElement.getAttribute('aria-label'), 'Floating menu');
     assert.strictEqual(menuElement.tabIndex, 3);
     assert.strictEqual(menuElement.style.zIndex, '8888');
@@ -117,18 +132,26 @@ module('react | FloatingMenu', function (hooks) {
 
     menuElement.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     menuElement.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
-    menuElement.querySelector('button')?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    menuElement
+      .querySelector('button')
+      ?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
 
     assert.strictEqual(handleClick, 2);
     assert.strictEqual(handleDoubleClick, 1);
     assert.ok(lastEvent instanceof MouseEvent);
-    assert.strictEqual(lastEvent?.currentTarget, null, 'the event finished dispatching');
+    assert.strictEqual(
+      lastEvent?.currentTarget,
+      null,
+      'the event finished dispatching',
+    );
     assert.ok(element.textContent?.includes('Menu action'));
 
     state.className = 'floating-menu-updated';
     state.testId = undefined;
     state.label = undefined;
-    state.style = htmlSafe('z-index: 1000; margin-top: 16px; position: static;');
+    state.style = htmlSafe(
+      'z-index: 1000; margin-top: 16px; position: static;',
+    );
     state.tabIndex = undefined;
     state.onClick = undefined;
     state.onDoubleClick = undefined;
@@ -145,7 +168,9 @@ module('react | FloatingMenu', function (hooks) {
 
     menuElement.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     menuElement.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
-    menuElement.querySelector('button')?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    menuElement
+      .querySelector('button')
+      ?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
 
     assert.strictEqual(handleClick, 2);
     assert.strictEqual(handleDoubleClick, 1);
@@ -187,4 +212,3 @@ module('react | FloatingMenu', function (hooks) {
     assert.true(editor.unregistered.some((key) => key === secondPluginKey));
   });
 });
-

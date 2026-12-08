@@ -1,5 +1,8 @@
 import Component from '@glimmer/component';
-import type { DragHandlePluginProps, NestedOptions } from '@tiptap/extension-drag-handle';
+import type {
+  DragHandlePluginProps,
+  NestedOptions,
+} from '@tiptap/extension-drag-handle';
 import {
   defaultComputePositionConfig,
   DragHandlePlugin,
@@ -24,7 +27,11 @@ export interface DragHandleSignature {
      * @default 'drag-handle'
      */
     class?: string;
-    onNodeChange?: (data: { node: Node | null; editor: AnyEditor; pos: number }) => void;
+    onNodeChange?: (data: {
+      node: Node | null;
+      editor: AnyEditor;
+      pos: number;
+    }) => void;
     onElementDragStart?: DragHandlePluginProps['onElementDragStart'];
     onElementDragEnd?: DragHandlePluginProps['onElementDragEnd'];
     getReferencedVirtualElement?: DragHandlePluginProps['getReferencedVirtualElement'];
@@ -84,7 +91,7 @@ export default class DragHandle extends Component<DragHandleSignature> {
     );
     const key = pluginKey as NonNullable<DragHandlePluginProps['pluginKey']>;
 
-    const { plugin, unbind } = DragHandlePlugin({
+    const handle = DragHandlePlugin({
       editor,
       element,
       pluginKey: key,
@@ -94,20 +101,20 @@ export default class DragHandle extends Component<DragHandleSignature> {
       },
       onElementDragStart: (event) => this.args.onElementDragStart?.(event),
       onElementDragEnd: (event) => this.args.onElementDragEnd?.(event),
-      onNodeChange: (data) =>
-        this.args.onNodeChange?.(data as { node: Node | null; editor: AnyEditor; pos: number }),
-      getReferencedVirtualElement: () => this.args.getReferencedVirtualElement?.() ?? null,
+      onNodeChange: (data) => this.args.onNodeChange?.(data),
+      getReferencedVirtualElement: () =>
+        this.args.getReferencedVirtualElement?.() ?? null,
       nestedOptions,
     });
 
-    untrackedEditorRead(editor, () => editor.registerPlugin(plugin));
+    untrackedEditorRead(editor, () => editor.registerPlugin(handle.plugin));
 
     return () => {
       if (!editor.isDestroyed) {
         untrackedEditorRead(editor, () => editor.unregisterPlugin(key));
       }
 
-      unbind();
+      handle.unbind();
     };
   });
 
@@ -118,7 +125,12 @@ export default class DragHandle extends Component<DragHandleSignature> {
         class="drag-handle-content"
         style={{DISPLAY_CONTENTS}}
         {{this.applyClass}}
-        {{this.register @editor this.pluginKey @computePositionConfig this.nestedKey}}
+        {{this.register
+          @editor
+          this.pluginKey
+          @computePositionConfig
+          this.nestedKey
+        }}
       >{{yield}}</div>
     {{/in-element}}
   </template>

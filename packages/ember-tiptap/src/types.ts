@@ -1,4 +1,7 @@
-import type { MarkViewProps, NodeViewProps as CoreNodeViewProps } from '@tiptap/core';
+import type {
+  MarkViewProps,
+  NodeViewProps as CoreNodeViewProps,
+} from '@tiptap/core';
 
 /**
  * The args of a component rendered by `EmberNodeViewRenderer`.
@@ -21,7 +24,9 @@ export type EmberNodeViewProps = CoreNodeViewProps & {
  *   <template><NodeViewWrapper>…</NodeViewWrapper></template>
  * }
  */
-export interface EmberNodeViewSignature<TElement extends Element = HTMLElement> {
+export interface EmberNodeViewSignature<
+  TElement extends Element = HTMLElement,
+> {
   Args: EmberNodeViewProps;
   Element?: TElement;
 }
@@ -34,7 +39,9 @@ export type EmberMarkViewProps = MarkViewProps;
 /**
  * The signature of a mark-view component.
  */
-export interface EmberMarkViewSignature<TElement extends Element = HTMLElement> {
+export interface EmberMarkViewSignature<
+  TElement extends Element = HTMLElement,
+> {
   Args: EmberMarkViewProps;
   Element?: TElement;
 }

@@ -33,7 +33,10 @@ class Counter extends Component<{ Args: { index: number } }> {
   }
 
   <template>
-    {{countRender @index}}<button type="button" class="counter">{{@index}}:{{this.count}}</button>
+    {{countRender @index}}<button
+      type="button"
+      class="counter"
+    >{{@index}}:{{this.count}}</button>
   </template>
 }
 
@@ -86,13 +89,22 @@ const CounterNoInheritAttrs: TOC<{ Args: { index: number } }> = <template>
 // loses `editor` / `getPos` during the two-phase prop update.
 const propLog: Array<{ hasEditor: boolean; hasGetPos: boolean }> = [];
 
-function logProps(editor: unknown, getPos: unknown, ..._deps: unknown[]): string {
-  propLog.push({ hasEditor: !!editor, hasGetPos: typeof getPos === 'function' });
+function logProps(
+  editor: unknown,
+  getPos: unknown,
+  ..._deps: unknown[]
+): string {
+  propLog.push({
+    hasEditor: !!editor,
+    hasGetPos: typeof getPos === 'function',
+  });
 
   return '';
 }
 
-const PropSpy: TOC<{ Args: { size: number; editor: unknown; getPos: unknown } }> = <template>
+const PropSpy: TOC<{
+  Args: { size: number; editor: unknown; getPos: unknown };
+}> = <template>
   {{logProps @editor @getPos @size}}<span class="spy"></span>
 </template>;
 
@@ -157,7 +169,13 @@ module('vue-3 | VueWidgetRenderer', function (hooks) {
     document.body.appendChild(el);
     editor = new Editor({
       element: el,
-      extensions: [Document, Paragraph, Text, paragraphWidgets(), ...extraExtensions],
+      extensions: [
+        Document,
+        Paragraph,
+        Text,
+        paragraphWidgets(),
+        ...extraExtensions,
+      ],
       content,
     });
 
@@ -186,6 +204,7 @@ module('vue-3 | VueWidgetRenderer', function (hooks) {
             editor: e,
             pos: 1,
             key: 'options',
+            props: { index: 0 },
             side: -1,
             relaxedSide: true,
             ignoreSelection: true,
@@ -201,7 +220,11 @@ module('vue-3 | VueWidgetRenderer', function (hooks) {
     const decorationState = editor!.state.plugins
       .find((plugin) => plugin.props.decorations)
       ?.getState(editor!.state) as
-      | { mergedDecorationSet?: { find: () => Array<{ spec: Record<string, unknown> }> } }
+      | {
+          mergedDecorationSet?: {
+            find: () => Array<{ spec: Record<string, unknown> }>;
+          };
+        }
       | undefined;
     const widget = decorationState?.mergedDecorationSet?.find()[0];
 
@@ -407,7 +430,9 @@ module('vue-3 | VueWidgetRenderer', function (hooks) {
         args.onReady();
       }
 
-      <template><span class="emitter"></span></template>
+      <template>
+        <span class="emitter"></span>
+      </template>
     }
 
     mount('<p>a</p>', [

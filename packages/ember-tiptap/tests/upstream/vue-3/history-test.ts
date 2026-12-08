@@ -27,7 +27,12 @@ module('vue-3 | collaboration undo and redo', function (hooks) {
     test(`preserves undo and redo after plugin registration and removal in ${name}`, function (assert) {
       const document = new Y.Doc();
       const editor = new EditorClass({
-        extensions: [Document, Paragraph, Text, Collaboration.configure({ document })],
+        extensions: [
+          Document,
+          Paragraph,
+          Text,
+          Collaboration.configure({ document }),
+        ],
       });
 
       dispose.push(() => {

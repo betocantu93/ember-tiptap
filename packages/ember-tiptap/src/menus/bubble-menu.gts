@@ -80,7 +80,11 @@ export default class BubbleMenu extends Component<BubbleMenuSignature> {
 
   <template>
     {{#in-element this.menu.element insertBefore=null}}
-      <div ...attributes {{this.trackOptions}} {{this.register @editor}}>{{yield}}</div>
+      <div
+        ...attributes
+        {{this.trackOptions}}
+        {{this.register @editor}}
+      >{{yield}}</div>
     {{/in-element}}
   </template>
 }

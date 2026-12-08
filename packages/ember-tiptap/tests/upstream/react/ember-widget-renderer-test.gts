@@ -6,7 +6,12 @@ import type Owner from '@ember/owner';
 import type { TOC } from '@ember/component/template-only';
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
-import { render, settled, waitUntil } from '@ember/test-helpers';
+import {
+  render,
+  settled,
+  waitUntil,
+  type RenderingTestContext,
+} from '@ember/test-helpers';
 import { Editor, Extension } from '@tiptap/core';
 import Document from '@tiptap/extension-document';
 import Paragraph from '@tiptap/extension-paragraph';
@@ -14,7 +19,11 @@ import Text from '@tiptap/extension-text';
 import { Plugin, PluginKey } from '@tiptap/pm/state';
 import { UndoRedo } from '@tiptap/extensions';
 
-import { EditorContent, EmberWidgetRenderer, getLiveRenderers } from '#src/index.ts';
+import {
+  EditorContent,
+  EmberWidgetRenderer,
+  getLiveRenderers,
+} from '#src/index.ts';
 
 const Widget: TOC<{ Args: object }> = <template></template>;
 
@@ -27,16 +36,24 @@ class RenderCounter extends Component<{ Args: object }> {
     widgetRenderCount += 1;
   }
 
-  <template><span class="render-counter"></span></template>
+  <template>
+    <span class="render-counter"></span>
+  </template>
 }
 
-function logProps(editor: Editor, getPos: unknown, ..._deps: unknown[]): string {
+function logProps(
+  editor: Editor,
+  getPos: unknown,
+  ..._deps: unknown[]
+): string {
   propLog.push({ editor, getPos });
 
   return '';
 }
 
-const PropSpy: TOC<{ Args: { editor: Editor; getPos: unknown; size: number } }> = <template>
+const PropSpy: TOC<{
+  Args: { editor: Editor; getPos: unknown; size: number };
+}> = <template>
   {{logProps @editor @getPos @size}}<span class="prop-spy"></span>
 </template>;
 
@@ -139,7 +156,9 @@ function propSpyWidget() {
 function copiedKeyWidgets() {
   return Extension.create({
     name: 'copiedKeyWidgets',
-    addGlobalAttributes: () => [{ types: ['paragraph'], attributes: { id: { default: null } } }],
+    addGlobalAttributes: () => [
+      { types: ['paragraph'], attributes: { id: { default: null } } },
+    ],
     addDecorations: () => ({
       create: ({ editor, state }) => {
         const decorations: any[] = [];
@@ -237,7 +256,7 @@ module('react | ReactWidgetRenderer', function (hooks) {
     propLog.length = 0;
   });
 
-  test('registers a portal for every widget', async function (assert) {
+  test('registers a portal for every widget', async function (this: RenderingTestContext, assert) {
     const { editor, live } = createEditor('<p>a</p><p>b</p>');
 
     active = editor;
@@ -246,7 +265,7 @@ module('react | ReactWidgetRenderer', function (hooks) {
     assert.strictEqual(live().size, 2);
   });
 
-  test('passes ProseMirror widget options through', function (assert) {
+  test('passes ProseMirror widget options through', function (this: RenderingTestContext, assert) {
     let destroyCalls = 0;
     const stopEvent = () => true;
     const destroy = () => {
@@ -276,7 +295,11 @@ module('react | ReactWidgetRenderer', function (hooks) {
     const decorationState = editor.state.plugins
       .find((plugin) => plugin.props.decorations)
       ?.getState(editor.state) as
-      | { mergedDecorationSet?: { find: () => Array<{ spec: Record<string, unknown> }> } }
+      | {
+          mergedDecorationSet?: {
+            find: () => Array<{ spec: Record<string, unknown> }>;
+          };
+        }
       | undefined;
     const widget = decorationState?.mergedDecorationSet?.find()[0];
 
@@ -290,8 +313,11 @@ module('react | ReactWidgetRenderer', function (hooks) {
     assert.strictEqual(destroyCalls, 0);
   });
 
-  test('does not render a mounted widget again when props are unchanged', async function (assert) {
-    const mounted = await createMountedEditor('<p>a</p>', unchangedPropsWidget());
+  test('does not render a mounted widget again when props are unchanged', async function (this: RenderingTestContext, assert) {
+    const mounted = await createMountedEditor(
+      '<p>a</p>',
+      unchangedPropsWidget(),
+    );
 
     active = mounted.editor;
     await waitUntil(() => widgetRenderCount > 0);
@@ -303,7 +329,7 @@ module('react | ReactWidgetRenderer', function (hooks) {
     assert.strictEqual(widgetRenderCount, rendersAfterMount);
   });
 
-  test('keeps editor and getPos when mounted widget props change', async function (assert) {
+  test('keeps editor and getPos when mounted widget props change', async function (this: RenderingTestContext, assert) {
     const mounted = await createMountedEditor('<p>a</p>', propSpyWidget());
 
     active = mounted.editor;
@@ -319,7 +345,7 @@ module('react | ReactWidgetRenderer', function (hooks) {
     assert.true(propLog.every((entry) => typeof entry.getPos === 'function'));
   });
 
-  test('keeps every widget registered when keys are reassigned by a split', async function (assert) {
+  test('keeps every widget registered when keys are reassigned by a split', async function (this: RenderingTestContext, assert) {
     const { editor, live } = createEditor('<p>a</p><p>b</p>');
 
     active = editor;
@@ -335,14 +361,22 @@ module('react | ReactWidgetRenderer', function (hooks) {
     assert.strictEqual(live().size, 3);
   });
 
-  test('keeps props from the final state when an appended transaction repairs a copied key', async function (assert) {
+  test('keeps props from the final state when an appended transaction repairs a copied key', async function (this: RenderingTestContext, assert) {
     const editor = new Editor({
       extensions: [Document, Paragraph, Text, copiedKeyWidgets()],
       content: {
         type: 'doc',
         content: [
-          { type: 'paragraph', attrs: { id: 'first' }, content: [{ type: 'text', text: 'a' }] },
-          { type: 'paragraph', attrs: { id: 'second' }, content: [{ type: 'text', text: 'b' }] },
+          {
+            type: 'paragraph',
+            attrs: { id: 'first' },
+            content: [{ type: 'text', text: 'a' }],
+          },
+          {
+            type: 'paragraph',
+            attrs: { id: 'second' },
+            content: [{ type: 'text', text: 'b' }],
+          },
         ],
       },
     });
@@ -353,7 +387,9 @@ module('react | ReactWidgetRenderer', function (hooks) {
     editor.chain().setTextSelection(2).splitBlock().run();
     await flush();
 
-    const widgets = Array.from(this.element.querySelectorAll('.attribute-widget'));
+    const widgets = Array.from(
+      this.element.querySelectorAll('.attribute-widget'),
+    );
 
     assert.strictEqual(widgets.length, 3);
     assert.deepEqual(
@@ -362,7 +398,7 @@ module('react | ReactWidgetRenderer', function (hooks) {
     );
   });
 
-  test('tears down the renderer when a widget is genuinely removed', async function (assert) {
+  test('tears down the renderer when a widget is genuinely removed', async function (this: RenderingTestContext, assert) {
     const { editor, live } = createEditor('<p>aaa</p><p>bbb</p>');
 
     active = editor;
@@ -377,7 +413,7 @@ module('react | ReactWidgetRenderer', function (hooks) {
     assert.strictEqual(live().size, 1);
   });
 
-  test('tears down stale widgets when setContent replaces the whole document', async function (assert) {
+  test('tears down stale widgets when setContent replaces the whole document', async function (this: RenderingTestContext, assert) {
     const { editor, live } = createEditor('<p>a</p><p>b</p><p>c</p>');
 
     active = editor;
@@ -391,7 +427,7 @@ module('react | ReactWidgetRenderer', function (hooks) {
     assert.strictEqual(live().size, 1);
   });
 
-  test('destroys all active widget renderers when the editor is destroyed', async function (assert) {
+  test('destroys all active widget renderers when the editor is destroyed', async function (this: RenderingTestContext, assert) {
     const { editor, live } = createEditor('<p>a</p><p>b</p>');
 
     // Don't assign to `active` — we destroy manually before afterEach.
@@ -405,7 +441,7 @@ module('react | ReactWidgetRenderer', function (hooks) {
     assert.strictEqual(live().size, 0);
   });
 
-  test('does not leak renderers after undo of a paragraph split', async function (assert) {
+  test('does not leak renderers after undo of a paragraph split', async function (this: RenderingTestContext, assert) {
     const { editor, live } = createEditorWithUndo('<p>a</p><p>b</p>');
 
     active = editor;

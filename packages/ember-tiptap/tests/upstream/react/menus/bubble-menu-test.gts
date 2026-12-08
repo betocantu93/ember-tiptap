@@ -12,6 +12,7 @@ import { clearRender, render, settled } from '@ember/test-helpers';
 import { htmlSafe } from '@ember/template';
 import { modifier } from 'ember-modifier';
 import type { Plugin, PluginKey } from '@tiptap/pm/state';
+import type { Editor } from '@tiptap/core';
 
 import { BubbleMenu } from '#src/menus/index.ts';
 
@@ -22,7 +23,7 @@ function createEditor() {
     setMeta: () => tr,
   };
 
-  return {
+  const editor = {
     registered,
     unregistered,
     isDestroyed: false,
@@ -39,14 +40,18 @@ function createEditor() {
       tr,
     },
   };
-}
 
+  // A stand-in for the editor, like upstream's mock.
+  return editor as typeof editor & Editor;
+}
 
 class State {
   @tracked className = 'bubble-menu';
   @tracked testId: string | undefined = 'menu-element';
   @tracked label: string | undefined = 'Bubble menu';
-  @tracked style = htmlSafe('z-index: 9999; margin-top: 8px; position: relative;');
+  @tracked style = htmlSafe(
+    'z-index: 9999; margin-top: 8px; position: relative;',
+  );
   @tracked tabIndex: string | undefined = '3';
   @tracked onClick: ((event: MouseEvent) => void) | undefined;
   @tracked onDoubleClick: (() => void) | undefined;
@@ -92,7 +97,10 @@ module('react | BubbleMenu', function (hooks) {
           tabindex={{state.tabIndex}}
           {{on "click" onClick}}
           {{on "dblclick" onDoubleClick}}
-        ><button type="button" {{capture}}>{{state.action}}</button></BubbleMenu>
+        ><button
+            type="button"
+            {{capture}}
+          >{{state.action}}</button></BubbleMenu>
       </template>,
     );
 
@@ -103,7 +111,11 @@ module('react | BubbleMenu', function (hooks) {
     const element = menuElement.parentElement as HTMLDivElement;
 
     assert.ok(element instanceof HTMLDivElement, 'the plugin element exists');
-    assert.strictEqual(element.style.position, 'absolute', 'the plugin manages position');
+    assert.strictEqual(
+      element.style.position,
+      'absolute',
+      'the plugin manages position',
+    );
     assert.strictEqual(element.style.visibility, 'hidden');
     assert.ok(plugin.spec.view, 'the plugin has a view');
 
@@ -117,18 +129,26 @@ module('react | BubbleMenu', function (hooks) {
 
     menuElement.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     menuElement.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
-    menuElement.querySelector('button')?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    menuElement
+      .querySelector('button')
+      ?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
 
     assert.strictEqual(handleClick, 2);
     assert.strictEqual(handleDoubleClick, 1);
     assert.ok(lastEvent instanceof MouseEvent);
-    assert.strictEqual(lastEvent?.currentTarget, null, 'the event finished dispatching');
+    assert.strictEqual(
+      lastEvent?.currentTarget,
+      null,
+      'the event finished dispatching',
+    );
     assert.ok(element.textContent?.includes('Menu action'));
 
     state.className = 'bubble-menu-updated';
     state.testId = undefined;
     state.label = undefined;
-    state.style = htmlSafe('z-index: 1000; margin-top: 16px; position: static;');
+    state.style = htmlSafe(
+      'z-index: 1000; margin-top: 16px; position: static;',
+    );
     state.tabIndex = undefined;
     state.onClick = undefined;
     state.onDoubleClick = undefined;
@@ -145,7 +165,9 @@ module('react | BubbleMenu', function (hooks) {
 
     menuElement.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     menuElement.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
-    menuElement.querySelector('button')?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    menuElement
+      .querySelector('button')
+      ?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
 
     assert.strictEqual(handleClick, 2);
     assert.strictEqual(handleDoubleClick, 1);
@@ -187,4 +209,3 @@ module('react | BubbleMenu', function (hooks) {
     assert.true(editor.unregistered.some((key) => key === secondPluginKey));
   });
 });
-

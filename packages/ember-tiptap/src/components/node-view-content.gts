@@ -58,7 +58,12 @@ export default class NodeViewContent extends Component<NodeViewContentSignature>
 
   <template>
     {{#let (element this.tag) as |Tag|}}
-      <Tag data-node-view-content="" style={{WHITE_SPACE}} ...attributes {{attachContent}} />
+      <Tag
+        data-node-view-content=""
+        style={{WHITE_SPACE}}
+        ...attributes
+        {{attachContent}}
+      />
     {{/let}}
   </template>
 }

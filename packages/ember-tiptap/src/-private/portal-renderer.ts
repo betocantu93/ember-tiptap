@@ -70,7 +70,10 @@ export class EditorPortal implements PortalRenderer {
    */
   destroyed = false;
 
-  constructor(component: object, { editor, kind, props, as, className }: PortalRendererOptions) {
+  constructor(
+    component: object,
+    { editor, kind, props, as, className }: PortalRendererOptions,
+  ) {
     nextId += 1;
     this.id = `ember-tiptap-${nextId}`;
     this.kind = kind;

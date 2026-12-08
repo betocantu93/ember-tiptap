@@ -68,7 +68,10 @@ export function changedOptions(
       const a = previous.extensions;
       const b = next.extensions;
 
-      if (a.length !== b.length || a.some((extension, index) => extension !== b[index])) {
+      if (
+        a.length !== b.length ||
+        a.some((extension, index) => extension !== b[index])
+      ) {
         changed[key] = next[key];
       }
 
@@ -80,7 +83,7 @@ export function changedOptions(
     }
   }
 
-  return changed as Partial<EditorOptions>;
+  return changed;
 }
 
 /**

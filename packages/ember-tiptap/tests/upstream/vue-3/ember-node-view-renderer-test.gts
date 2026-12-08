@@ -4,7 +4,11 @@
 import type { TOC } from '@ember/component/template-only';
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
-import { render, settled } from '@ember/test-helpers';
+import {
+  render,
+  settled,
+  type RenderingTestContext,
+} from '@ember/test-helpers';
 import { Editor, Node, mergeAttributes } from '@tiptap/core';
 import Document from '@tiptap/extension-document';
 import Paragraph from '@tiptap/extension-paragraph';
@@ -25,7 +29,9 @@ const ComponentWithoutContent: TOC<EmberNodeViewSignature> = <template>
 </template>;
 
 const ComponentWithContent: TOC<EmberNodeViewSignature> = <template>
-  <NodeViewWrapper class="with-content"><NodeViewContent class="content-editable" /></NodeViewWrapper>
+  <NodeViewWrapper class="with-content"><NodeViewContent
+      class="content-editable"
+    /></NodeViewWrapper>
 </template>;
 
 const ComponentWithTbodyContent: TOC<EmberNodeViewSignature> = <template>
@@ -33,7 +39,9 @@ const ComponentWithTbodyContent: TOC<EmberNodeViewSignature> = <template>
 </template>;
 
 const LeafComponent: TOC<EmberNodeViewSignature> = <template>
-  <NodeViewWrapper class="leaf"><div class="leaf-content">Leaf</div></NodeViewWrapper>
+  <NodeViewWrapper class="leaf"><div
+      class="leaf-content"
+    >Leaf</div></NodeViewWrapper>
 </template>;
 
 function createBlockNode(
@@ -45,7 +53,11 @@ function createBlockNode(
     group: 'block',
     content: 'inline*',
     parseHTML: () => [{ tag: 'custom-block' }],
-    renderHTML: ({ HTMLAttributes }) => ['custom-block', mergeAttributes(HTMLAttributes), 0],
+    renderHTML: ({ HTMLAttributes }) => [
+      'custom-block',
+      mergeAttributes(HTMLAttributes),
+      0,
+    ],
     addNodeView: () => EmberNodeViewRenderer(component, options),
   });
 }
@@ -56,14 +68,18 @@ function createLeafNode(component: EmberNodeViewComponent) {
     group: 'block',
     atom: true,
     parseHTML: () => [{ tag: 'custom-leaf' }],
-    renderHTML: ({ HTMLAttributes }) => ['custom-leaf', mergeAttributes(HTMLAttributes)],
+    renderHTML: ({ HTMLAttributes }) => [
+      'custom-leaf',
+      mergeAttributes(HTMLAttributes),
+    ],
     addNodeView: () => EmberNodeViewRenderer(component),
   });
 }
 
 function contentDOMOf(el: Element): HTMLElement | undefined {
-  const desc = (el.querySelector('.ember-renderer') as unknown as { pmViewDesc?: any })
-    ?.pmViewDesc;
+  const desc = (
+    el.querySelector('.ember-renderer') as unknown as { pmViewDesc?: any }
+  )?.pmViewDesc;
 
   return desc?.contentDOM as HTMLElement | undefined;
 }
@@ -74,7 +90,7 @@ module('vue-3 | VueNodeViewRenderer contentDOM', function (hooks) {
   let editor: Editor | null = null;
 
   async function withEditor(
-    this: { element: Element },
+    this: RenderingTestContext,
     content: string,
     component: EmberNodeViewComponent,
     leaf = false,
@@ -94,7 +110,7 @@ module('vue-3 | VueNodeViewRenderer contentDOM', function (hooks) {
     await render(<template><EditorContent @editor={{instance}} /></template>);
     await settled();
 
-    return this.element;
+    return this.element as Element;
   }
 
   hooks.afterEach(function () {
@@ -102,8 +118,12 @@ module('vue-3 | VueNodeViewRenderer contentDOM', function (hooks) {
     editor = null;
   });
 
-  test('does not thrash the DOM when <node-view-content> is absent', async function (assert) {
-    const el = await withEditor.call(this, '<custom-block>Hello World</custom-block>', ComponentWithoutContent);
+  test('does not thrash the DOM when <node-view-content> is absent', async function (this: RenderingTestContext, assert) {
+    const el = await withEditor.call(
+      this,
+      '<custom-block>Hello World</custom-block>',
+      ComponentWithoutContent,
+    );
 
     // Node view wrapper should mount
     assert.dom('.no-content[data-node-view-wrapper]', el).exists();
@@ -115,23 +135,32 @@ module('vue-3 | VueNodeViewRenderer contentDOM', function (hooks) {
     assert.ok(contentDOMOf(el));
   });
 
-  test('returns null for leaf nodes', async function (assert) {
-    const el = await withEditor.call(this, '<custom-leaf></custom-leaf>', LeafComponent, true);
+  test('returns null for leaf nodes', async function (this: RenderingTestContext, assert) {
+    const el = await withEditor.call(
+      this,
+      '<custom-leaf></custom-leaf>',
+      LeafComponent,
+      true,
+    );
 
     assert.dom('[data-node-view-content]', el).doesNotExist();
     assert.dom('.leaf', el).exists();
     assert.notOk(contentDOMOf(el));
   });
 
-  test('works with <node-view-content> in the component', async function (assert) {
-    const el = await withEditor.call(this, '<custom-block>Hello World</custom-block>', ComponentWithContent);
+  test('works with <node-view-content> in the component', async function (this: RenderingTestContext, assert) {
+    const el = await withEditor.call(
+      this,
+      '<custom-block>Hello World</custom-block>',
+      ComponentWithContent,
+    );
     const content = el.querySelector('[data-node-view-content]');
 
     assert.ok(content);
     assert.ok(content!.textContent?.includes('Hello World'));
   });
 
-  test('adopts <node-view-content as="tbody"> as the contentDOM instead of nesting a wrapper div inside it', async function (assert) {
+  test('adopts <node-view-content as="tbody"> as the contentDOM instead of nesting a wrapper div inside it', async function (this: RenderingTestContext, assert) {
     // Adapted: Ember renders node views asynchronously (portals), after ProseMirror already holds
     // the content element, so it can't adopt <NodeViewContent>'s element. The content element is
     // nested, and `contentDOMElementTag` picks its tag; with `tr` a table body stays valid.
@@ -153,15 +182,19 @@ module('vue-3 | VueNodeViewRenderer contentDOM', function (hooks) {
     assert.ok(tbody!.textContent?.includes('Hello World'));
   });
 
-  test('does not throw on destroy', async function (assert) {
-    await withEditor.call(this, '<custom-block>Hello World</custom-block>', ComponentWithoutContent);
+  test('does not throw on destroy', async function (this: RenderingTestContext, assert) {
+    await withEditor.call(
+      this,
+      '<custom-block>Hello World</custom-block>',
+      ComponentWithoutContent,
+    );
     editor!.destroy();
     assert.true(editor!.isDestroyed);
   });
 
   // Uses `<NodeViewContent>` as the host of `contentDOM`; `contentDOMElementTag` sets the tag of
   // the content element itself, so with a real <NodeViewContent> the host keeps its own tag.
-  test('ignores contentDOMElementTag when a real <node-view-content> is present', async function (assert) {
+  test('ignores contentDOMElementTag when a real <node-view-content> is present', async function (this: RenderingTestContext, assert) {
     const el = await withEditor.call(
       this,
       '<custom-block>Hello World</custom-block>',
@@ -176,7 +209,7 @@ module('vue-3 | VueNodeViewRenderer contentDOM', function (hooks) {
     assert.ok(content!.textContent?.includes('Hello World'));
   });
 
-  test('use custom content dom element tag as the fallback when there is no <node-view-content>', async function (assert) {
+  test('use custom content dom element tag as the fallback when there is no <node-view-content>', async function (this: RenderingTestContext, assert) {
     const el = await withEditor.call(
       this,
       '<custom-block>Hello World</custom-block>',

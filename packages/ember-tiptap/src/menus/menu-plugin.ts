@@ -45,7 +45,9 @@ export class MenuPluginController<TOptions extends object> {
     element.style.position = 'absolute';
 
     // Untracked: this runs in a modifier, which must not re-run on every transaction.
-    untrackedEditorRead(editor, () => editor.registerPlugin(createPlugin(element)));
+    untrackedEditorRead(editor, () =>
+      editor.registerPlugin(createPlugin(element)),
+    );
     this.registeredEditor = editor;
 
     const pluginKey = this.pluginKey;
