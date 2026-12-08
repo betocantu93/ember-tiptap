@@ -1,9 +1,19 @@
 import { tracked } from '@glimmer/tracking';
 import { Editor as CoreEditor } from '@tiptap/core';
 import type { EditorOptions, Storage } from '@tiptap/core';
-import type { EditorState, Plugin, PluginKey } from '@tiptap/pm/state';
+import type {
+  EditorState,
+  Plugin,
+  PluginKey,
+  Transaction,
+} from '@tiptap/pm/state';
 
 import type { ContentComponent } from './-private/content-component.ts';
+import {
+  type DocHistory,
+  rebaseTransaction,
+  recordTransactions,
+} from './-private/rebase-transaction.ts';
 import { scheduleMicrotask } from './-private/schedule.ts';
 
 /**
@@ -32,6 +42,9 @@ function signalFor(editor: object): Signal {
 }
 
 const untrackedDepth = new WeakMap<object, number>();
+
+// Kept outside the class so it has no private members (see `contentComponent`).
+const docHistories = new WeakMap<object, DocHistory>();
 
 /**
  * Runs `callback` without entangling reads of `editor`'s state with the current tracking frame.
@@ -124,6 +137,13 @@ export class Editor extends CoreEditor {
     this.on('mount', onChange);
     this.on('unmount', onChange);
     this.on('destroy', () => disposed.add(this));
+
+    const history: DocHistory = { entries: [] };
+
+    docHistories.set(this, history);
+    this.on('transaction', ({ transaction, appendedTransactions }) =>
+      recordTransactions(history, [transaction, ...appendedTransactions]),
+    );
   }
 
   override get state(): EditorState {
@@ -179,6 +199,32 @@ export class Editor extends CoreEditor {
     return nextState;
   }
 }
+
+// Core's `dispatchTransaction` is private in its typings, so it's wrapped here rather than
+// overridden in the class. The view binds `this.dispatchTransaction` when it's created, which
+// picks this up. See `rebaseTransaction` for why a transaction can arrive out of date.
+const coreDispatchTransaction = (
+  CoreEditor.prototype as unknown as {
+    dispatchTransaction: (tr: Transaction) => void;
+  }
+).dispatchTransaction;
+
+Object.defineProperty(Editor.prototype, 'dispatchTransaction', {
+  configurable: true,
+  writable: true,
+  value: function dispatchTransaction(
+    this: Editor,
+    transaction: Transaction,
+  ): void {
+    const history = docHistories.get(this);
+    const rebased =
+      history && !this.view.isDestroyed
+        ? rebaseTransaction(history, this.view.state, transaction)
+        : null;
+
+    coreDispatchTransaction.call(this, rebased ?? transaction);
+  },
+});
 
 /**
  * Any Tiptap editor: ember-tiptap's `Editor` or a plain `@tiptap/core` one.

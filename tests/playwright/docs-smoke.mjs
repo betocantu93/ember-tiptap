@@ -59,9 +59,12 @@ const ignored = [
   /youtube|twitch|unsplash|placehold|picsum|googleapis|gstatic/i,
   // the browser's log line for any failed request: same-origin failures are reported by the response listener
   /Failed to load resource/,
-  // the YouTube player (inside its iframe) calls navigator.keyboard.getLayoutMap(), which iframes may not
-  /getLayoutMap\(\) must be called from a top-level browsing context/,
 ];
+
+// Errors from embedded players (YouTube, Twitch iframes) are theirs, not the docs': only messages
+// whose source is the docs' own origin, or unknown, count.
+const fromOtherOrigin = (url) => Boolean(url) && !url.startsWith(origin) && !url.startsWith('about:');
+const stackUrls = (stack = '') => stack.match(/https?:\/\/[^\s)]+/g) ?? [];
 
 const browser = await chromium.launch(
   process.env.PLAYWRIGHT_CHROMIUM_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH } : {},
@@ -72,8 +75,15 @@ let current = '';
 const report = (message) => {
   if (!ignored.some((pattern) => pattern.test(message))) problems.push(`${current}: ${message}`);
 };
-page.on('pageerror', (e) => report(e.message));
-page.on('console', (m) => m.type() === 'error' && report(`console: ${m.text()}`));
+page.on('pageerror', (e) => {
+  const urls = stackUrls(e.stack);
+  if (urls.length && urls.every(fromOtherOrigin)) return;
+  report(e.message);
+});
+page.on('console', (m) => {
+  if (m.type() !== 'error' || fromOtherOrigin(m.location().url)) return;
+  report(`console: ${m.text()}`);
+});
 // Only the site's own requests count: demos embed media from external hosts (YouTube, image
 // placeholders) that may rate-limit or be unreachable from CI.
 page.on('response', (r) => r.status() >= 400 && r.url().startsWith(origin) && report(`${r.status()} ${r.url()}`));
