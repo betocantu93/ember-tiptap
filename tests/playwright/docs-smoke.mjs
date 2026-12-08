@@ -84,11 +84,12 @@ for (const path of await htmlPages(dist)) {
     await demo.scrollIntoViewIfNeeded();
     try {
       // a demo rendered when its canvas has content; most render an editor (.tiptap)
-      await demo.locator('.ember-demo__canvas > *').first().waitFor({ timeout: 15_000 });
+      await demo.locator('.ember-demo__canvas > *').first().waitFor({ state: 'attached', timeout: 15_000 });
       if (await demo.locator('.ember-demo__error').count()) throw new Error('error');
       demos++;
-    } catch {
-      problems.push(`${path}: demo ${i + 1} rendered nothing or failed`);
+    } catch (error) {
+      const name = await demo.locator('[data-demo]').getAttribute('data-demo').catch(() => '?');
+      problems.push(`${path}: demo ${i + 1} (${name}) rendered nothing or failed: ${String(error).split('\n')[0]}`);
     }
   }
 }

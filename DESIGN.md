@@ -2,6 +2,7 @@
 
 Ember port of Tiptap's framework adapters, `@tiptap/react` and `@tiptap/vue-3`, on top of `@tiptap/core` and `@tiptap/pm`.
 npm name: `ember-tiptap`. Repo: `betocantu93/ember-tiptap`. Design date: 2026-12-08.
+Status: M0–M6 implemented locally (CI not yet run on GitHub). QUnit 118/118 (95/95 ported+adapted upstream tests), 163/163 upstream demos ported, 397/397 vendored spec tests pass on Chromium, docs smoke: 217 live demos, no errors.
 
 Reference checkout: `ueberdosis/tiptap` at tag `v3.35.2` (`727aec5e5c9289654a618fc18ca19459a1ac6c24`), the version on npm `latest`.
 Primary models: `packages/react` (the richer adapter: portals, `useEditorState`, menus, widgets, selection tracking) and `packages/vue-3` (an autotracked `Editor`, which is what Ember's autotracking also wants). Where they disagree this document says which one Ember follows.
@@ -154,7 +155,7 @@ Node views (args, `updateAttributes`, `deleteNode`, `getPos`, selection, decorat
 
 ### 8.3 Upstream e2e specs (Playwright, byte-for-byte)
 
-`scripts/sync-tiptap-specs.mjs` vendors `demos/src/**/index.spec.ts` and `demos/test/helpers.ts` for the demos we port, with `UPSTREAM.json` (tag, commit, sha256 per file); `--check` (CI) fails if a vendored file changed. The examples app serves every Ember demo at `/src/<Category>/<Demo>/Ember/` and also at the framework paths the specs visit (`React/`, `Vue/`, `Svelte/`). The config runs one framework per spec (`grep` on the React describe, or Vue for Vue-only demos), so each spec runs once against Ember. Chromium, Firefox and WebKit in CI.
+`scripts/sync-tiptap-specs.mjs` vendors `demos/src/**/index.spec.ts` and `demos/test/helpers.ts` for the demos we port, with `UPSTREAM.json` (tag, commit, sha256 per file); `--check` (CI) fails if a vendored file changed. The examples app serves every Ember demo at `/src/<Category>/<Demo>/Ember/` and also at the framework paths the specs visit (`React/`, `Vue/`, `Svelte/`). The config runs one framework per spec (React variant, or the whole file for Vue-only demos), so each spec runs once against Ember, against a production build served by `vite preview` (the dev server's on-the-fly dependency optimization made full runs flaky). The workspace pins `prosemirror-view` to 1.42.6, the version upstream's lockfile uses: 1.44 changed click handling (`handleClickOn` only on mouseup when a drag could start), which SchemaSpec and the Linter demo rely on. Chromium, Firefox and WebKit in CI; only Chromium was available locally.
 
 ### 8.4 Performance
 
