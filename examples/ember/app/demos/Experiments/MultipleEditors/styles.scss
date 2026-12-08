@@ -1,0 +1,82 @@
+// Port of the <style> block of demos/src/Experiments/MultipleEditors/Vue/index.vue, scoped to the demo.
+.tiptap-demo {
+  /* Basic editor styles */
+  .tiptap {
+    :first-child {
+      margin-top: 0;
+    }
+
+    /* Heading style */
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    /* List styles */
+    ul,
+    ol {
+      padding: 0 1rem;
+      margin: 1.25rem 1rem 1.25rem 0.4rem;
+
+      li p {
+        margin-top: 0.25em;
+        margin-bottom: 0.25em;
+      }
+    }
+
+    /* Task list specific styles */
+    ul[data-type='taskList'] {
+      list-style: none;
+      margin-left: 0;
+      padding: 0;
+
+      li {
+        align-items: flex-start;
+        display: flex;
+
+        > label {
+          flex: 0 0 auto;
+          margin-right: 0.5rem;
+          user-select: none;
+        }
+
+        > div {
+          flex: 1 1 auto;
+        }
+      }
+
+      input[type='checkbox'] {
+        cursor: pointer;
+      }
+
+      ul[data-type='taskList'] {
+        margin: 0;
+      }
+    }
+  }
+
+  /* Multi editor form group */
+  .multi-editor-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin: 1.5rem;
+
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      .form__item {
+        border-radius: 5px;
+        border: 1px solid var(--gray-3);
+        transition: 0.1s all ease-in-out;
+
+        &:hover {
+          border-color: var(--purple);
+        }
+      }
+    }
+  }
+}

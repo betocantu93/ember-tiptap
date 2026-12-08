@@ -1,0 +1,228 @@
+// Plain-CSS stand-in for the Tailwind classes upstream loads from the Tailwind CDN (with the
+// typography plugin): `prose prose-sm sm:prose-base lg:prose-lg xl:prose-2xl m-5 focus:outline-none`.
+// Values follow @tailwindcss/typography's defaults; only what this content uses is covered.
+.tiptap-demo {
+  .tiptap.prose {
+    --prose-body: #374151;
+    --prose-headings: #111827;
+    --prose-bold: #111827;
+    --prose-quotes: #111827;
+    --prose-quote-borders: #e5e7eb;
+    --prose-bullets: #d1d5db;
+    --prose-code: #111827;
+    --prose-pre-code: #e5e7eb;
+    --prose-pre-bg: #1f2937;
+
+    color: var(--prose-body);
+    margin: 1.25rem; // m-5
+    max-width: 65ch;
+
+    // prose-sm
+    font-size: 0.875rem;
+    line-height: 1.7142857;
+
+    &:focus {
+      outline: 2px solid transparent; // focus:outline-none
+      outline-offset: 2px;
+    }
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    p {
+      margin-bottom: 1.1428571em;
+      margin-top: 1.1428571em;
+    }
+
+    strong {
+      color: var(--prose-bold);
+      font-weight: 600;
+    }
+
+    h2 {
+      color: var(--prose-headings);
+      font-size: 1.4285714em;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 0.8em;
+      margin-top: 1.6em;
+    }
+
+    ul {
+      list-style-type: disc;
+      margin-bottom: 1.1428571em;
+      margin-top: 1.1428571em;
+      padding-left: 1.5714286em;
+
+      li {
+        margin-bottom: 0.2857143em;
+        margin-top: 0.2857143em;
+        padding-left: 0.4285714em;
+
+        &::marker {
+          color: var(--prose-bullets);
+        }
+
+        p {
+          margin-bottom: 0.5714286em;
+          margin-top: 0.5714286em;
+        }
+      }
+    }
+
+    code {
+      color: var(--prose-code);
+      font-size: 0.8571429em;
+      font-weight: 600;
+
+      &::before,
+      &::after {
+        content: '`';
+      }
+    }
+
+    pre {
+      background-color: var(--prose-pre-bg);
+      border-radius: 0.25rem;
+      color: var(--prose-pre-code);
+      font-size: 0.8571429em;
+      line-height: 1.6666667;
+      margin-bottom: 1.6666667em;
+      margin-top: 1.6666667em;
+      overflow-x: auto;
+      padding: 0.6666667em 1em;
+
+      code {
+        background-color: transparent;
+        border-radius: 0;
+        color: inherit;
+        font-size: inherit;
+        font-weight: 400;
+        padding: 0;
+
+        &::before,
+        &::after {
+          content: none;
+        }
+      }
+    }
+
+    blockquote {
+      border-left: 0.25rem solid var(--prose-quote-borders);
+      color: var(--prose-quotes);
+      font-style: italic;
+      font-weight: 500;
+      margin-bottom: 1.3333333em;
+      margin-top: 1.3333333em;
+      padding-left: 1.1111111em;
+
+      p:first-of-type::before {
+        content: open-quote;
+      }
+
+      p:last-of-type::after {
+        content: close-quote;
+      }
+    }
+
+    // sm:prose-base
+    @media (min-width: 640px) {
+      font-size: 1rem;
+      line-height: 1.75;
+
+      p {
+        margin-bottom: 1.25em;
+        margin-top: 1.25em;
+      }
+
+      h2 {
+        font-size: 1.5em;
+        line-height: 1.3333333;
+        margin-bottom: 1em;
+        margin-top: 2em;
+      }
+
+      ul {
+        margin-bottom: 1.25em;
+        margin-top: 1.25em;
+        padding-left: 1.625em;
+
+        li {
+          margin-bottom: 0.5em;
+          margin-top: 0.5em;
+          padding-left: 0.375em;
+        }
+      }
+
+      pre {
+        font-size: 0.875em;
+        line-height: 1.7142857;
+        margin-bottom: 1.7142857em;
+        margin-top: 1.7142857em;
+        padding: 0.8571429em 1.1428571em;
+      }
+
+      blockquote {
+        margin-bottom: 1.6em;
+        margin-top: 1.6em;
+        padding-left: 1em;
+      }
+    }
+
+    // lg:prose-lg
+    @media (min-width: 1024px) {
+      font-size: 1.125rem;
+      line-height: 1.7777778;
+
+      p {
+        margin-bottom: 1.3333333em;
+        margin-top: 1.3333333em;
+      }
+
+      h2 {
+        font-size: 1.6666667em;
+        margin-bottom: 1.0666667em;
+        margin-top: 1.8666667em;
+      }
+
+      pre {
+        font-size: 0.8888889em;
+        line-height: 1.75;
+        padding: 1em 1.5em;
+      }
+    }
+
+    // xl:prose-2xl
+    @media (min-width: 1280px) {
+      font-size: 1.5rem;
+      line-height: 1.6666667;
+
+      p {
+        margin-bottom: 1.3333333em;
+        margin-top: 1.3333333em;
+      }
+
+      h2 {
+        font-size: 2em;
+        line-height: 1.25;
+        margin-bottom: 0.8333333em;
+        margin-top: 1.5em;
+      }
+
+      pre {
+        font-size: 0.8333333em;
+        line-height: 1.8;
+        padding: 1.2em 1.6em;
+      }
+
+      blockquote {
+        padding-left: 1.1111111em;
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+// Port of the <style> block of demos/src/Experiments/CollaborationAnnotation/Vue/index.vue, scoped to the demo.
+.tiptap-demo {
+  .annotation-clients {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 0 1rem 1rem;
+  }
+
+  .annotation-client {
+    min-width: 0;
+    border: 1px solid var(--gray-3);
+    border-radius: 0.5rem;
+    overflow: hidden;
+
+    input {
+      display: block;
+      width: 100%;
+      margin: 0.5rem 0;
+    }
+
+    pre {
+      max-height: 20rem;
+      overflow: auto;
+      font-size: 0.75rem;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    summary {
+      cursor: pointer;
+    }
+  }
+
+  .annotation-editor {
+    .annotation {
+      background: var(--yellow);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+    }
+
+    img.annotation {
+      outline: 4px solid var(--yellow-contrast);
+    }
+
+    .ProseMirror-selectednode {
+      outline: 3px solid var(--purple);
+    }
+  }
+
+  .annotation-list {
+    li + li {
+      margin-top: 1rem;
+    }
+
+    small {
+      color: var(--gray-5);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .annotation-clients {
+      grid-template-columns: 1fr;
+    }
+  }
+}
