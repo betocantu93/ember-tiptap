@@ -1,0 +1,20 @@
+// Port of demos/src/Nodes/Mention/React/styles.scss, scoped to the demo.
+.tiptap-demo {
+  /* Basic editor styles */
+  .tiptap {
+    :first-child {
+      margin-top: 0;
+    }
+
+    .mention {
+      background-color: var(--purple-light);
+      border-radius: 0.4rem;
+      box-decoration-break: clone;
+      color: var(--purple);
+      padding: 0.1rem 0.3rem;
+      &::after {
+        content: '\200B';
+      }
+    }
+  }
+}

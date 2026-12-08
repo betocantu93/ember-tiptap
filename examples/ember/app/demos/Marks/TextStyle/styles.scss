@@ -1,0 +1,9 @@
+// Port of demos/src/Marks/TextStyle/React/styles.scss, scoped to the demo.
+.tiptap-demo {
+  /* Basic editor styles */
+  .tiptap {
+    :first-child {
+      margin-top: 0;
+    }
+  }
+}

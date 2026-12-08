@@ -1,0 +1,17 @@
+// Port of demos/src/Nodes/Emoji/React/styles.scss, scoped to the demo.
+.tiptap-demo {
+  /* Basic editor styles */
+  .tiptap {
+    :first-child {
+      margin-top: 0;
+    }
+
+    // Emoji extension styles
+    [data-type='emoji'] {
+      img {
+        height: 1em;
+        width: 1em;
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+// Port of demos/src/Marks/RubyText/React/styles.scss, scoped to the demo.
+.tiptap-demo {
+  // fallow-ignore-file unused-file
+  .tiptap {
+    :first-child {
+      margin-top: 0;
+    }
+
+    ruby {
+      ruby-position: over;
+    }
+
+    rt {
+      cursor: text;
+      pointer-events: auto;
+
+      input {
+        font: inherit;
+        margin: 0;
+      }
+    }
+  }
+
+  .control-group input {
+    margin-left: 0.5rem;
+  }
+}
